@@ -5,7 +5,7 @@
   'use strict';
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var CFG = window.SOUN || {};
+  var CFG = window.SOUN || { rest: '/api/' };
   var toAr = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
 
 

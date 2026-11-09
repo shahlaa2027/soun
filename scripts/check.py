@@ -1,6 +1,7 @@
 """Pre-deploy check: broken internal links/assets fail the build; placeholders are reported."""
 import glob, os, re, sys
 fail = False
+os.chdir(os.path.join(os.path.dirname(__file__), "..", "public"))
 for p in sorted(glob.glob("*.html")):
     s = open(p, encoding="utf-8").read()
     for h in re.findall(r'(?:href|src)="([^"]*)"', s):
