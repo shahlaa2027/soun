@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://soun4sy.online/sitemap.xml
