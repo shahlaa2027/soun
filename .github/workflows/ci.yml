@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      url: { description: "Site URL to smoke-test", required: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build
+        run: |
+          if [ -f package.json ]; then npm install --no-audit --no-fund && npm run build; else python3 scripts/check.py; fi
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('package.json') != ''
+        with: { name: dist, path: dist, retention-days: 7 }
+  smoke:
+    # Live checks against the deployed site after Cloudflare has deployed main.
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for Cloudflare deploy
+        if: github.event_name == 'push'
+        run: sleep 120
+      - name: Smoke test
+        run: python3 scripts/smoke.py "${{ inputs.url || 'https://soun-site.fatimaalsawadi.workers.dev' }}"
