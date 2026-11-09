@@ -1,0 +1,22 @@
+name: dns
+on: workflow_dispatch
+jobs:
+  dns:
+    runs-on: ubuntu-latest
+    steps:
+      - name: DNSSEC (DS at the .online registry)
+        run: |
+          echo "DS records:"; dig +short DS soun4sy.online @1.1.1.1; echo "(empty = DNSSEC off)"
+          echo "NS:"; dig +short NS soun4sy.online @1.1.1.1
+      - name: Records currently served by Namecheap vs Cloudflare
+        run: |
+          for name in soun4sy.online www mail autodiscover _dmarc google._domainkey ftp webmail cpanel calendar drive docs sites; do
+            fq=$name; [ "$name" = soun4sy.online ] || fq=$name.soun4sy.online
+            for t in A AAAA CNAME MX TXT; do
+              nc=$(dig +short $t $fq @dns1.registrar-servers.com | sort | tr '\n' ' ')
+              cf=$(dig +short $t $fq @mario.ns.cloudflare.com | sort | tr '\n' ' ')
+              [ -z "$nc$cf" ] && continue
+              [ "$nc" = "$cf" ] && s=same || s=DIFF
+              echo "$s  $t $fq | namecheap: $nc | cloudflare: $cf"
+            done
+          done
