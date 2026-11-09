@@ -14,6 +14,15 @@ jobs:
       - name: Build
         run: |
           if [ -f package.json ]; then npm install --no-audit --no-fund && npm run build; else python3 scripts/check.py; fi
+      - name: Unpublished report stays out of the build
+        if: hashFiles('package.json') != ''
+        run: |
+          if grep -q '"published": false' src/data/report.json; then
+            if grep -rlE 'class="report-body|id="s-summary"|data-form="review"' dist --include=*.html; then
+              echo "::error::Report content found in the build while published is false"; exit 1
+            fi
+            grep -q 'data-start="2026-11-15' dist/report.html && echo "report.html shows the launch page"
+          fi
       - name: Compare with the hand-written pages on main
         if: hashFiles('package.json') != '' && github.ref != 'refs/heads/main'
         run: |
