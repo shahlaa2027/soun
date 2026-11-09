@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import report from '../data/report.json';
 ---
 <Base title="الأسئلة العامة — صون" description="إجابات عن أكثر الأسئلة شيوعًا حول حملة صون واللقاء التعريفي والتقرير الأول والمساهمة وترخيص المواد." current="faq">
 <section class="page-hero" aria-labelledby="page-title">
@@ -49,7 +50,7 @@ import Base from '../layouts/Base.astro';
       <div class="faq-group" id="report">
         <h2>التقرير والمراجعات</h2>
         <div class="acc">
-          <details><summary>متى يُنشر التقرير الأول؟</summary><p><span class="ph">[الموعد المتوقع]</span>. سيُنشر كاملًا في <a href="/report.html">صفحة التقرير</a>.</p></details>
+          <details><summary>متى يُنشر التقرير الأول؟</summary><p>يوم {report.launchText}. سيُنشر كاملًا في <a href="/report.html">صفحة التقرير</a>.</p></details>
           <details><summary>كيف أراجع التقرير؟</summary><p>اضغط «أضف ملاحظة» بجانب أي قسم، أو استخدم نموذج «المراجعة العامة» أسفل التقرير. حدّد نوع ملاحظتك وأرفق المصدر إن وجد.</p></details>
           <details><summary>هل تُنشر ملاحظتي؟</summary><p>لا تُنشر الملاحظات على الموقع. يراجعها فريق صون وتنعكس في النسخة النهائية، ويمكن ذكر أسماء المساهمين في شكر التقرير بعد موافقتهم.</p></details>
           <details><summary>هل يمكنني المراجعة دون ذكر اسمي؟</summary><p>نعم، الاسم والبريد اختياريان في نموذج المراجعة.</p></details>

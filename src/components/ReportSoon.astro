@@ -1,0 +1,44 @@
+---
+// تُعرض قبل إطلاق التقرير. لا تحتوي أي جزء من نص التقرير.
+import report from '../data/report.json';
+---
+<section class="page-hero page-hero--report" aria-labelledby="page-title">
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="/">الرئيسية</a> / التقرير الأول</p>
+      <span class="status status--light">يُطلق {report.launchShort}</span>
+      <h1 id="page-title">التقرير الأول</h1>
+      <p>يُنشر التقرير الأول لحملة صون يوم <time datetime={report.launch.slice(0, 10)}>{report.launchText}</time>، كاملًا على هذه الصفحة ومفتوحًا للمراجعة العامة قسمًا قسمًا.</p>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn btn--light" href="#how">كيف تشارك في المراجعة</a>
+        <a class="btn btn--ghost-light" href="/kick-off-session.html">اللقاء التعريفي</a>
+      </div>
+    </div>
+    <div class="countdown" id="countdown" data-start={report.launch} aria-live="polite">
+      <p class="countdown__label">يُنشر التقرير بعد</p>
+      <div class="countdown__grid">
+        <span><b data-u="d">--</b>يوم</span><span><b data-u="h">--</b>ساعة</span><span><b data-u="m">--</b>دقيقة</span>
+      </div>
+      <p class="countdown__empty">يُنشر التقرير قريبًا</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how" aria-labelledby="how-h">
+  <div class="wrap report-teaser">
+    <div class="report-cover" aria-hidden="true">
+      <span class="brand"><img src="/assets/img/symbol-96.webp" width="40" height="40" alt="" loading="lazy"><svg class="brand__word" aria-hidden="true" focusable="false"><use href="#soun-wordmark"/></svg></span>
+      <div><small>التقرير الأول</small><h3>يُنشر {report.launchShort}</h3></div>
+    </div>
+    <div>
+      <h2 id="how-h">ما الذي يتاح يوم الإطلاق؟</h2>
+      <p class="lead">ننشر التقرير كاملًا مع مراجعه وحواشيه، ونفتح كل قسم فيه للمراجعة العامة قبل اعتماد نسخته النهائية.</p>
+      <ol class="steps">
+        <li>اقرأ التقرير قسمًا قسمًا، مع المراجع والحواشي.</li>
+        <li>أضف ملاحظتك على القسم الذي تريده: تصحيح، أو مصدر، أو اقتراح.</li>
+        <li>يراجع فريق صون الملاحظات وتنعكس في النسخة النهائية.</li>
+      </ol>
+      <p class="note">نعرض التقرير ومسار العمل عليه في <a href="/kick-off-session.html">اللقاء التعريفي الافتتاحي</a> قبل نشره بيوم.</p>
+    </div>
+  </div>
+</section>
