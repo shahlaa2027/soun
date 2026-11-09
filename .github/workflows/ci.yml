@@ -29,14 +29,18 @@ jobs:
         if: hashFiles('package.json') != ''
         with: { name: dist, path: dist, retention-days: 7 }
   smoke:
-    # Live checks against the deployed site after Cloudflare has deployed main.
-    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    # Live checks after Cloudflare has deployed: production for main, the branch Preview otherwise.
     needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Wait for Cloudflare deploy
+      - name: Wait for Cloudflare build
         if: github.event_name == 'push'
-        run: sleep 120
+        run: sleep 150
       - name: Smoke test
-        run: python3 scripts/smoke.py "${{ inputs.url || 'https://soun-site.fatimaalsawadi.workers.dev' }}"
+        run: |
+          if [ -n "${{ inputs.url }}" ]; then URL="${{ inputs.url }}"
+          elif [ "${{ github.ref_name }}" = main ]; then URL=https://soun-site.fatimaalsawadi.workers.dev
+          else URL="https://$(echo '${{ github.ref_name }}' | tr '/_.' '---')-soun-site.fatimaalsawadi.workers.dev"; NOPOST=--no-post; fi
+          echo "Testing $URL"
+          python3 scripts/smoke.py "$URL" $NOPOST
