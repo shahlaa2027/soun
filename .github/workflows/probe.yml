@@ -7,9 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for U in https://astro-soun-site.fatimaalsawadi.workers.dev https://soun4sy.online; do
+          for U in "https://astro-soun-site.fatimaalsawadi.workers.dev/timeline.html" "https://astro-soun-site.fatimaalsawadi.workers.dev/timeline.html?nocache=$RANDOM" "https://34be4a47-soun-site.fatimaalsawadi.workers.dev/timeline.html"; do
             echo "== $U"
-            curl -sSI "$U/timeline.html" | grep -iE "^(HTTP|cache-control|cf-cache-status|age|etag)" || true
-            curl -sS "$U/timeline.html" | grep -oE 'timeline\.(js|css)(\?v=[0-9a-z]+)?|tl-cover-embrace|"commons"' | sort | uniq -c
-            curl -sS "$U/assets/js/timeline.js?v=20261110b" | grep -c "tl-vc" || true
+            curl -sSI "$U" | grep -iE "^(HTTP|cf-cache-status|age|last-modified)" || true
+            curl -sS "$U" | grep -oE 'timeline\.js\?v=[0-9a-z]+|"commons"' | sort | uniq -c
           done
