@@ -10,6 +10,8 @@
 :root{
   /* ألوان الهوية */
   --blue:#2E3191;
+  --crescent:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22><stop offset=%220%22 stop-color=%22%23D3145A%22/><stop offset=%220.5%22 stop-color=%22%2392278E%22/><stop offset=%221%22 stop-color=%22%232E3191%22/></linearGradient></defs><path fill=%22url(%23g)%22 d=%22M97.64 55.85 A48.00 48.00 0 1 1 44.15 2.36 A41.21 41.21 0 1 0 97.64 55.85Z%22/></svg>");
+  --crescent-pink:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22><stop offset=%220%22 stop-color=%22%23D3145A%22/><stop offset=%221%22 stop-color=%22%2392278E%22/></linearGradient></defs><path fill=%22url(%23g)%22 d=%22M96.36 62.42 A48.00 48.00 0 1 1 37.58 3.64 A42.28 42.28 0 1 0 96.36 62.42Z%22/></svg>");
   --purple:#92278E;
   --pink:#D3145A;
   /* درجات مساندة (تفتيح ضمن 20%–100% كما في الدليل) */
@@ -169,7 +171,7 @@ p{margin:0 0 1em}
 /* ---------- اللقاء التعريفي (الرئيسية) ---------- */
 .kickoff{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--gap);align-items:stretch}
 .date-card{background:var(--blue);color:#fff;border-radius:var(--r-lg);padding:clamp(1.75rem,1.2rem + 2vw,2.75rem);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;min-height:380px}
-.date-card::after{content:"";position:absolute;inset-inline-end:-90px;bottom:-90px;width:260px;aspect-ratio:1;border-radius:50%;border:16px solid transparent;border-top-color:var(--pink);border-inline-end-color:var(--purple);transform:rotate(-20deg);opacity:.9}
+.date-card::after{content:"";position:absolute;inset-inline-end:-125px;bottom:-125px;width:250px;aspect-ratio:1;background:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22><stop offset=%220%22 stop-color=%22%23D3145A%22/><stop offset=%221%22 stop-color=%22%2392278E%22/></linearGradient></defs><path fill=%22url(%23g)%22 d=%22M6.01 36.55 A46.00 46.00 0 1 1 63.45 93.99 A42.87 42.87 0 1 0 6.01 36.55Z%22/><path fill=%22%23fff%22 opacity=%220.85%22 d=%22M47.41 0.57 A49.50 49.50 0 0 1 99.43 52.59 A56.00 56.00 0 0 0 47.41 0.57Z%22/></svg>") center/contain no-repeat;pointer-events:none}
 .date-card h2,.date-card h3{color:#fff;font-size:var(--t-2);margin-bottom:.3em}
 .date-card dl{margin:0;display:grid;gap:.9rem;position:relative;z-index:1}
 .date-card dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:.8rem}
@@ -192,7 +194,7 @@ html[dir=rtl] .case{border-radius:var(--r-md) 0 var(--r-md) var(--r-md)}
 /* ---------- التقرير (الرئيسية) ---------- */
 .report-teaser{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:center}
 .report-cover{position:relative;aspect-ratio:4/5;max-width:420px;margin-inline:auto;width:100%;border-radius:6px 22px 22px 6px;background:var(--blue);color:#fff;padding:2.2rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:-14px 14px 0 var(--blue-20),-28px 28px 0 var(--blue-08);overflow:hidden}
-.report-cover::before{content:"";position:absolute;top:-20%;inset-inline-start:-35%;width:110%;aspect-ratio:1;border-radius:50%;border:22px solid transparent;border-bottom-color:var(--pink);border-inline-start-color:var(--purple);transform:rotate(25deg);opacity:.95}
+.report-cover::before{content:"";position:absolute;top:-22%;inset-inline-start:-34%;width:110%;aspect-ratio:1;background:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22><stop offset=%220%22 stop-color=%22%23D3145A%22/><stop offset=%220.6%22 stop-color=%22%2392278E%22/><stop offset=%221%22 stop-color=%22%232E3191%22/></linearGradient></defs><path fill=%22url(%23g)%22 d=%22M93.99 63.45 A46.00 46.00 0 1 1 36.55 6.01 A42.87 42.87 0 1 0 93.99 63.45Z%22/><path fill=%22%23fff%22 opacity=%220.85%22 d=%22M52.59 99.43 A49.50 49.50 0 0 1 0.57 47.41 A56.00 56.00 0 0 0 52.59 99.43Z%22/></svg>") center/contain no-repeat;pointer-events:none}
 .report-cover>*{position:relative}
 .report-cover .brand{color:#fff}
 .report-cover .brand img{width:40px;height:40px}
@@ -273,7 +275,7 @@ html[dir=rtl] .split__img{border-radius:var(--r-lg) var(--r-lg) 200px var(--r-lg
 
 .goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap)}
 .goals li{padding:1.4rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem}
-.goals li::before{content:"";width:22px;height:22px;margin-top:.35em;border-radius:50%;border:3px solid var(--blue);border-top-color:var(--pink);transform:rotate(-30deg)}
+.goals li::before{content:"";width:22px;height:22px;margin-top:.35em;flex:none;background:var(--crescent) center/contain no-repeat}
 .goals strong{display:block;font-family:var(--f-head);color:var(--blue);font-size:1.15rem;font-weight:700;margin-bottom:.15rem}
 .goals span{color:var(--ink-soft);font-size:1rem}
 
@@ -284,7 +286,7 @@ html[dir=rtl] .split__img{border-radius:var(--r-lg) var(--r-lg) 200px var(--r-lg
 
 .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.25rem var(--gap)}
 .principles h3{font-size:1.25rem;margin-bottom:.35rem;display:flex;gap:.6rem;align-items:center}
-.principles h3::before{content:"";width:14px;height:14px;flex:none;border-radius:50%;border:3px solid var(--pink);border-inline-end-color:transparent;transform:rotate(45deg)}
+.principles h3::before{content:"";width:16px;height:16px;flex:none;background:var(--crescent-pink) center/contain no-repeat}
 .principles p{margin:0;color:var(--ink-soft);font-size:1rem}
 
 .demands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem var(--gap)}
@@ -342,7 +344,7 @@ html[dir=rtl] .split__img{border-radius:var(--r-lg) var(--r-lg) 200px var(--r-lg
 .lead--light{color:rgba(255,255,255,.85)}
 .checks{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.7rem}
 .checks li{position:relative;padding-inline-start:2rem}
-.checks li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:18px;height:18px;border-radius:50%;border:3px solid var(--blue);border-top-color:var(--pink);transform:rotate(-30deg)}
+.checks li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:18px;height:18px;background:var(--crescent) center/contain no-repeat}
 .tags--dark li{border-color:var(--blue-20);color:var(--blue);background:var(--blue-08)}
 .agenda--wide li{grid-template-columns:4.5rem 1fr;padding:1.8rem 0}
 .agenda--wide li::before{font-size:3rem;color:var(--blue-80)}

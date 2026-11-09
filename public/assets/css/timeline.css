@@ -237,7 +237,7 @@
 .tl .tl-today{background:var(--blue-08)}
 .tl .tl-today__list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.8rem}
 .tl .tl-today__list li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;padding-inline-start:2.8rem;position:relative;font-size:.97rem}
-.tl .tl-today__list li::before{content:"";position:absolute;inset-inline-start:1.1rem;top:1.35rem;width:12px;height:12px;border-radius:50%;border:3px solid var(--blue);border-top-color:var(--pink);transform:rotate(-30deg)}
+.tl .tl-today__list li::before{content:"";position:absolute;inset-inline-start:1.1rem;top:1.35rem;width:14px;height:14px;background:var(--crescent) center/contain no-repeat}
 .tl .tl-today__list li.is-muslim{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 .tl .tl-glossary{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem;margin:0}
 .tl .tl-glossary div{border:1px solid var(--line);border-radius:14px;padding:1rem;background:#fff}
