@@ -692,3 +692,21 @@ html[dir=rtl] .single__img img{border-radius:var(--r-lg) var(--r-lg) 220px var(-
 
 /* نصّا الرؤية والرسالة أطول: حجم أهدأ */
 .vm .case p{font-size:1.25rem;line-height:1.85}
+
+/* جداول «ساهم معنا»: صفوف واضحة، وبطاقات على الجوال */
+.table-wrap--cards{margin:0}
+.table-wrap--cards table{background:#fff;border-radius:var(--r-md);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.table-wrap--cards td,.table-wrap--cards tbody th{vertical-align:top;line-height:1.7}
+.table-wrap--cards tbody th{font-weight:700;color:var(--blue);text-align:start;padding:.75rem 1rem;border-bottom:1px solid var(--line);background:inherit}
+.table-wrap--cards td:first-child{font-weight:500;color:var(--ink)}
+.demand-tag{display:inline-block;margin:.15rem 0 .15rem .35rem;padding:.2em .8em;border-radius:999px;background:#F6EAF5;color:var(--purple);font-size:.85rem;font-weight:500;white-space:nowrap}
+.vigil{margin-top:3rem}
+@media (max-width:720px){
+  .table-wrap--cards thead{display:none}
+  .table-wrap--cards table,.table-wrap--cards tbody,.table-wrap--cards tr,.table-wrap--cards td,.table-wrap--cards tbody th{display:block;width:100%}
+  .table-wrap--cards tr{border-bottom:6px solid var(--paper)}
+  .table-wrap--cards td,.table-wrap--cards tbody th{border:0;padding:.35rem 1rem}
+  .table-wrap--cards tr td:first-child,.table-wrap--cards tbody th{padding-top:1rem}
+  .table-wrap--cards tr>:last-child{padding-bottom:1rem}
+}
+.path{min-width:0}.path a[href^="mailto:"]{overflow-wrap:anywhere}
