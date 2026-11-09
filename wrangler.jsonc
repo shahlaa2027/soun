@@ -3,7 +3,7 @@
   "name": "soun-site",
   "main": "worker/index.js",
   // Astro builds the site into dist/ before every deploy (Cloudflare and preview builds).
-  "build": { "command": "npm run build" },
+  "build": { "command": "npm install --no-audit --no-fund && npm run build" },
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
