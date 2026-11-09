@@ -58,7 +58,7 @@ jobs:
       - name: Smoke test
         run: |
           if [ -n "${{ inputs.url }}" ]; then URL="${{ inputs.url }}"
-          elif [ "${{ github.ref_name }}" = main ]; then URL=https://soun-site.fatimaalsawadi.workers.dev
+          elif [ "${{ github.ref_name }}" = main ]; then URL=https://soun4sy.online
           else URL="https://$(echo '${{ github.ref_name }}' | tr '/_.' '---')-soun-site.fatimaalsawadi.workers.dev"; fi
           echo "Testing $URL"
           python3 scripts/smoke.py "$URL"
