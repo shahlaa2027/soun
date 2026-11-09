@@ -111,9 +111,9 @@ p{margin:0 0 1em}
 
 /* ---------- البطل (الرئيسية) ---------- */
 .hero{position:relative;background:var(--blue);color:#fff;overflow:hidden;isolation:isolate}
-.hero::before{ /* قوس حاضن ضخم في الخلفية */
-  content:"";position:absolute;inset-inline-end:-22vw;top:-30vw;width:70vw;aspect-ratio:1;border-radius:50%;
-  border:2px solid rgba(255,255,255,.07);box-shadow:0 0 0 40px rgba(255,255,255,.025);z-index:-1}
+.hero::before{ /* أهلّة الخلفية بلون الهوية (نغمة على نغمة) كما في غلاف الدليل */
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.6;pointer-events:none;
+  background:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path fill=%22%231E2070%22 d=%22M83.94 16.06 A48.00 48.00 0 1 1 6.50 70.29 A47.36 47.36 0 1 0 83.94 16.06Z%22/><path fill=%22%231E2070%22 d=%22M88.01 34.64 A41.00 41.00 0 0 1 41.48 90.10 A43.66 43.66 0 0 0 88.01 34.64Z%22/></svg>") left -14vw top -16vw/38vw auto no-repeat,url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path fill=%22%231E2070%22 d=%22M16.06 83.94 A48.00 48.00 0 1 1 93.50 29.71 A47.36 47.36 0 1 0 16.06 83.94Z%22/><path fill=%22%231E2070%22 d=%22M11.99 65.36 A41.00 41.00 0 0 1 58.52 9.90 A43.66 43.66 0 0 0 11.99 65.36Z%22/></svg>") right -16vw bottom -20vw/44vw auto no-repeat}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:var(--gap);padding-block:clamp(3rem,2rem + 5vw,6.5rem)}
 .hero h1{color:#fff;margin-bottom:.45em}
 .hero h1 span{display:block}
