@@ -18,7 +18,7 @@ const related = list
   .sort((a, b) => Number(b.data.categories.includes(cat)) - Number(a.data.categories.includes(cat)))
   .slice(0, 3);
 ---
-<Base title={`${d.title} — صون`} description={d.lead ?? d.excerpt} current="articles" image={d.image}>
+<Base title={`${d.title} — صون`} description={d.description ?? d.lead ?? d.excerpt} current="articles" image={d.image}>
 <div class="read-progress" aria-hidden="true"><span></span></div>
 
 <article class="single">

@@ -7,6 +7,7 @@ const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: z.object({
     title: z.string(),
+    description: z.string().optional(),     // search/social description; defaults to the lead or excerpt
     lead: z.string().optional(),            // shown under the title on the article page
     excerpt: z.string(),                    // shown on cards
     categories: z.array(z.enum(['custody', 'alimony', 'visit', 'procedure', 'law'])).min(1),
