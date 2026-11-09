@@ -10,8 +10,25 @@
 
 
   /* ---------- رسم الأقواس الحاضنة (إن لم تكن موجودة) ---------- */
-  var ARC_BIG = "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><defs><linearGradient id=\"soun-grad\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#D3145A\"/><stop offset=\".5\" stop-color=\"#92278E\"/><stop offset=\"1\" stop-color=\"#2E3191\"/></linearGradient></defs><path class=\"arc arc--a\" pathLength=\"1\" d=\"M11.91 23.33 A46.5 46.5 0 1 0 93.70 65.90\"/><path class=\"arc arc--b\" pathLength=\"1\" d=\"M75.25 6.27 A50.5 50.5 0 0 1 91.37 78.97\"/><path class=\"arc arc--c\" pathLength=\"1\" d=\"M-0.74 31.53 A54 54 0 0 0 27.18 98.94\"/></svg>", ARC_SMALL = "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><defs><linearGradient id=\"soun-grad-s\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#D3145A\"/><stop offset=\".5\" stop-color=\"#92278E\"/><stop offset=\"1\" stop-color=\"#2E3191\"/></linearGradient></defs><path fill=\"none\" stroke=\"url(#soun-grad-s)\" stroke-width=\"7\" stroke-linecap=\"round\" d=\"M15.60 25.91 A42 42 0 1 0 89.47 64.36\"/><path fill=\"none\" stroke=\"rgba(255,255,255,.4)\" stroke-width=\"1.5\" stroke-linecap=\"round\" d=\"M66.42 4.89 A48 48 0 0 1 86.77 80.85\"/></svg>";
+  var ARC_BIG = "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><defs><linearGradient id=\"soun-grad\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#D3145A\"/><stop offset=\".5\" stop-color=\"#92278E\"/><stop offset=\"1\" stop-color=\"#5A5EC8\"/></linearGradient><mask id=\"soun-mask-a\" maskUnits=\"userSpaceOnUse\" x=\"-20\" y=\"-20\" width=\"140\" height=\"140\"><path class=\"arc-draw\" pathLength=\"1\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\" d=\"M97.49 49.17 A47.50 47.50 0 1 1 50.83 2.51\"/></mask><mask id=\"soun-mask-b\" maskUnits=\"userSpaceOnUse\" x=\"-20\" y=\"-20\" width=\"140\" height=\"140\"><path class=\"arc-draw arc-draw--b\" pathLength=\"1\" fill=\"none\" stroke=\"#fff\" stroke-width=\"14\" d=\"M88.01 11.99 A53.75 53.75 0 0 1 63.91 101.92\"/></mask></defs><g class=\"swoosh swoosh--a\"><path class=\"arc arc--a\" mask=\"url(#soun-mask-a)\" d=\"M103.93 52.83 A54.00 54.00 0 1 1 47.17 -3.93 A49.01 49.01 0 1 0 103.93 52.83Z\"/></g><g class=\"swoosh swoosh--b\"><path class=\"arc arc--b\" mask=\"url(#soun-mask-b)\" d=\"M92.26 13.26 A56.00 56.00 0 0 1 68.23 102.95 A63.48 63.48 0 0 0 92.26 13.26Z\"/></g></svg>", ARC_SMALL = "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><defs><linearGradient id=\"soun-grad-s\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#D3145A\"/><stop offset=\".5\" stop-color=\"#92278E\"/><stop offset=\"1\" stop-color=\"#5A5EC8\"/></linearGradient></defs><path fill=\"url(#soun-grad-s)\" d=\"M95.94 52.41 A46.00 46.00 0 1 1 47.59 4.06 A42.14 42.14 0 1 0 95.94 52.41Z\"/><path fill=\"#fff\" opacity=\".85\" d=\"M86.23 18.51 A48.00 48.00 0 0 1 65.63 95.38 A53.67 53.67 0 0 0 86.23 18.51Z\"/></svg>";
   $$('.embrace').forEach(function (e) { if (!$('svg', e)) e.insertAdjacentHTML('beforeend', ARC_BIG); });
+  /* الهلالان يتبعان المؤشر: ميل خفيف بحسب موضعه أفقيًا */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $$('.embrace').forEach(function (e) {
+      var zone = e.closest('section') || e, raf = 0;
+      zone.addEventListener('pointermove', function (m) {
+        if (m.pointerType === 'touch') return;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          var r = e.getBoundingClientRect();
+          var t = (m.clientX - (r.left + r.width / 2)) / (r.width);
+          e.style.setProperty('--tilt', Math.max(-1, Math.min(1, t)).toFixed(3));
+          e.classList.add('is-active');
+        });
+      });
+      zone.addEventListener('pointerleave', function () { e.style.setProperty('--tilt', 0); e.classList.remove('is-active'); });
+    });
+  }
   $$('.page-hero__arc').forEach(function (e) { if (!$('svg', e)) e.insertAdjacentHTML('beforeend', ARC_SMALL); });
 
   /* ---------- القائمة والترويسة ---------- */
@@ -88,6 +105,14 @@
   /* ---------- اللقاء: الموعد، العدّ التنازلي، التقويم ---------- */
   var ev = CFG.event || {};
   var cd = $('#countdown');
+  /* بيانات اللقاء من الصفحة نفسها حين لا يعرّفها window.SOUN */
+  var evEl = $('[data-event-start]');
+  if (!ev.start && evEl) {
+    ev.start = evEl.dataset.eventStart;
+    ev.minutes = +evEl.dataset.eventMinutes || undefined;
+    ev.title = ev.title || evEl.dataset.eventTitle;
+    ev.location = ev.location || evEl.dataset.eventLocation;
+  }
   if (cd) {
     var start = ev.start || cd.dataset.start;
     var t0 = start ? new Date(start).getTime() : NaN;

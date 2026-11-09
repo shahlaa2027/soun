@@ -128,16 +128,23 @@ p{margin:0 0 1em}
 .embrace__photo{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:#3B3E9E;border:6px solid #fff}
 .embrace__photo img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
 .embrace svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.embrace .arc{fill:none;stroke-linecap:round}
-.embrace .arc--a{stroke:url(#soun-grad);stroke-width:16}
-.embrace .arc--b{stroke:#fff;stroke-width:5;opacity:.9}
-.embrace .arc--c{stroke:rgba(255,255,255,.35);stroke-width:2}
+/* هلالا الشعار: هلال متدرّج يحتضن الصورة، وهلال أبيض رفيع يرافقه */
+.embrace .arc--a{fill:url(#soun-grad)}
+.embrace .arc--b{fill:#fff;opacity:.9}
+.embrace .swoosh{transform-box:view-box;transform-origin:50% 50%;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.embrace .swoosh--a{transform:rotate(calc(var(--tilt,0) * -7deg))}
+.embrace .swoosh--b{transform:rotate(calc(var(--tilt,0) * 10deg))}
+.embrace__photo img{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.embrace.is-active .embrace__photo img{transform:scale(1.04)}
 @media (prefers-reduced-motion:no-preference){
-  .embrace .arc{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.65,0,.35,1) forwards}
-  .embrace .arc--b{animation-delay:.25s}
-  .embrace .arc--c{animation-delay:.45s}
+  .embrace .arc-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.65,0,.35,1) forwards}
+  .embrace .arc-draw--b{animation-delay:.3s}
   .embrace__photo{animation:rise .9s ease-out both}
+  .embrace .swoosh--b{animation:sway 9s ease-in-out 2s infinite alternate}
+  .embrace.is-active .swoosh--b{animation-play-state:paused}
 }
+@media (prefers-reduced-motion:reduce){.embrace .swoosh{transition:none;transform:none}}
+@keyframes sway{to{translate:0 0;rotate:-6deg}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes rise{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 
@@ -201,8 +208,11 @@ html[dir=rtl] .case{border-radius:var(--r-md) 0 var(--r-md) var(--r-md)}
 /* ---------- المقالات ---------- */
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .post{display:flex;flex-direction:column;text-decoration:none;color:inherit}
-.post__img{border-radius:var(--r-md) var(--r-md) 120px var(--r-md);overflow:hidden;aspect-ratio:4/3.2;background:var(--blue-08);margin-bottom:1.2rem}
-html[dir=rtl] .post__img{border-radius:var(--r-md) var(--r-md) var(--r-md) 120px}
+/* صورة دائرية يحتضنها هلال الشعار */
+.post__img{position:relative;width:min(100%,280px);aspect-ratio:1;margin:0 0 1.4rem;margin-inline-start:4%;isolation:isolate}
+.post__img::before{content:"";position:absolute;inset:-8%;z-index:-1;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='%23D3145A'/><stop offset='.5' stop-color='%2392278E'/><stop offset='1' stop-color='%232E3191'/></linearGradient></defs><path fill='url%28%23g%29' d='M97.81 62.81 A49.50 49.50 0 1 1 37.19 2.19 A47.44 47.44 0 1 0 97.81 62.81Z'/></svg>") center/contain no-repeat;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.post:hover .post__img::before{transform:rotate(-25deg)}
+.post__img img{position:absolute;inset:0;border-radius:50%;background:var(--blue-08);border:4px solid #fff;box-shadow:0 10px 30px -14px rgba(46,49,145,.45)}
 .post__img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .post:hover .post__img img{transform:scale(1.03)}
 .post__cat{font-size:.88rem;font-weight:500;color:var(--purple);margin-bottom:.35rem}
@@ -242,7 +252,7 @@ html[dir=rtl] .band::after{-webkit-mask:linear-gradient(to right,#000,transparen
 .crumbs{font-size:.9rem;color:rgba(255,255,255,.7);margin-bottom:1rem}
 .crumbs a{color:#fff}
 .page-hero__arc{justify-self:center;width:min(100%,300px);aspect-ratio:1;position:relative}
-.page-hero__arc img{position:absolute;inset:18%;width:64%;height:64%;border-radius:50%;object-fit:cover;border:5px solid #fff}
+.page-hero__arc img{position:absolute;inset:13%;width:74%;height:74%;border-radius:50%;object-fit:cover;border:5px solid #fff}
 .page-hero__arc svg{position:absolute;inset:0;width:100%;height:100%}
 
 /* ---------- من نحن ---------- */
@@ -472,7 +482,7 @@ html[dir=rtl] .prose blockquote{border-radius:var(--r-md) 0 0 var(--r-md)}
 .chips--filter button.is-on{background:var(--blue);border-color:var(--blue);color:#fff}
 .search--inline{width:min(100%,300px)}
 .post--feature{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--gap);align-items:center;padding-bottom:var(--gap);border-bottom:1px solid var(--line)}
-.post--feature .post__img{margin:0;aspect-ratio:16/11}
+.post--feature .post__img{margin:0 auto;width:min(100%,400px);aspect-ratio:1}
 .post--feature h2{font-size:var(--t-2);line-height:1.45}
 .post--feature p{font-size:1.08rem}
 .post[hidden]{display:none}
@@ -634,3 +644,10 @@ html[dir=rtl] .single__img img{border-radius:var(--r-lg) var(--r-lg) 220px var(-
 .luma-steps span{color:var(--ink-soft);font-size:.95rem}
 .luma-btn{justify-self:start;font-size:1.05rem;padding:.95em 2em}
 .luma-card .note{margin:0;font-size:.85rem;color:var(--ink-soft)}
+
+/* اللقاء: سطر الموعد في رأس الصفحة */
+.page-hero .eyebrow-light{display:inline-block;margin:0 0 1rem;padding:.35em 1em;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:500;font-size:.95rem}
+
+/* صورة «لمن هذه الدعوة؟» */
+.split__img--art{border-radius:0;aspect-ratio:1;overflow:visible}
+.split__img--art img{object-fit:contain}

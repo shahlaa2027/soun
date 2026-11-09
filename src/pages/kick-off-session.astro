@@ -1,25 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
+import ev from '../data/event.json';
 ---
 <Base title="اللقاء التعريفي الافتتاحي — صون" description="ندعوكم إلى اللقاء التعريفي الافتتاحي لحملة صون: رؤيتها ومسارات عملها وفرص التنسيق الإعلامي والمساهمة المجتمعية." current="kick-off-session">
 <section class="page-hero" aria-labelledby="page-title">
   <div class="wrap">
     <div>
       <p class="crumbs"><a href="/">الرئيسية</a> / اللقاء التعريفي</p>
+      <p class="eyebrow-light">اللقاء رقم 0001 · {ev.dateShort} · {ev.timeText} بتوقيت دمشق</p>
       <h1 id="page-title">اللقاء التعريفي الافتتاحي</h1>
       <p>من التعريف إلى التنسيق والعمل المشترك. ندعوكم للتعرّف بالتفصيل إلى رؤية صون ورسالتها وأهدافها ومسارات عملها، ومناقشة فرص التنسيق الإعلامي والمساهمة المجتمعية.</p>
       <div class="btn-row" style="margin-top:2rem">
-        <a class="btn btn--light" href="https://luma.com/n88xlw7c" target="_blank" rel="noopener">سجّل حضورك</a>
+        <a class="btn btn--light" href={ev.registerUrl} target="_blank" rel="noopener">سجّل حضورك</a>
         <a class="btn btn--ghost-light" href="#agenda">محاور اللقاء</a>
       </div>
     </div>
-    <div class="countdown" id="countdown" data-start="" aria-live="polite">
-      <!-- يُملأ تلقائيًا عند تحديد الموعد في data-start بصيغة 2026-12-01T18:00:00+03:00 -->
+    <div class="countdown" id="countdown" data-start={ev.start} data-event-start={ev.start} data-event-minutes={ev.minutes} data-event-title={ev.title} data-event-location={ev.location} aria-live="polite">
       <p class="countdown__label">يبدأ اللقاء بعد</p>
       <div class="countdown__grid">
         <span><b data-u="d">--</b>يوم</span><span><b data-u="h">--</b>ساعة</span><span><b data-u="m">--</b>دقيقة</span>
       </div>
-      <p class="countdown__empty">يُعلن الموعد قريبًا</p>
+      <p class="countdown__empty">انعقد اللقاء في {ev.dateText}</p>
     </div>
   </div>
 </section>
@@ -30,15 +31,17 @@ import Base from '../layouts/Base.astro';
       <div>
         <h2 id="when-h" class="h3-like">الموعد والمشاركة</h2>
         <dl>
-          <div><dt>التاريخ</dt><dd><span class="ph">[اليوم والتاريخ]</span></dd></div>
-          <div><dt>الوقت</dt><dd><span class="ph">[الساعة]</span> بتوقيت دمشق</dd></div>
-          <div><dt>المدة</dt><dd><span class="ph">[المدة المتوقعة]</span></dd></div>
+          <div><dt>التاريخ</dt><dd><time datetime={ev.start}>{ev.dateText}</time></dd></div>
+          <div><dt>الوقت</dt><dd>{ev.timeText} بتوقيت دمشق</dd></div>
+          <div><dt>المدة</dt><dd>{ev.durationText}</dd></div>
           <div><dt>المكان</dt><dd>عبر الإنترنت على Google Meet</dd></div>
           <div><dt>اللغة</dt><dd>العربية</dd></div>
+          <div><dt>الحضور</dt><dd>بموافقة فريق الحملة على طلب الانضمام</dd></div>
+          <div><dt>تسجيل اللقاء</dt><dd>للتوثيق الداخلي فقط، لا يُنشر ولا يُعالَج بالذكاء الاصطناعي</dd></div>
         </dl>
       </div>
       <div class="btn-row">
-        <a class="btn btn--light" href="https://luma.com/n88xlw7c" target="_blank" rel="noopener">سجّل حضورك</a>
+        <a class="btn btn--light" href={ev.registerUrl} target="_blank" rel="noopener">سجّل حضورك</a>
         <button class="btn btn--ghost-light" type="button" data-ics>أضف إلى تقويمك</button>
       </div>
     </div>
@@ -79,7 +82,7 @@ import Base from '../layouts/Base.astro';
       </ul>
       <p class="note">بعد اللقاء، تعرّف إلى طرق تقديم الأبحاث والمحتوى والتصاميم والمبادرات في صفحة <a href="/contribute.html">ساهم معنا</a>.</p>
     </div>
-    <div class="split__img"><img src="/assets/img/father-son-480.webp" srcset="/assets/img/father-son-480.webp 480w, /assets/img/father-son-900.webp 900w" sizes="(max-width:860px) 92vw, 460px" width="480" height="596" alt="أب يبني مع ابنه مجسمًا من قطع خشبية" loading="lazy"></div>
+    <div class="split__img split__img--art"><img src="/assets/img/invitation.svg" width="600" height="600" alt="مجموعة من الناس داخل دائرة يحتضنها هلال صون، تحيط بهم رموز الإعلام والمحتوى والبحث والحقوق والتصميم والترجمة والمؤسسات والمبادرات" loading="lazy"></div>
   </div>
 </section>
 
@@ -87,7 +90,7 @@ import Base from '../layouts/Base.astro';
   <div class="wrap form-wrap">
     <div>
       <h2 id="reg-h">سجّل حضورك</h2>
-      <p class="lead lead--light">التسجيل عبر منصة Luma، ويخضع لموافقة فريق الحملة. يُعقد اللقاء عبر Google Meet.</p>
+      <p class="lead lead--light">التسجيل عبر منصة Luma، ويخضع لموافقة فريق الحملة. يُعقد اللقاء عبر Google Meet يوم {ev.dateText}، من {ev.timeText} بتوقيت دمشق.</p>
     </div>
     <div class="card-form luma-card">
       <ol class="luma-steps">
@@ -95,7 +98,7 @@ import Base from '../layouts/Base.astro';
         <li><strong>انتظر الموافقة</strong><span>يراجع فريق صون الطلبات، ويصلك بريد عند قبول طلبك.</span></li>
         <li><strong>ادخل اللقاء</strong><span>يصلك رابط Google Meet من Luma، ويظهر في صفحة اللقاء بعد القبول.</span></li>
       </ol>
-      <a class="btn btn--primary luma-btn" href="https://luma.com/n88xlw7c" target="_blank" rel="noopener">سجّل عبر Luma</a>
+      <a class="btn btn--primary luma-btn" href={ev.registerUrl} target="_blank" rel="noopener">سجّل عبر Luma</a>
       <p class="note">التسجيل يتم على منصة Luma، وتنطبق عليه <a href="https://luma.com/privacy-policy" target="_blank" rel="noopener">سياسة خصوصيتها</a>.</p>
     </div>
   </div>
@@ -108,9 +111,9 @@ import Base from '../layouts/Base.astro';
       <p><a class="link-more" href="/faq.html#kickoff">كل الأسئلة</a></p>
     </div>
     <div class="acc">
-      <details><summary>هل المشاركة مجانية؟</summary><p><span class="ph">[الإجابة المؤكدة]</span></p></details>
+      <details><summary>هل المشاركة مجانية؟</summary><p>نعم، المشاركة مجانية. يكفي إرسال طلب الانضمام على Luma، ويخضع الطلب لموافقة فريق الحملة.</p></details>
       <details><summary>كيف أحصل على رابط الدخول؟</summary><p>بعد قبول طلب انضمامك على Luma، يصلك بريد التأكيد ورابط الدخول إلى Google Meet. ويظهر الرابط أيضًا في صفحة اللقاء على Luma بعد القبول.</p></details>
-      <details><summary>هل سيتاح تسجيل اللقاء لاحقًا؟</summary><p><span class="ph">[الإجابة بعد تحديد سياسة التسجيل والنشر]</span></p></details>
+      <details><summary>هل سيتاح تسجيل اللقاء لاحقًا؟</summary><p>لا. {ev.recording}</p></details>
     </div>
   </div>
 </section>
