@@ -14,6 +14,12 @@ jobs:
       - name: Build
         run: |
           if [ -f package.json ]; then npm install --no-audit --no-fund && npm run build; else python3 scripts/check.py; fi
+      - name: Compare with the hand-written pages on main
+        if: hashFiles('package.json') != '' && github.ref != 'refs/heads/main'
+        run: |
+          git fetch --depth=1 origin main
+          mkdir -p /tmp/old && git archive origin/main public | tar -x -C /tmp/old
+          if ls /tmp/old/public/*.html >/dev/null 2>&1; then python3 scripts/compare.py /tmp/old/public dist; fi
       - name: Wrangler dry run (same config Cloudflare deploys)
         run: npx --yes wrangler@latest deploy --dry-run --outdir /tmp/wr 2>&1 | tail -40
       - name: Cloudflare-style build (dashboard build command)
