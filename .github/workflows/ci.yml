@@ -14,6 +14,10 @@ jobs:
       - name: Build
         run: |
           if [ -f package.json ]; then npm install --no-audit --no-fund && npm run build; else python3 scripts/check.py; fi
+      - name: Wrangler dry run (same config Cloudflare deploys)
+        run: npx --yes wrangler@latest deploy --dry-run --outdir /tmp/wr 2>&1 | tail -40
+      - name: Cloudflare-style build (dashboard build command)
+        run: python3 scripts/check.py
       - uses: actions/upload-artifact@v4
         if: hashFiles('package.json') != ''
         with: { name: dist, path: dist, retention-days: 7 }
