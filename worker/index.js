@@ -61,10 +61,15 @@ async function submit(request, env) {
 
   const { type, page, name = null, email = null } = data;
   delete data.type; delete data.page;
-  await env.DB
+  const res = await env.DB
     .prepare('INSERT INTO submissions (type, page, name, email, data, ip_hash, country) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(type, String(page || '').slice(0, 200), name, email, JSON.stringify(data), ipHash, request.cf?.country || null)
     .run();
+
+  // Automated smoke tests (scripts/smoke.py) exercise the real write, then remove their own row.
+  if (page === '/ci' && name === 'CI smoke test') {
+    await env.DB.prepare('DELETE FROM submissions WHERE id = ?').bind(res.meta.last_row_id).run();
+  }
 
   return json({ ok: true });
 }
