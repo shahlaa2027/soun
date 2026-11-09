@@ -6,17 +6,7 @@ const MAX_FIELD = 5000;      // chars per field
 const MAX_BODY = 20000;      // bytes per request
 const RATE_PER_HOUR = 10;    // submissions per IP per hour
 
-const SCHEMA = `CREATE TABLE IF NOT EXISTS submissions (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
-  type TEXT NOT NULL,
-  page TEXT,
-  name TEXT,
-  email TEXT,
-  data TEXT NOT NULL,
-  ip_hash TEXT,
-  country TEXT
-)`;
+// Schema: migrations/0001_submissions.sql (applied to D1 soun-forms).
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -61,8 +51,6 @@ async function submit(request, env) {
 
   const ip = request.headers.get('cf-connecting-ip') || '';
   const ipHash = (await sha256(ip + (env.IP_SALT || 'soun'))).slice(0, 32);
-
-  await env.DB.exec(SCHEMA.replace(/\n\s*/g, ' '));
 
   const recent = await env.DB
     .prepare("SELECT COUNT(*) AS n FROM submissions WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ','now','-1 hour')")
