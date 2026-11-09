@@ -1,4 +1,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import section from '../data/articles-section.json';
+
+/** Articles section switch: while false, no article is built anywhere on the site. */
+export const ARTICLES_PUBLISHED: boolean = section.published;
 
 export type Article = CollectionEntry<'articles'>;
 
@@ -22,6 +26,7 @@ export const hasPage = (a: Article) => Boolean(a.body && a.body.trim());
 
 /** All articles: featured first, then by manual order, then newest first. */
 export async function allArticles() {
+  if (!ARTICLES_PUBLISHED) return [];
   const list = await getCollection('articles');
   return list.sort(
     (a, b) =>

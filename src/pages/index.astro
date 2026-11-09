@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ev from '../data/event.json';
 import report from '../data/report.json';
+import articlesSection from '../data/articles-section.json';
 ---
 <Base title="صون — حملة العدالة الاجتماعية" description="صون حملة مجتمعية تشاركية تعمل بالأدلة والتوثيق على سدّ الفجوة بين مقاصد الشريعة في العدل والرحمة وإجراءات قانون الأحوال الشخصية في سوريا." current="index">
 <section class="hero" aria-labelledby="hero-title">
@@ -126,6 +127,7 @@ import report from '../data/report.json';
   </div>
 </section>
 
+{articlesSection.published && (
 <section class="section section--tint" aria-labelledby="posts-title">
   <div class="wrap">
     <div class="sec-head">
@@ -157,6 +159,7 @@ import report from '../data/report.json';
     </div>
   </div>
 </section>
+)}
 
 <section class="section" aria-labelledby="contrib-title">
   <div class="wrap">

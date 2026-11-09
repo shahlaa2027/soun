@@ -23,6 +23,15 @@ jobs:
             fi
             grep -q 'data-start="2026-11-15' dist/report.html && echo "report.html shows the launch page"
           fi
+      - name: Unpublished articles stay out of the build
+        if: hashFiles('package.json') != ''
+        run: |
+          if grep -q '"published": false' src/data/articles-section.json; then
+            if [ -d dist/articles ] || grep -rl 'class="post' dist --include=*.html; then
+              echo "::error::Article content found in the build while the section is unpublished"; exit 1
+            fi
+            echo "articles section hidden"
+          fi
       - name: Compare with the hand-written pages on main
         if: hashFiles('package.json') != '' && github.ref != 'refs/heads/main'
         run: |

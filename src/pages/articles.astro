@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
-import { allArticles, hrefFor } from '../lib/articles';
+import { allArticles, hrefFor, ARTICLES_PUBLISHED } from '../lib/articles';
 
 const list = await allArticles();
 const featured = list.find((a) => a.data.featured);
@@ -14,7 +14,7 @@ const showSampleNote = list.some((a) => a.data.sample);
     <div>
       <p class="crumbs"><a href="/">الرئيسية</a> / المقالات</p>
       <h1 id="page-title">المقالات</h1>
-      <p>قراءات موثّقة في قضايا الأسرة والعدالة، تُنشر بترخيص مفتوح ما لم يُذكر غير ذلك.</p>
+      <p>{ARTICLES_PUBLISHED ? 'قراءات موثّقة في قضايا الأسرة والعدالة، تُنشر بترخيص مفتوح ما لم يُذكر غير ذلك.' : 'قراءات موثّقة في قضايا الأسرة والعدالة. يُطلق القسم قريبًا.'}</p>
     </div>
     <div class="page-hero__arc" aria-hidden="true">
       <img src="/assets/img/child-school-480.webp" width="480" height="596" alt="">
@@ -23,6 +23,7 @@ const showSampleNote = list.some((a) => a.data.sample);
   </div>
 </section>
 
+{ARTICLES_PUBLISHED ? (
 <section class="section" aria-label="قائمة المقالات" style="padding-top:3rem">
   <div class="wrap">
     <div class="filters">
@@ -50,4 +51,18 @@ const showSampleNote = list.some((a) => a.data.sample);
     {showSampleNote && <p class="note">المقالات المعروضة نماذج لعرض التصميم.</p>}
   </div>
 </section>
+) : (
+<section class="section" aria-labelledby="soon-h" style="padding-top:3rem">
+  <div class="wrap">
+    <div class="band">
+      <h2 id="soon-h">قسم المقالات يُطلق قريبًا</h2>
+      <p>نُعدّ قراءات موثّقة في قضايا الحضانة والنفقة والمشاهدة والإجراءات والسياق القانوني، تُنشر بترخيص مفتوح. تابع صون على منصاتها ليصلك خبر الإطلاق.</p>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn btn--light" href="/kick-off-session.html">اللقاء التعريفي</a>
+        <a class="btn btn--ghost-light" href="/contribute.html">اكتب معنا</a>
+      </div>
+    </div>
+  </div>
+</section>
+)}
 </Base>
