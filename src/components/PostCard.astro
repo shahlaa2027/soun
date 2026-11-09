@@ -1,0 +1,27 @@
+---
+import { CATEGORIES, readTime, type Article } from '../lib/articles';
+interface Props { article: Article; href: string; feature?: boolean; showExcerpt?: boolean }
+const { article, href, feature = false, showExcerpt = true } = Astro.props;
+const d = article.data;
+const label = CATEGORIES[d.categories[0]];
+const meta = [feature && d.author, readTime(d.readMinutes)].filter(Boolean).join('، ');
+---
+{feature ? (
+  <a class="post post--feature" href={href} data-cat={d.categories.join(' ')}>
+    <div class="post__img"><img src={d.image} width={d.imageWidth} height={d.imageHeight} alt={d.imageAlt} loading="lazy"></div>
+    <div>
+      <span class="post__cat">{label}</span>
+      <h2>{d.title}</h2>
+      <p>{d.excerpt}</p>
+      <span class="post__meta">{meta}</span>
+    </div>
+  </a>
+) : (
+  <a class="post" href={href} data-cat={d.categories.join(' ')}>
+    <div class="post__img"><img src={d.image} width={d.imageWidth} height={d.imageHeight} alt={d.imageAlt} loading="lazy"></div>
+    <span class="post__cat">{label}</span>
+    <h3>{d.title}</h3>
+    {showExcerpt && <p>{d.excerpt}</p>}
+    <span class="post__meta">{meta}</span>
+  </a>
+)}

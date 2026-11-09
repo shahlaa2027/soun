@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import timeline from '../data/timeline.json';
+---
+<Base title="الخط الزمني: قانون الأحوال الشخصية السوري عبر الزمن — صون" description="خط زمني قصصي تفاعلي لقانون الأحوال الشخصية في سوريا من الفقه الحنفي غير المقنّن إلى اليوم، مع تركيز على أحكام الأسرة للمسلمين." current="timeline">
+<link slot="head" rel="stylesheet" href="/assets/css/timeline.css">
+<div class="tl" id="timeline">
+  <section class="tl-cover" aria-labelledby="tl-title">
+    <div class="tl-wrap tl-cover__in">
+      <div>
+        <p class="tl-eyebrow">صون — خط زمني موثّق</p>
+        <h1 id="tl-title">قانون الأحوال الشخصية السوري عبر الزمن</h1>
+        <p class="tl-cover__lead" id="tl-lead"></p>
+        <div class="tl-cover__actions">
+          <a class="tl-btn tl-btn--light" href="#tl-start">ابدأ القراءة</a>
+          <a class="tl-btn tl-btn--ghost" href="#tl-refs">المراجع</a>
+        </div>
+        <p class="tl-cover__hint"><span class="tl-star-ico" aria-hidden="true"></span> حدث يخص أحكام الأسرة للمسلمين، وهي محور هذه القصة. اضغط أي حدث على الشريط لتنتقل إليه.</p>
+      </div>
+      <div class="tl-embrace" aria-hidden="true"><img id="tl-cover-img" alt="" width="800" height="447"></div>
+    </div>
+  </section>
+
+  <div class="tl-rail" id="tl-rail" aria-label="الشريط الزمني">
+    <div class="tl-rail__bar">
+      <label class="tl-lens"><button class="tl-switch" role="switch" aria-checked="true" id="tl-lens"></button><span>التركيز على أحكام المسلمين</span></label>
+      <span class="tl-legend-mini" aria-hidden="true"><i class="lg-m"></i>يخص المسلمين <i class="lg-g"></i>عام <i class="lg-c"></i>طوائف ومناطق</span>
+      <nav class="tl-jumps" aria-label="أقسام الصفحة"><a href="#tl-today">اليوم</a><a href="#tl-glossary">المصطلحات</a><a href="#tl-refs">المراجع</a></nav>
+    </div>
+    <div class="tl-stagewrap">
+      <div class="tl-track" id="tl-track"><div class="tl-track__in" id="tl-trackin"></div></div>
+      <div class="tl-tools">
+        <button type="button" id="tl-zin" aria-label="تكبير">+</button>
+        <button type="button" id="tl-zout" aria-label="تصغير">−</button>
+        <button type="button" id="tl-fit" aria-label="عرض الخط الزمني كاملًا" title="عرض الكل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+    <div class="tl-mini" id="tl-mini" aria-hidden="true"><div class="tl-mini__in" id="tl-minin"></div><div class="tl-mini__win" id="tl-win"></div></div>
+    <div class="tl-rail__progress"><span id="tl-prog"></span></div>
+  </div>
+
+  <div class="tl-body" id="tl-start"></div>
+
+  <section class="tl-section tl-section--tint" id="tl-glossary" aria-labelledby="tl-gl-h">
+    <div class="tl-wrap">
+      <h2 class="tl-h2" id="tl-gl-h">المصطلحات وحدود العمل</h2>
+      <dl class="tl-glossary" id="tl-gl"></dl>
+      <h3 class="tl-h3">معاني الحالات</h3>
+      <div class="tl-statuses" id="tl-stl"></div>
+      <div class="tl-caveats"><strong>حدود هذا العمل</strong><ul id="tl-cav"></ul><p>هذه الصفحة للمعرفة العامة ولا تُغني عن استشارة محامٍ.</p></div>
+    </div>
+  </section>
+
+  <section class="tl-section" id="tl-refs" aria-labelledby="tl-refs-h">
+    <div class="tl-wrap">
+      <div class="tl-refs__head">
+        <div><h2 class="tl-h2" id="tl-refs-h">المراجع</h2><p id="tl-refs-intro"></p></div>
+        <div class="tl-search"><label class="tl-sr" for="tl-rq">ابحث في المراجع</label><input id="tl-rq" type="search" placeholder="ابحث باسم المصدر أو الموقع"></div>
+      </div>
+      <div id="tl-refs-body"></div>
+    </div>
+  </section>
+</div>
+
+
+<script slot="scripts" is:inline set:html={`window.SOUN_TL=${JSON.stringify(timeline).replace(/</g, "\\u003c")};`} />
+<script slot="scripts" is:inline src="/assets/js/timeline.js" defer></script>
+</Base>

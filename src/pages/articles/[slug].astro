@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { render } from 'astro:content';
+import { allArticles, hasPage, hrefFor, CATEGORIES, readTime, arDate } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const list = await allArticles();
+  return list.filter(hasPage).map((article) => ({ params: { slug: article.id }, props: { article, list } }));
+}
+
+const { article, list } = Astro.props;
+const d = article.data;
+const { Content } = await render(article);
+const cat = d.categories[0];
+const related = list
+  .filter((a) => a.id !== article.id)
+  .sort((a, b) => Number(b.data.categories.includes(cat)) - Number(a.data.categories.includes(cat)))
+  .slice(0, 3);
+---
+<Base title={`${d.title} — صون`} description={d.lead ?? d.excerpt} current="articles" image={d.image}>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+
+<article class="single">
+  <header class="single__head wrap">
+    <p class="crumbs crumbs--dark"><a href="/">الرئيسية</a> / <a href="/articles.html">المقالات</a> / {CATEGORIES[cat]}</p>
+    <h1>{d.title}</h1>
+    {d.lead && <p class="lead">{d.lead}</p>}
+    <p class="single__meta">
+      {d.author && <span>{d.author}</span>}
+      <span>{d.date ? <time datetime={d.date.toISOString().slice(0, 10)}>{arDate(d.date)}</time> : <span class="ph">[تاريخ النشر]</span>}</span>
+      <span>{readTime(d.readMinutes)}</span>
+      <span>ترخيص CC BY 4.0</span>
+    </p>
+  </header>
+  <figure class="single__img wrap"><img src={d.image} width={d.imageWidth} height={d.imageHeight} alt={d.imageAlt}></figure>
+
+  <div class="wrap single__body">
+    <div class="prose">
+      {d.sample && <div class="draft-note"><strong>نص تجريبي.</strong> يعرض هذا المقال طريقة تنسيق المقالات على الموقع.</div>}
+      <Content />
+    </div>
+
+    <aside class="license-box" aria-labelledby="lic-h">
+      <h2 id="lic-h">أعد استخدام هذا المقال</h2>
+      <p>هذا المقال متاح وفق ترخيص <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" rel="license noopener">CC BY 4.0</a>. يمكنك نشره وتعديله، بشرط ذكر المصدر والتعديلات.</p>
+      <p class="attribution" id="attr">استنادًا إلى «{d.title}»، المنشورة بواسطة صون، وفق ترخيص CC BY 4.0. هذه النسخة مستقلة وغير معتمدة رسميًا من صون.</p>
+      <button class="btn btn--ghost" type="button" data-copy-target="attr">نسخ صيغة النسب</button>
+      <div class="share-mini" data-share-text={d.title}>
+        <span>شارك:</span>
+        <a data-net="whatsapp" href="#" target="_blank" rel="noopener">واتساب</a>
+        <a data-net="telegram" href="#" target="_blank" rel="noopener">تيليغرام</a>
+        <a data-net="x" href="#" target="_blank" rel="noopener">X</a>
+        <a data-net="facebook" href="#" target="_blank" rel="noopener">فيسبوك</a>
+      </div>
+    </aside>
+  </div>
+</article>
+
+{related.length > 0 && (
+<section class="section section--tint" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="rel-h">مقالات ذات صلة</h2><a class="link-more" href="/articles.html">كل المقالات</a></div>
+    <div class="posts">
+      {related.map((a) => <PostCard article={a} href={hrefFor(a, list)} showExcerpt={false} />)}
+    </div>
+  </div>
+</section>
+)}
+</Base>

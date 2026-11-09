@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { allArticles, hrefFor } from '../lib/articles';
+
+const list = await allArticles();
+const featured = list.find((a) => a.data.featured);
+const rest = list.filter((a) => a !== featured);
+const showSampleNote = list.some((a) => a.data.sample);
+---
+<Base title="المقالات — صون" description="مقالات وقراءات موثّقة في قضايا الأسرة والحضانة والنفقة والإجراءات، من صون والمساهمين فيها." current="articles">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="/">الرئيسية</a> / المقالات</p>
+      <h1 id="page-title">المقالات</h1>
+      <p>قراءات موثّقة في قضايا الأسرة والعدالة، تُنشر بترخيص مفتوح ما لم يُذكر غير ذلك.</p>
+    </div>
+    <div class="page-hero__arc" aria-hidden="true">
+      <img src="/assets/img/child-school-480.webp" width="480" height="596" alt="">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="soun-grad-s" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D3145A"/><stop offset=".5" stop-color="#92278E"/><stop offset="1" stop-color="#2E3191"/></linearGradient></defs><path fill="none" stroke="url(#soun-grad-s)" stroke-width="7" stroke-linecap="round" d="M15.60 25.91 A42 42 0 1 0 89.47 64.36"/><path fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-linecap="round" d="M66.42 4.89 A48 48 0 0 1 86.77 80.85"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="قائمة المقالات" style="padding-top:3rem">
+  <div class="wrap">
+    <div class="filters">
+      <div class="chips chips--filter" role="group" aria-label="التصنيفات">
+        <button type="button" class="is-on" data-filter="all" aria-pressed="true">الكل</button>
+        <button type="button" data-filter="custody" aria-pressed="false">الحضانة</button>
+        <button type="button" data-filter="alimony" aria-pressed="false">النفقة</button>
+        <button type="button" data-filter="visit" aria-pressed="false">المشاهدة والاستزارة</button>
+        <button type="button" data-filter="procedure" aria-pressed="false">الإجراءات</button>
+        <button type="button" data-filter="law" aria-pressed="false">السياق القانوني</button>
+      </div>
+      <div class="search search--inline">
+        <label for="as" class="sr-only">ابحث في المقالات</label>
+        <input id="as" type="search" placeholder="ابحث في المقالات" autocomplete="off">
+      </div>
+    </div>
+
+    {featured && <PostCard article={featured} href={hrefFor(featured, list)} feature />}
+
+    <div class="posts" style="margin-top:var(--gap)" id="post-list">
+      {rest.map((a) => <PostCard article={a} href={hrefFor(a, list)} />)}
+    </div>
+    <p class="empty" hidden>لا توجد مقالات تطابق بحثك. جرّب كلمة أخرى أو اختر «الكل».</p>
+    <nav class="pager" aria-label="صفحات المقالات"><a aria-current="page" href="#">١</a><a href="#">٢</a><a href="#">٣</a><a href="#">التالي</a></nav>
+    {showSampleNote && <p class="note">المقالات المعروضة نماذج لعرض التصميم.</p>}
+  </div>
+</section>
+</Base>

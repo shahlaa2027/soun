@@ -1,0 +1,26 @@
+---
+import Socials from './Socials.astro';
+import nav from '../data/nav.json';
+import site from '../data/site.json';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="topbar"><div class="wrap"><p class="topbar__lbl">تابعوا صون على منصّاتها <bdi dir="ltr">@soun4sy</bdi></p><Socials variant="bar" /></div></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="صون — حملة العدالة الاجتماعية، الصفحة الرئيسية">
+      <img src="/assets/img/symbol-96.webp" width="52" height="52" alt="">
+      <svg class="brand__word" aria-hidden="true" focusable="false"><use href="#soun-wordmark"/></svg>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M9 17h11"/></svg>
+      القائمة
+    </button>
+    <nav class="nav" id="site-nav" aria-label="القائمة الرئيسية">
+      {nav.map((item) => <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a>)}
+      <a class="btn btn--primary" href={site.registerUrl} target="_blank" rel="noopener">سجّل في اللقاء</a>
+    </nav>
+    <a class="btn btn--primary header-cta" href={site.registerUrl} target="_blank" rel="noopener">سجّل في اللقاء</a>
+  </div>
+</header>

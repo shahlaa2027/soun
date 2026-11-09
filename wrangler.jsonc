@@ -2,9 +2,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "soun-site",
   "main": "worker/index.js",
+  // Astro builds the site into dist/ before every deploy (Cloudflare and preview builds).
+  "build": { "command": "npm run build" },
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
+    "not_found_handling": "404-page",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/"],
     "html_handling": "none"

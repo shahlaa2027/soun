@@ -1,0 +1,42 @@
+[
+  {
+    "href": "/",
+    "key": "index",
+    "label": "الرئيسية"
+  },
+  {
+    "href": "/about.html",
+    "key": "about",
+    "label": "من نحن"
+  },
+  {
+    "href": "/timeline.html",
+    "key": "timeline",
+    "label": "الخط الزمني"
+  },
+  {
+    "href": "/articles.html",
+    "key": "articles",
+    "label": "المقالات"
+  },
+  {
+    "href": "/report.html",
+    "key": "report",
+    "label": "التقرير الأول"
+  },
+  {
+    "href": "/kick-off-session.html",
+    "key": "kick-off-session",
+    "label": "اللقاء التعريفي"
+  },
+  {
+    "href": "/contribute.html",
+    "key": "contribute",
+    "label": "ساهم معنا"
+  },
+  {
+    "href": "/faq.html",
+    "key": "faq",
+    "label": "الأسئلة العامة"
+  }
+]

@@ -1,0 +1,50 @@
+---
+import WordmarkSymbol from '../components/WordmarkSymbol.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;          // full <title>
+  description: string;
+  current?: string;       // nav key to mark as current
+  image?: string;         // social preview image, root-relative
+}
+const { title, description, current, image = site.ogImage } = Astro.props;
+const path = Astro.url.pathname === '/index.html' ? '/' : Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, alternateName: 'Soun', sameAs: site.sameAs };
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#2E3191">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={new URL(image, site.url).href}>
+<meta property="og:url" content={canonical}>
+<link rel="canonical" href={canonical}>
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/zarid-vf.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/lama-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<slot name="head" />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+</head>
+<body>
+<WordmarkSymbol />
+<SiteHeader current={current} />
+<main id="main">
+<slot />
+</main>
+<SiteFooter />
+<script is:inline src="/assets/js/main.js" defer></script>
+<slot name="scripts" />
+</body>
+</html>
