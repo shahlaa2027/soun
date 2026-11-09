@@ -72,6 +72,8 @@ p{margin:0 0 1em}
 .btn{display:inline-flex;align-items:center;gap:.6em;font:500 1rem/1 var(--f-body);padding:1em 1.6em;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .btn--primary{background:var(--blue);color:#fff}
 .btn--primary:hover{background:#24277A}
+.btn--pink{background:var(--pink);color:#fff;box-shadow:0 8px 20px -10px rgba(211,20,90,.6)}
+.btn--pink:hover{background:#B5104C}
 .btn--light{background:#fff;color:var(--blue)}
 .btn--light:hover{background:var(--blue-08)}
 .btn--ghost{border-color:currentColor;color:var(--blue);background:transparent}
@@ -710,3 +712,4 @@ html[dir=rtl] .single__img img{border-radius:var(--r-lg) var(--r-lg) 220px var(-
   .table-wrap--cards tr>:last-child{padding-bottom:1rem}
 }
 .path{min-width:0}.path a[href^="mailto:"]{overflow-wrap:anywhere}
+@media (min-width:1081px) and (max-width:1399px){.header-cta .cta-date{display:none}}
