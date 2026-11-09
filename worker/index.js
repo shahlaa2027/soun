@@ -77,6 +77,8 @@ export default {
       catch (e) { console.error(e); return json({ message: 'تعذّر الإرسال. حاول مجددًا بعد قليل.' }, 500); }
     }
     if (url.pathname.startsWith('/api/')) return json({ message: 'Not found' }, 404);
+    // html_handling is "none" (URLs keep their .html), so map the root to index.html ourselves.
+    if (url.pathname === '/') return env.ASSETS.fetch(new Request(new URL('/index.html', url), request));
     return env.ASSETS.fetch(request);
   },
 };
