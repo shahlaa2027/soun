@@ -175,14 +175,6 @@
 .tl .tl-ev.is-flash{animation:tl-flash 1.6s ease-out}
 @keyframes tl-flash{0%,30%{background:#FFF0F6;box-shadow:0 0 0 16px #FFF0F6}100%{background:transparent;box-shadow:0 0 0 16px transparent}}
 @media (prefers-reduced-motion:reduce){.tl .tl-ev.is-flash{animation:none}}
-.tl .tl-visual{position:relative;margin:0;aspect-ratio:5/4;width:100%;border-radius:28px 28px 28px 180px;overflow:hidden;background:var(--blue);box-shadow:-18px 18px 0 var(--blue-20)}
-.tl .tl-ev--alt .tl-visual{border-radius:28px 28px 180px 28px;box-shadow:18px 18px 0 var(--blue-20)}
-.tl .tl-visual svg.art{position:absolute;inset:0;width:100%;height:100%}
-.tl .tl-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tl .tl-visual--photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(34,36,111,.7),transparent 55%)}
-.tl .tl-yr{position:absolute;bottom:.15rem;inset-inline-end:1.1rem;z-index:1;font-family:var(--f-head);font-weight:900;font-size:clamp(3rem,2rem + 4vw,6.2rem);color:#fff;line-height:1;text-shadow:0 2px 24px rgba(31,33,80,.35);direction:ltr}
-.tl .tl-visual.is-muslim{box-shadow:-18px 18px 0 var(--blue-20),0 0 0 4px #fff,0 0 0 6px var(--pink)}
-.tl .tl-ev--alt .tl-visual.is-muslim{box-shadow:18px 18px 0 var(--blue-20),0 0 0 4px #fff,0 0 0 6px var(--pink)}
 .tl .tl-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-bottom:.8rem}
 .tl .tl-date{font-family:var(--f-head);font-weight:800;font-size:clamp(1.4rem,1.1rem + 1.2vw,2.1rem);color:var(--pink);line-height:1.1;margin-inline-end:.4rem}
 .tl .tl-pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:500;border-radius:999px;padding:.22em .8em;background:#fff;border:1px solid var(--line);color:var(--ink-soft);white-space:nowrap}
@@ -268,8 +260,6 @@
   .tl .tl-cover-embrace{width:min(60%,240px);order:-1;margin-inline:auto}
   .tl .tl-ev,.tl .tl-thread{display:flex;flex-direction:column;align-items:stretch;gap:1.1rem}
   .tl .tl-ev--alt .tl-visual{order:0}
-  .tl .tl-visual,.tl .tl-ev--alt .tl-visual{aspect-ratio:16/10;border-radius:20px 20px 20px 90px;box-shadow:-10px 10px 0 var(--blue-20)}
-  .tl .tl-visual.is-muslim,.tl .tl-ev--alt .tl-visual.is-muslim{box-shadow:-10px 10px 0 var(--blue-20),0 0 0 3px #fff,0 0 0 5px var(--pink)}
   .tl .tl-reflist{grid-template-columns:1fr}
   .tl .tl-today__list{grid-template-columns:1fr}
 }
@@ -280,9 +270,6 @@
 .admin-bar .tl{--site-hdr:116px}
 @media (max-width:782px){.admin-bar .tl{--site-hdr:130px}}
 /* الرقم اتجاهه ltr، لذا نستخدم مواضع فيزيائية: بعيدًا عن الزاوية الكبيرة المستديرة */
-.tl .tl-yr{inset-inline:auto;right:1.1rem;left:auto}
-.tl .tl-ev--alt .tl-yr{right:auto;left:1.1rem}
-@media (max-width:860px){.tl .tl-ev--alt .tl-yr{left:auto;right:1.1rem}}
 
 /* غلاف الخط الزمني: هلالا الشعار نفسهما في الصفحة الرئيسية */
 
@@ -296,3 +283,21 @@
 .tl .tl-onward b{font-size:.74rem;font-weight:700;white-space:nowrap;padding-inline-start:.2rem}
 @media (prefers-reduced-motion:no-preference){.tl .tl-onward svg{animation:tl-onward 1.8s ease-in-out infinite}}
 @keyframes tl-onward{50%{transform:translateX(-6px)}}
+
+/* ---------- صورة الحدث: دائرة يحتضنها هلال الشعار ---------- */
+.tl .tl-visual{position:relative;margin:0 auto;width:min(100%,430px);isolation:isolate}
+@media (max-width:860px){.tl .tl-visual{width:min(78%,320px)}}
+.tl .tl-visual::before{content:"";position:absolute;left:-6%;right:-6%;top:-6%;aspect-ratio:1;z-index:-1;background:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22><stop offset=%220%22 stop-color=%22%23D3145A%22/><stop offset=%22.5%22 stop-color=%22%2392278E%22/><stop offset=%221%22 stop-color=%22%232E3191%22/></linearGradient></defs><path fill=%22url(%23g)%22 d=%22M98.75 58.60 A49.50 49.50 0 1 1 41.40 1.25 A47.38 47.38 0 1 0 98.75 58.60Z%22/><path fill=%22%232E3191%22 opacity=%22.85%22 d=%22M61.14 1.77 A49.50 49.50 0 0 1 99.13 56.03 A55.72 55.72 0 0 0 61.14 1.77Z%22/></svg>") center/contain no-repeat;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.tl .tl-ev--alt .tl-visual::before{transform:scaleX(-1)}
+.tl .tl-ev:hover .tl-visual::before{transform:rotate(-10deg)}
+.tl .tl-ev--alt:hover .tl-visual::before{transform:scaleX(-1) rotate(-10deg)}
+.tl .tl-vc{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--blue);border:6px solid #fff;box-shadow:0 22px 44px -24px rgba(46,49,145,.55)}
+.tl .tl-vc svg.art{position:absolute;inset:0;width:100%;height:100%}
+.tl .tl-vc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tl .tl-visual.has-photo .tl-vc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(34,36,111,.72),transparent 50%);pointer-events:none}
+.tl .tl-yr{position:absolute;left:0;right:0;bottom:9%;z-index:1;text-align:center;font-family:var(--f-head);font-weight:900;font-size:clamp(2.2rem,1.6rem + 2.4vw,4rem);color:#fff;line-height:1;text-shadow:0 2px 24px rgba(31,33,80,.45);direction:ltr}
+.tl .tl-visual.is-muslim .tl-vc{border-color:#fff;box-shadow:0 0 0 3px var(--pink),0 22px 44px -24px rgba(46,49,145,.55)}
+.tl .tl-credit{margin-top:1rem;text-align:center;font-size:.76rem;line-height:1.5}
+.tl .tl-credit a{color:var(--ink-soft);text-decoration:none}
+.tl .tl-credit a:hover{color:var(--blue);text-decoration:underline}
+.tl .tl-credit span{opacity:.8}

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import timeline from '../data/timeline.json';
 ---
 <Base title="الخط الزمني: قانون الأحوال الشخصية السوري عبر الزمن — صون" description="خط زمني قصصي تفاعلي لقانون الأحوال الشخصية في سوريا من الفقه الحنفي غير المقنّن إلى اليوم، مع تركيز على أحكام الأسرة للمسلمين." current="timeline">
-<link slot="head" rel="stylesheet" href="/assets/css/timeline.css?v=20261110">
+<link slot="head" rel="stylesheet" href="/assets/css/timeline.css?v=20261110b">
 <div class="tl" id="timeline">
   <section class="tl-cover" aria-labelledby="tl-title">
     <div class="tl-wrap tl-cover__in">
@@ -66,5 +66,5 @@ import timeline from '../data/timeline.json';
 
 
 <script slot="scripts" is:inline set:html={`window.SOUN_TL=${JSON.stringify(timeline).replace(/</g, "\\u003c")};`} />
-<script slot="scripts" is:inline src="/assets/js/timeline.js?v=20261110" defer></script>
+<script slot="scripts" is:inline src="/assets/js/timeline.js?v=20261110b" defer></script>
 </Base>

@@ -1461,5 +1461,99 @@
     ]
    }
   ]
- }
+ },
+ "commons": {
+   "ott_mosque": {
+     "file": "Damascus. General interior view - court of Great Mosque - Bonfils. LCCN92513505.jpg",
+     "cap": "صحن الجامع الأموي في دمشق، القرن التاسع عشر",
+     "by": "فيليكس بونفيس",
+     "lic": "ملكية عامة (مكتبة الكونغرس)",
+     "alt": "صحن الجامع الأموي في دمشق، القرن التاسع عشر"
+   },
+   "dam_house": {
+     "file": "The court of a house, Damascus, Holy Land, (i.e. Syria)-LCCN2002724985.jpg",
+     "cap": "فناء بيت دمشقي، نحو 1890–1900",
+     "by": "شركة ديترويت للنشر",
+     "lic": "ملكية عامة (مكتبة الكونغرس)",
+     "alt": "فناء بيت دمشقي، نحو 1890–1900"
+   },
+   "azm": {
+     "file": "Damascus Azem paleis.jpg",
+     "cap": "قصر العظم، مقر الوالي العثماني في دمشق",
+     "by": "Dickelbers",
+     "lic": "CC BY-SA 3.0",
+     "alt": "قصر العظم، مقر الوالي العثماني في دمشق"
+   },
+   "dam_1920": {
+     "file": "Damascus and environs. Damascus. The Omyad Hotel. Facing the city square LOC matpc.06446.jpg",
+     "cap": "ساحة المدينة في دمشق، 1920",
+     "by": "مجموعة ماتسون",
+     "lic": "ملكية عامة (مكتبة الكونغرس)",
+     "alt": "ساحة المدينة في دمشق، 1920"
+   },
+   "dam_1940s": {
+     "file": "Damascus. Jamal Pasha Boulevard, east end LOC matpc.00594.jpg",
+     "cap": "جادة جمال باشا في دمشق، 1940–1946",
+     "by": "مجموعة ماتسون",
+     "lic": "ملكية عامة (مكتبة الكونغرس)",
+     "alt": "جادة جمال باشا في دمشق، 1940–1946"
+   },
+   "druze": {
+     "file": "Jebel el-Druze & Hauran. Kanawat. The Roman pavement of the town square showing ornamental doorway on the right LOC matpc.17230.jpg",
+     "cap": "قنوات في جبل الدروز، النصف الأول من القرن العشرين",
+     "by": "مجموعة ماتسون",
+     "lic": "ملكية عامة (مكتبة الكونغرس)",
+     "alt": "قنوات في جبل الدروز، النصف الأول من القرن العشرين"
+   },
+   "parliament": {
+     "file": "Syria parliament building, 1950–1955.jpg",
+     "cap": "مبنى البرلمان السوري، 1950–1955",
+     "by": "ويكيميديا كومنز",
+     "lic": "انظر صفحة الملف",
+     "alt": "مبنى البرلمان السوري، 1950–1955"
+   },
+   "umayyad_sq": {
+     "file": "Umayyad Square, Damascus.jpg",
+     "cap": "ساحة الأمويين في دمشق",
+     "by": "Bernard Gagnon",
+     "lic": "CC BY-SA",
+     "alt": "ساحة الأمويين في دمشق"
+   },
+   "umayyad_court": {
+     "file": "Damascus, Syria, The Umayyad Mosque, The Courtyard.jpg",
+     "cap": "صحن الجامع الأموي في دمشق",
+     "by": "Vyacheslav Argenberg",
+     "lic": "CC BY 4.0",
+     "alt": "صحن الجامع الأموي في دمشق"
+   },
+   "mariamite": {
+     "file": "Mariamite Cathedral of Damascus.jpg",
+     "cap": "الكاتدرائية المريمية في دمشق",
+     "by": "Dan Palraz",
+     "lic": "CC BY-SA 4.0",
+     "alt": "الكاتدرائية المريمية في دمشق"
+   },
+   "mariamite_bell": {
+     "file": "Damascus Mariamite Cathedral the belfry.jpg",
+     "cap": "برج أجراس الكاتدرائية المريمية في دمشق",
+     "by": "Bryn Pinzgauer",
+     "lic": "CC BY 2.0",
+     "alt": "برج أجراس الكاتدرائية المريمية في دمشق"
+   },
+   "qamishli": {
+     "file": "Kamishly view.jpg",
+     "cap": "شارع شكري القوتلي في القامشلي",
+     "by": "Arab Salsa",
+     "lic": "ملكية عامة",
+     "alt": "شارع شكري القوتلي في القامشلي"
+   },
+   "un": {
+     "file": "United Nations HQ.jpg",
+     "cap": "مقر الأمم المتحدة في نيويورك",
+     "by": "Dendodge",
+     "lic": "انظر صفحة الملف",
+     "alt": "مقر الأمم المتحدة في نيويورك"
+   }
+ },
+ "eventPhoto": {"e01": "ott_mosque", "e02": "dam_house", "e03": "azm", "e04": "druze", "e05": "dam_1920", "e06": "dam_1940s", "e07": "ott_mosque", "e08": "dam_1920", "e09": "umayyad_court", "e10": "dam_1940s", "e11": "parliament", "e12": "parliament", "e13": "dam_1940s", "e14": "parliament", "e15": "dam_house", "e16": "un", "e17": "dam_house", "e18": "umayyad_sq", "e19": "mariamite", "e20": "mariamite_bell", "e21": "mariamite", "e22": "umayyad_sq", "e23": "umayyad_sq", "e24": "umayyad_sq", "e25": "mariamite_bell", "e26": "mariamite", "e27": "parliament", "e28": "qamishli", "e29": "umayyad_sq", "e30": "mariamite_bell", "e31": "umayyad_court", "e32": "umayyad_sq", "e33": "parliament", "e34": "qamishli", "e35": "dam_house", "e36": "umayyad_sq", "e37": "parliament", "e38": "dam_house", "e39": "umayyad_court", "e40": "qamishli", "e41": "parliament"}
 }

@@ -47,13 +47,17 @@ function art(kind,muslim){
 }
 function yearOf(e){const m=String(e.date).match(/\d{4}/);return m?m[0]:'';}
 
+/* صور حقيقية من ويكيميديا كومنز (ملكية عامة أو تراخيص حرة) مع نسبتها؛ الرسم الأصلي يبقى بديلًا إن تعذّر التحميل */
+const COMMONS=CFG.commons||{}, EPH=CFG.eventPhoto||{};
+const cUrl=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
+const cPage=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/ /g,'_'));
+const photoOf=e=>COMMONS[EPH[e.id]];
 function visual(e){
-  const muslim=e.focus==='muslim';
-  if(e.vis.startsWith('photo:')){
-    const name=e.vis.slice(6), sz=name==='family-damascus'?1400:900;
-    return `<figure class="tl-visual tl-visual--photo${muslim?' is-muslim':''}"><img src="${IMG}${name}-${sz}.webp" alt="${esc(PHOTOS[name]||'')}" loading="lazy"><span class="tl-yr">${yearOf(e)}</span></figure>`;
-  }
-  return `<figure class="tl-visual${muslim?' is-muslim':''}">${art(e.vis,muslim)}<span class="tl-yr">${yearOf(e)}</span></figure>`;
+  const muslim=e.focus==='muslim', p=photoOf(e);
+  const artKey=e.vis.startsWith('photo:')?'amend':e.vis;
+  const img=p?`<img src="${cUrl(p.file,720)}" alt="${esc(p.alt||p.cap)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var f=this.closest('figure');if(f){f.classList.remove('has-photo');var c=f.querySelector('.tl-credit');if(c)c.remove();}this.remove()">`:'';
+  const cap=p?`<figcaption class="tl-credit"><a href="${cPage(p.file)}" target="_blank" rel="noopener">${esc(p.cap)}<span> · ${esc(p.by)} · ${esc(p.lic)}</span></a></figcaption>`:'';
+  return `<figure class="tl-visual${muslim?' is-muslim':''}${p?' has-photo':''}"><div class="tl-vc">${art(artKey,muslim)}${img}<span class="tl-yr">${yearOf(e)}</span></div>${cap}</figure>`;
 }
 const fmtDate=d=>{const m=String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); if(!m) return ar(d); const mo=['','كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'][+m[2]]; return (m[3]?ar(+m[3])+' ':'')+mo+' '+ar(m[1]);};
 const pills=e=>`<span class="tl-pill">${esc(e.type)}</span><span class="tl-pill tl-pill--status" style="--sc:var(${SC[e.status]||'--s-unknown'})">${esc(e.status)}</span>${e.focus==='muslim'?`<span class="tl-pill tl-pill--muslim">${STAR}يخص أحكام المسلمين</span>`:''}`;
@@ -176,7 +180,7 @@ function drawTrack(){
     if(!lane) return;
     lane.end=x+w;
     const top=lane.y, conTop=lane.side==='up'?top+24:G.axis, conH=lane.side==='up'?G.axis-top-24:top-G.axis;
-    const ico=e.vis.startsWith('photo:')?`<img src="${IMG}${e.vis.slice(6)}-480.webp" alt="" loading="lazy">`:(e.focus==='muslim'?STAR:'<i></i>');
+    const ph=photoOf(e); const ico=ph?`<img src="${cUrl(ph.file,96)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:(e.focus==='muslim'?STAR:'<i></i>');
     h+=`<span class="tl-con${dim?' is-dim':''}" data-id="${e.id}" style="right:${x}px;top:${conTop}px;height:${conH}px;--sc:${sc}"></span>`;
     h+=`<a class="tl-lb${e.focus==='muslim'?' is-muslim':''}${dim?' is-dim':''}" href="#${e.id}" data-id="${e.id}" style="right:${x-11}px;top:${top}px;max-width:${w}px;--sc:${sc}" title="${esc(e.date)} — ${esc(e.title)}"><span class="ico">${ico}</span><span class="tx"><b>${ar(yr)}</b> ${esc(txt)}</span></a>`;
   });
