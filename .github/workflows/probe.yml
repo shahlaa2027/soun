@@ -1,0 +1,13 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for U in https://astro-soun-site.fatimaalsawadi.workers.dev https://soun4sy.online; do
+            echo "== $U"
+            curl -sSI "$U/timeline.html" | grep -iE "^(HTTP|cache-control|cf-cache-status|age|etag)" || true
+            curl -sS "$U/timeline.html" | grep -oE 'timeline\.(js|css)(\?v=[0-9a-z]+)?|tl-cover-embrace|"commons"' | sort | uniq -c
+            curl -sS "$U/assets/js/timeline.js?v=20261110b" | grep -c "tl-vc" || true
+          done
