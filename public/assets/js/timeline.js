@@ -135,24 +135,32 @@ const FLAGS={
 FLAGS.assad2={t:'علم الجمهورية العربية السورية (1980–2024)',s:FLAGS.assad1.s};
 FLAGS.transition.s=FLAGS.independence.s;
 const flag=(id,cls)=>FLAGS[id]?`<svg class="${cls||'tl-flag'}" viewBox="0 0 30 20" role="img" aria-label="${esc(FLAGS[id].t)}"><title>${esc(FLAGS[id].t)}</title>${FLAGS[id].s}<rect width="30" height="20" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".6"/></svg>`:'';
-const ERA_Y={ottoman:[1800,1918.5],mandate:[1918.5,1946],independence:[1946,1970],assad1:[1970,2000],assad2:[2000,2024.93],transition:[2024.93,2027.2]};
+const ERA_Y={ottoman:[1800,1918.5],mandate:[1918.5,1946],independence:[1946,1970],assad1:[1970,2000],assad2:[2000,2024.93],transition:[2024.93,2027.35]};
+const T0=2024.93, END=2028.4; /* المرحلة السادسة تُعرض عريضة ولو قصرت مدتها */
 const shortT=t=>{ let s=String(t).split(/ — |: |«/)[0].trim(); return s.length>34?s.slice(0,33)+'…':s; };
 let zoom=1, mobile=false;
 const PAD=40;
 const LAYOUT=()=>mobile?{up:[86,58],axis:120,down:[150,180],h:214}:{up:[118,88,58],axis:152,down:[184,214,244],h:278};
-function xOf(y,z){ z=z||zoom; const pre=150*z, ppy=(mobile?10:14)*z; return PAD+(y<1917?(y-1800)/117*pre:pre+(y-1917)*ppy); }
+function xOf(y,z){ z=z||zoom; const pre=150*z, ppy=(mobile?10:14)*z, post=(mobile?95:160)*z;
+  if(y<1917) return PAD+(y-1800)/117*pre;
+  if(y<=T0) return PAD+pre+(y-1917)*ppy;
+  return PAD+pre+(T0-1917)*ppy+(y-T0)*post; }
 function drawTrack(){
   mobile=window.innerWidth<720;
   const G=LAYOUT(); rail.style.setProperty('--axis',G.axis+'px'); rail.style.setProperty('--trackH',G.h+'px');
-  const W=xOf(2027.2)+PAD; tin.style.width=W+'px';
+  const W=xOf(END)+PAD; tin.style.width=W+'px';
   let h='';
   // المراحل والأعلام
   DATA.eras.forEach(er=>{ const [a,b]=ERA_Y[er.id]||[1800,1800]; const r=xOf(a), w=xOf(b)-xOf(a);
-    h+=`<span class="tl-eraline" style="right:${r}px"></span><a class="tl-band" href="#era-${er.id}" data-era="${er.id}" style="right:${r+2}px;width:${w-4}px" title="${esc(er.label)}">${flag(er.id)}<span class="n">${esc(er.label)}</span><small>${ar(er.from)} – ${ar(er.to)}</small></a>`; });
+    const ongoing=er.id==='transition';
+    h+=`<span class="tl-eraline" style="right:${r}px"></span><a class="tl-band${ongoing?' is-ongoing':''}" href="#era-${er.id}" data-era="${er.id}" style="right:${r+2}px;width:${w-4}px" title="${esc(er.label)}${ongoing?' — مستمرة':''}">${flag(er.id)}<span class="n">${esc(er.label)}</span><small>${ar(er.from)} – ${ar(er.to)}</small></a>`; });
+  // سهم «مستمرة» إلى الأمام بعد المرحلة السادسة
+  h+=`<span class="tl-onward" style="right:${xOf(2027.35)}px" title="المرحلة مستمرة"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M38 8H6M13 1 5 8l8 7"/></svg><b>مستمرة</b></span>`;
   // المحور والسنوات
   h+='<span class="tl-axisline"></span>';
   const step=zoom>=2.2?2:zoom>=1.2?5:10;
   for(let y=1920;y<=2026;y+=step){ h+=`<span class="tl-tick${y%10===0?' is-major':''}" style="right:${xOf(y)}px"><i></i>${y%10===0||step<10?y:''}</span>`; }
+  [2025,2026].forEach(y=>{ if(y%step!==0) h+=`<span class="tl-tick" style="right:${xOf(y)}px"><i></i>${y}</span>`; });
   h+=`<span class="tl-tick is-major tl-tick--start" style="right:${PAD}px"><i></i>قبل 1917</span>`;
   h+=`<span class="tl-now" style="right:${xOf(2026.86)}px" title="اليوم"><i></i><b>اليوم</b></span>`;
   // التسميات فوق المحور وتحته
@@ -177,7 +185,7 @@ function drawTrack(){
 }
 /* شريط النظرة العامة */
 function drawMini(){
-  const mw=mini.clientWidth||1, full=xOf(2027.2)+PAD, k=mw/full; let h='';
+  const mw=mini.clientWidth||1, full=xOf(END)+PAD, k=mw/full; let h='';
   DATA.eras.forEach((er,i)=>{ const [a,b]=ERA_Y[er.id]; h+=`<span class="seg" style="right:${xOf(a)*k}px;width:${(xOf(b)-xOf(a))*k}px;opacity:${i%2?.16:.08}"></span>`; });
   EV.forEach(e=>{ h+=`<span class="t${e.focus==='muslim'?' is-muslim':''}${lens&&e.focus==='communities'?' is-dim':''}" style="right:${xOf(Math.min(e.sort,2026.7))*k}px"></span>`; });
   minin.innerHTML=h;
@@ -197,7 +205,7 @@ mini.addEventListener('pointerup',()=>{ mdrag=false; });
 function zoomTo(z){ const centerFrac=(-track.scrollLeft+track.clientWidth/2)/(tin.offsetWidth||1); zoom=Math.max(.45,Math.min(5,z)); drawTrack(); track.scrollLeft=-(centerFrac*tin.offsetWidth-track.clientWidth/2); updateWin(); }
 $('#tl-zin').onclick=()=>zoomTo(zoom*1.4);
 $('#tl-zout').onclick=()=>zoomTo(zoom/1.4);
-$('#tl-fit').onclick=()=>{ const target=track.clientWidth-(mobile?20:70); let z=1; for(let i=0;i<20;i++){ z*=target/(xOf(2027.2,z)+PAD); } zoomTo(z); track.scrollLeft=0; };
+$('#tl-fit').onclick=()=>{ const target=track.clientWidth-(mobile?20:70); let z=1; for(let i=0;i<20;i++){ z*=target/(xOf(END,z)+PAD); } zoomTo(z); track.scrollLeft=0; };
 /* السحب بالفأرة */
 const drag={on:false,x:0,sl:0,moved:false};
 track.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse')return; drag.on=true;drag.moved=false;drag.x=e.clientX;drag.sl=track.scrollLeft; });
@@ -263,9 +271,8 @@ $('#tl-cav').innerHTML=DATA.meta.caveats.map(c=>`<li>${esc(c)}</li>`).join('');
 /* ---------- الغلاف ---------- */
 const nM=EV.filter(e=>e.focus==='muslim').length;
 $('#tl-lead').textContent=`من الفقه الحنفي غير المكتوب، إلى قرار حقوق العائلة العثماني 1917، فقانون 1953 وتعديلاته، حتى تعاميم 2025. ${ar(EV.length)} حدثًا في ${ar(DATA.eras.length)} مراحل، منها ${ar(nM)} تخص أحكام الأسرة للمسلمين مباشرة.`;
-$('#tl-cover-img').src=IMG+'family-damascus-800.webp';
-$('.tl-embrace').insertAdjacentHTML('beforeend',`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tl-ag" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D3145A"/><stop offset=".5" stop-color="#92278E"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path class="arc" pathLength="1" stroke="url(#tl-ag)" stroke-width="5" d="M11.9 23.3 A46.5 46.5 0 1 0 93.7 65.9"/><path class="arc" pathLength="1" stroke="#fff" stroke-width="1.6" d="M75.3 6.3 A50.5 50.5 0 0 1 91.4 79"/></svg>`);
-$('.tl-star-ico').innerHTML=STAR;
+/* صورة الغلاف وهلالاه في timeline.astro (بنية الصفحة الرئيسية نفسها) */
+$$('.tl-star-ico').forEach(x=>x.innerHTML=STAR);
 
 /* ---------- الانتقال إلى حدث ---------- */
 root.addEventListener('click',e=>{

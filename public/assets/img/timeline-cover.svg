@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="t"><title id="t">أسرة تسير على طريق تتوزع عليه محطات قانون الأحوال الشخصية أمام جبل قاسيون ودمشق</title>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5D6EF"/><stop offset=".62" stop-color="#F1E2EE"/><stop offset="1" stop-color="#F7EAF0"/></linearGradient><linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CAEA"/><stop offset="1" stop-color="#9FA2D6"/></linearGradient><linearGradient id="road" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient><linearGradient id="arcg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D3145A"/><stop offset=".5" stop-color="#92278E"/><stop offset="1" stop-color="#2E3191"/></linearGradient><linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E3191"/><stop offset="1" stop-color="#1E2070"/></linearGradient><linearGradient id="fp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3145A"/><stop offset="1" stop-color="#A8124F"/></linearGradient><linearGradient id="fu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#92278E"/><stop offset="1" stop-color="#6E1D6B"/></linearGradient></defs>
+<rect width="800" height="800" fill="url(#sky)"/>
+<circle cx="560" cy="250" r="70" fill="#fff" opacity=".75"/>
+<path fill="url(#arcg)" opacity=".22" d="M677.55 260.28 A118.00 118.00 0 1 1 549.72 132.45 A112.64 112.64 0 1 0 677.55 260.28Z"/>
+<path fill="#B5B7E0" d="M0 430 C70 400 120 360 190 352 C250 345 290 300 360 296 C430 292 470 330 540 322 C610 314 660 286 720 300 C760 309 785 330 800 338 L800 470 L0 470Z"/>
+<path fill="#A3A6D9" opacity=".7" d="M0 450 C90 430 160 410 240 418 C330 426 380 392 470 398 C560 404 640 380 800 400 L800 480 L0 480Z"/>
+<g fill="#8487C9"><rect x="40" y="440" width="60" height="30"/><rect x="100" y="424" width="40" height="46"/><rect x="140" y="444" width="70" height="26"/><rect x="210" y="430" width="50" height="40"/><rect x="260" y="448" width="90" height="22"/><rect x="350" y="436" width="60" height="34"/><rect x="410" y="422" width="45" height="48"/><rect x="455" y="442" width="80" height="28"/><rect x="535" y="430" width="55" height="40"/><rect x="590" y="440" width="70" height="30"/><rect x="660" y="426" width="50" height="44"/><rect x="710" y="444" width="90" height="26"/><path d="M270 470 L270 452.0 A30 30 0 0 1 330 452.0 L330 470Z"/><path d="M448 470 L448 456.8 A22 22 0 0 1 492 456.8 L492 470Z"/><path d="M594 470 L594 454.4 A26 26 0 0 1 646 454.4 L646 470Z"/><path d="M152 470 L152 459.2 A18 18 0 0 1 188 459.2 L188 470Z"/><path d="M250 470 L250 378 L247 378 L247 372 L251 372 L255 360 L259 372 L263 372 L263 378 L260 378 L260 470Z"/><path d="M340 470 L340 398 L337 398 L337 392 L341 392 L345 380 L349 392 L353 392 L353 398 L350 398 L350 470Z"/><path d="M515 470 L515 368 L512 368 L512 362 L516 362 L520 350 L524 362 L528 362 L528 368 L525 368 L525 470Z"/><path d="M695 470 L695 403 L692 403 L692 397 L696 397 L700 385 L704 397 L708 397 L708 403 L705 403 L705 470Z"/></g>
+<path fill="url(#ground)" d="M0 468 L800 468 L800 800 L0 800Z"/>
+<path fill="url(#road)" d="M250 800 C300 690 560 660 520 590 C490 540 300 560 330 515 C350 488 440 486 418 470 L436 470 C470 490 382 500 372 518 C350 552 560 540 590 595 C630 665 420 700 560 800Z"/>
+<path fill="none" stroke="#C9CAEA" stroke-width="4" stroke-dasharray="14 16" stroke-linecap="round" d="M405 800 C440 700 600 665 556 592 C520 545 330 560 352 516 C366 494 430 488 427 470"/>
+<circle cx="500" cy="705" r="28" fill="#fff"/><circle cx="500" cy="705" r="24" fill="#D3145A"/>
+<text x="500" y="712.92" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#fff">2025</text>
+<circle cx="560" cy="622" r="23" fill="#fff"/><circle cx="560" cy="622" r="19" fill="#92278E"/>
+<text x="560" y="628.48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#fff">2019</text>
+<circle cx="470" cy="566" r="20" fill="#fff"/><circle cx="470" cy="566" r="16" fill="#2E3191"/>
+<text x="470" y="571.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#fff">1975</text>
+<circle cx="352" cy="522" r="18" fill="#fff"/><circle cx="352" cy="522" r="14" fill="#D3145A"/>
+<text x="352" y="526.68" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#fff">1953</text>
+<circle cx="427" cy="482" r="16" fill="#fff"/><circle cx="427" cy="482" r="12" fill="#92278E"/>
+<text x="427" y="485.96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#fff">1917</text>
+<g stroke="#F3E6EF" stroke-width="5" stroke-linejoin="round">
+<path fill="url(#fb)" d="M285.7 770.0 L289.5 694.0 C289.5 657.9 299.0 652.2 318.0 652.2 C337.0 652.2 346.5 657.9 346.5 694.0 L350.3 770.0Z"/><circle cx="318.0" cy="627.5" r="19.9" fill="url(#fb)"/>
+<path fill="url(#fp)" d="M376.0 770.0 C377.8 716.0 379.6 671.0 388.6 635.0 C392.2 608.0 431.8 608.0 435.4 635.0 C444.4 671.0 446.2 716.0 448.0 770.0Z"/>
+<path fill="url(#fu)" d="M344.9 770.0 L347.4 720.4 C347.4 696.8 353.6 693.1 366.0 693.1 C378.4 693.1 384.6 696.8 384.6 720.4 L387.1 770.0Z"/><circle cx="366.0" cy="677.0" r="13.0" fill="url(#fu)"/>
+</g>
+<path d="M343 712 C352 717 356 718 362 717" fill="none" stroke="#1E2070" stroke-width="6" stroke-linecap="round"/>
+<path d="M372 717 C378 718 383 716 388 712" fill="none" stroke="#A8124F" stroke-width="6" stroke-linecap="round"/>
+</svg>

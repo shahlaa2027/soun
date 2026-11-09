@@ -24,6 +24,7 @@
 
 /* ---------- الغلاف ---------- */
 .tl .tl-cover{background:var(--blue);color:#fff;overflow:hidden}
+.tl .tl-cover-embrace{width:min(100%,440px);margin:0;justify-self:center}
 .tl .tl-cover__in{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-block:clamp(2.5rem,2rem + 3vw,5rem)}
 .tl .tl-eyebrow{margin:0 0 .6rem;color:rgba(255,255,255,.75);font-size:.95rem}
 .tl .tl-cover h1{color:#fff;font-size:clamp(2rem,1.3rem + 3vw,3.8rem);font-weight:800;line-height:1.2;margin-bottom:1rem}
@@ -31,11 +32,6 @@
 .tl .tl-cover__actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
 .tl .tl-cover__hint{display:flex;gap:.5rem;align-items:flex-start;margin:1.6rem 0 0;color:rgba(255,255,255,.8);font-size:.92rem;max-width:56ch}
 .tl .tl-star-ico svg{width:18px;height:18px;color:#FFB3CF;margin-top:.25rem}
-.tl .tl-embrace{position:relative;width:min(100%,420px);aspect-ratio:1;justify-self:center}
-.tl .tl-embrace img{position:absolute;inset:9%;width:82%;height:82%;object-fit:cover;object-position:62% 50%;border-radius:50%;border:6px solid #fff}
-.tl .tl-embrace svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tl .tl-embrace .arc{fill:none;stroke-linecap:round}
-@media (prefers-reduced-motion:no-preference){.tl .tl-embrace .arc{stroke-dasharray:1;stroke-dashoffset:1;animation:tl-draw 1.6s cubic-bezier(.65,0,.35,1) .2s forwards}}
 @keyframes tl-draw{to{stroke-dashoffset:0}}
 
 /* ---------- الشريط الزمني: لوحة داكنة ---------- */
@@ -269,7 +265,7 @@
 /* ---------- الجوال ---------- */
 @media (max-width:860px){
   .tl .tl-cover__in{grid-template-columns:1fr}
-  .tl .tl-embrace{width:min(62%,260px);order:-1}
+  .tl .tl-cover-embrace{width:min(60%,240px);order:-1;margin-inline:auto}
   .tl .tl-ev,.tl .tl-thread{display:flex;flex-direction:column;align-items:stretch;gap:1.1rem}
   .tl .tl-ev--alt .tl-visual{order:0}
   .tl .tl-visual,.tl .tl-ev--alt .tl-visual{aspect-ratio:16/10;border-radius:20px 20px 20px 90px;box-shadow:-10px 10px 0 var(--blue-20)}
@@ -287,3 +283,16 @@
 .tl .tl-yr{inset-inline:auto;right:1.1rem;left:auto}
 .tl .tl-ev--alt .tl-yr{right:auto;left:1.1rem}
 @media (max-width:860px){.tl .tl-ev--alt .tl-yr{left:auto;right:1.1rem}}
+
+/* غلاف الخط الزمني: هلالا الشعار نفسهما في الصفحة الرئيسية */
+
+/* المرحلة السادسة: عريضة، بتدرّج الهوية، وتستمر بسهم إلى الأمام */
+.tl .tl-band.is-ongoing{background:linear-gradient(to left,rgba(211,20,90,.55),rgba(146,39,142,.35) 70%,rgba(146,39,142,0));border-top-left-radius:0;border-bottom-left-radius:0}
+.tl .tl-band.is-ongoing:hover{background:linear-gradient(to left,rgba(211,20,90,.75),rgba(146,39,142,.5) 70%,rgba(146,39,142,.05))}
+.tl .tl-band.is-ongoing.is-cur{background:#fff}
+.tl .tl-onward{position:absolute;top:calc(var(--axis) - 8px);display:flex;align-items:center;gap:.35rem;color:#FFB3CF;pointer-events:auto;transition:top .35s ease}
+.tl .tl-onward svg{width:40px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tl .tl-onward{flex-direction:column;align-items:flex-start;gap:.15rem}
+.tl .tl-onward b{font-size:.74rem;font-weight:700;white-space:nowrap;padding-inline-start:.2rem}
+@media (prefers-reduced-motion:no-preference){.tl .tl-onward svg{animation:tl-onward 1.8s ease-in-out infinite}}
+@keyframes tl-onward{50%{transform:translateX(-6px)}}
