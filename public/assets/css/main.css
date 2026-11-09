@@ -653,3 +653,42 @@ html[dir=rtl] .single__img img{border-radius:var(--r-lg) var(--r-lg) 220px var(-
 /* صورة «لمن هذه الدعوة؟» */
 .split__img--art{border-radius:0;aspect-ratio:1;overflow:visible}
 .split__img--art img{object-fit:contain}
+
+/* ---------- شعار حيّ في رأس «من نحن»: الرمز داخل دائرته البيضاء، والهلالان يدوران حوله ---------- */
+.emblem{justify-self:center;position:relative;width:min(100%,320px);aspect-ratio:1}
+.emblem svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.emblem__halo{fill:rgba(255,255,255,.06)}
+.emblem__logo{position:absolute;inset:26%;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 18px 40px -18px rgba(10,12,60,.6)}
+.emblem__logo img{width:84%;height:84%;object-fit:contain}
+.emblem .swoosh{transform-box:view-box;transform-origin:50% 50%;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.emblem .swoosh--a{transform:rotate(calc(var(--tilt,0) * -12deg))}
+.emblem .swoosh--b{transform:rotate(calc(var(--tilt,0) * 16deg))}
+.emblem .spin{transform-box:view-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){
+  .emblem .arc-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.65,0,.35,1) forwards}
+  .emblem .arc-draw--b{animation-delay:.3s}
+  .emblem__logo{animation:rise .9s ease-out both}
+  .emblem .spin--a{animation:orbit 38s linear 1.6s infinite}
+  .emblem .spin--b{animation:orbit 26s linear 1.9s infinite reverse}
+  .emblem.is-active .spin{animation-play-state:paused}
+}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media (max-width:860px){.emblem{width:min(62%,240px);order:-1;margin-bottom:1rem}}
+
+/* صورة دائرية يحتضنها هلال الشعار (بدل الإطار غير المتناظر) */
+.split__img--circle{position:relative;border-radius:0;overflow:visible;aspect-ratio:1;width:min(100%,440px);justify-self:center;isolation:isolate}
+.split__img--circle::before{content:"";position:absolute;inset:-7%;z-index:-1;background:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22><stop offset=%220%22 stop-color=%22%23D3145A%22/><stop offset=%22.5%22 stop-color=%22%2392278E%22/><stop offset=%221%22 stop-color=%22%232E3191%22/></linearGradient></defs><path fill=%22url(%23g)%22 d=%22M98.75 58.60 A49.50 49.50 0 1 1 41.40 1.25 A47.38 47.38 0 1 0 98.75 58.60Z%22/><path fill=%22%232E3191%22 opacity=%22.85%22 d=%22M61.14 1.77 A49.50 49.50 0 0 1 99.13 56.03 A55.72 55.72 0 0 0 61.14 1.77Z%22/></svg>") center/contain no-repeat;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.split__img--circle:hover::before{transform:rotate(-12deg)}
+.split__img--circle img{position:absolute;inset:0;border-radius:50%;border:6px solid #fff;box-shadow:0 20px 40px -22px rgba(46,49,145,.5)}
+
+/* الأهداف مرقّمة داخل هلال */
+.goals--numbered{counter-reset:gl}
+.goals--numbered li{counter-increment:gl;grid-template-columns:2.6rem 1fr}
+.goals--numbered li::before{content:counter(gl,arabic-indic);width:30px;height:30px;margin-top:.15em;display:grid;place-items:center;font:700 .95rem var(--f-head);color:var(--blue);background:var(--crescent) center/contain no-repeat}
+
+/* أربعة مطالب: شبكة 2×2 */
+.demands--four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.demands--four{grid-template-columns:1fr}}
+
+/* نصّا الرؤية والرسالة أطول: حجم أهدأ */
+.vm .case p{font-size:1.25rem;line-height:1.85}

@@ -14,7 +14,7 @@
   $$('.embrace').forEach(function (e) { if (!$('svg', e)) e.insertAdjacentHTML('beforeend', ARC_BIG); });
   /* الهلالان يتبعان المؤشر: ميل خفيف بحسب موضعه أفقيًا */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    $$('.embrace').forEach(function (e) {
+    $$('.embrace, .emblem').forEach(function (e) {
       var zone = e.closest('section') || e, raf = 0;
       zone.addEventListener('pointermove', function (m) {
         if (m.pointerType === 'touch') return;
