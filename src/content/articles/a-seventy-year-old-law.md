@@ -8,5 +8,6 @@ imageHeight: 447
 imageAlt: "أسرة تمشي في ساحة عامة في دمشق"
 readMinutes: 8
 # Design sample (no full text yet): the card links to the sample article.
+order: 3
 sample: true
 ---

@@ -8,5 +8,6 @@ imageHeight: 596
 imageAlt: "أم تحتضن طفلها"
 readMinutes: 7
 # Design sample (no full text yet): the card links to the sample article.
+order: 6
 sample: true
 ---

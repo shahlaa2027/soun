@@ -20,12 +20,13 @@ export const arDate = (d: Date) =>
 
 export const hasPage = (a: Article) => Boolean(a.body && a.body.trim());
 
-/** All articles, featured first, then newest first. */
+/** All articles: featured first, then by manual order, then newest first. */
 export async function allArticles() {
   const list = await getCollection('articles');
   return list.sort(
     (a, b) =>
       Number(b.data.featured) - Number(a.data.featured) ||
+      (a.data.order ?? Infinity) - (b.data.order ?? Infinity) ||
       (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0),
   );
 }

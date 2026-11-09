@@ -8,5 +8,6 @@ imageHeight: 596
 imageAlt: "طفل يكتب في دفتره داخل الصف"
 readMinutes: 6
 # Design sample (no full text yet): the card links to the sample article.
+order: 2
 sample: true
 ---

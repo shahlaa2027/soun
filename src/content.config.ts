@@ -18,6 +18,7 @@ const articles = defineCollection({
     readMinutes: z.number().int().positive(),
     author: z.string().optional(),
     date: z.coerce.date().optional(),       // publication date; articles sort newest first
+    order: z.number().optional(),           // manual position in the list (lower first); otherwise newest first
     featured: z.boolean().default(false),   // the large card at the top of /articles.html
     sample: z.boolean().default(false),     // design sample, shows the "sample text" notice
   }),

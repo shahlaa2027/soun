@@ -8,5 +8,6 @@ imageHeight: 720
 imageAlt: "أم تحمل طفلتها الرضيعة"
 readMinutes: 6
 # Design sample (no full text yet): the card links to the sample article.
+order: 4
 sample: true
 ---
