@@ -3,6 +3,8 @@ import section from '../data/articles-section.json';
 
 /** Articles section switch: while false, no article is built anywhere on the site. */
 export const ARTICLES_PUBLISHED: boolean = section.published;
+/** Design samples (sample: true) are built only where this is true (the test preview), never on the live site. */
+export const SHOW_SAMPLES: boolean = Boolean((section as { samples?: boolean }).samples);
 
 export type Article = CollectionEntry<'articles'>;
 
@@ -27,7 +29,7 @@ export const hasPage = (a: Article) => Boolean(a.body && a.body.trim());
 /** All articles: featured first, then by manual order, then newest first. */
 export async function allArticles() {
   if (!ARTICLES_PUBLISHED) return [];
-  const list = await getCollection('articles');
+  const list = (await getCollection('articles')).filter((a) => SHOW_SAMPLES || !a.data.sample);
   return list.sort(
     (a, b) =>
       Number(b.data.featured) - Number(a.data.featured) ||
