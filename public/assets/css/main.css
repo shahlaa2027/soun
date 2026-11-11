@@ -512,6 +512,14 @@ html[dir=rtl] .single__img img{border-radius:var(--r-lg) var(--r-lg) 220px var(-
 .attribution{background:#fff;border:1px dashed var(--blue-20);border-radius:var(--r-sm);padding:1rem;font-size:.92rem;line-height:1.85;color:var(--ink-soft)}
 .share-mini{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.93rem}
 .share-mini span{color:var(--ink-soft)}
+.share-card{display:block;margin:1rem 0;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.share-card img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.share-card div{display:flex;flex-direction:column;gap:.25rem;padding:.75rem .9rem;font-size:.9rem;line-height:1.6}
+.share-card span{color:var(--ink-soft);font-size:.82rem;text-align:end}
+.share-native{width:100%;justify-content:center;margin-bottom:.25rem}
+.share-nets{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.93rem}
+.share-nets button{font:inherit;color:var(--blue);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.share-dl{display:inline-block;margin-top:.9rem;font-size:.88rem;color:var(--ink-soft)}
 
 /* المساهمة */
 .ways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}

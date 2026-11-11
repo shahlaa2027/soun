@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import { render } from 'astro:content';
 import { allArticles, hasPage, hrefFor, CATEGORIES, readTime, arDate } from '../../lib/articles';
+import site from '../../data/site.json';
 
 export async function getStaticPaths() {
   const list = await allArticles();
@@ -17,8 +18,36 @@ const related = list
   .filter((a) => a.id !== article.id)
   .sort((a, b) => Number(b.data.categories.includes(cat)) - Number(a.data.categories.includes(cat)))
   .slice(0, 3);
+
+// Search engines and link previews
+const url = new URL(`/articles/${article.id}.html`, site.url).href;
+const desc = d.description ?? d.lead ?? d.excerpt;
+const social = d.socialImage ?? d.image;
+const socialSize = d.socialImage ? { w: 1200, h: 630 } : { w: d.imageWidth, h: d.imageHeight };
+const abs = (p: string) => new URL(p, site.url).href;
+const org = { '@type': 'Organization', name: 'صون', alternateName: 'Soun', url: site.url, logo: { '@type': 'ImageObject', url: abs('/assets/img/symbol-192.webp') }, sameAs: site.sameAs };
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: desc,
+    image: [...new Set([abs(social), abs(d.image)])], inLanguage: 'ar', url, mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    ...(d.date && { datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString() }),
+    author: d.author && d.author !== 'فريق صون' ? { '@type': 'Person', name: d.author } : org,
+    publisher: org, articleSection: CATEGORIES[cat], ...(d.tags && { keywords: d.tags.join('، ') }),
+    license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'المقالات', item: abs('/articles.html') },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+const shareText = `${d.title}\nعبر @soun4sy`;
 ---
-<Base title={`${d.title} — صون`} description={d.description ?? d.lead ?? d.excerpt} current="articles" image={d.image}>
+<Base title={`${d.title} — صون`} description={desc} current="articles" image={social}
+  imageWidth={socialSize.w} imageHeight={socialSize.h} imageAlt={d.imageAlt} type="article"
+  article={{ published: d.date, modified: d.updated ?? d.date, author: d.author, section: CATEGORIES[cat], tags: d.tags }} jsonld={jsonld}>
 <div class="read-progress" aria-hidden="true"><span></span></div>
 
 <article class="single">
@@ -41,18 +70,23 @@ const related = list
       <Content />
     </div>
 
-    <aside class="license-box" aria-labelledby="lic-h">
-      <h2 id="lic-h">أعد استخدام هذا المقال</h2>
-      <p>هذا المقال متاح وفق ترخيص <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" rel="license noopener">CC BY 4.0</a>. يمكنك نشره وتعديله، بشرط ذكر المصدر والتعديلات.</p>
-      <p class="attribution" id="attr">استنادًا إلى «{d.title}»، المنشورة بواسطة صون، وفق ترخيص CC BY 4.0. هذه النسخة مستقلة وغير معتمدة رسميًا من صون.</p>
-      <button class="btn btn--ghost" type="button" data-copy-target="attr">نسخ صيغة النسب</button>
-      <div class="share-mini" data-share-text={d.title}>
-        <span>شارك:</span>
+    <aside class="license-box share-box" aria-labelledby="share-h" data-share-text={shareText} data-share-image={social}>
+      <h2 id="share-h">شارك المقال</h2>
+      <p>تظهر المقالة عند مشاركتها بصورتها وعنوانها، مع الإشارة إلى <a href="https://x.com/soun4sy" rel="noopener" target="_blank" dir="ltr">@soun4sy</a>.</p>
+      <div class="share-card" aria-hidden="true">
+        <img src={social} width={socialSize.w} height={socialSize.h} alt="" loading="lazy">
+        <div><strong>{d.title}</strong><span dir="ltr">soun4sy.online</span></div>
+      </div>
+      <button class="btn btn--primary share-native" type="button" data-native hidden>مشاركة الصورة والرابط</button>
+      <div class="share-nets">
         <a data-net="whatsapp" href="#" target="_blank" rel="noopener">واتساب</a>
         <a data-net="telegram" href="#" target="_blank" rel="noopener">تيليغرام</a>
         <a data-net="x" href="#" target="_blank" rel="noopener">X</a>
         <a data-net="facebook" href="#" target="_blank" rel="noopener">فيسبوك</a>
+        <a data-net="linkedin" href="#" target="_blank" rel="noopener">لينكدإن</a>
+        <button type="button" data-copy>نسخ الرابط</button>
       </div>
+      <a class="share-dl" href={social} download>تنزيل صورة المقال</a>
     </aside>
   </div>
 </article>

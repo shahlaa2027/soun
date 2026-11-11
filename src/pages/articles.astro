@@ -47,7 +47,7 @@ const showSampleNote = list.some((a) => a.data.sample);
       {rest.map((a) => <PostCard article={a} href={hrefFor(a, list)} />)}
     </div>
     <p class="empty" hidden>لا توجد مقالات تطابق بحثك. جرّب كلمة أخرى أو اختر «الكل».</p>
-    <nav class="pager" aria-label="صفحات المقالات"><a aria-current="page" href="#">١</a><a href="#">٢</a><a href="#">٣</a><a href="#">التالي</a></nav>
+    {showSampleNote && <nav class="pager" aria-label="صفحات المقالات"><a aria-current="page" href="#">١</a><a href="#">٢</a><a href="#">٣</a><a href="#">التالي</a></nav>}
     {showSampleNote && <p class="note">المقالات المعروضة نماذج لعرض التصميم.</p>}
   </div>
 </section>

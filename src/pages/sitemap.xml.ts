@@ -5,8 +5,14 @@ const PAGES = ['/', '/about.html', '/timeline.html', '/articles.html', '/report.
   '/contribute.html', '/faq.html', '/contact.html', '/media.html', '/privacy.html'];
 
 export const GET: APIRoute = async ({ site }) => {
-  const articles = (await allArticles()).filter(hasPage).map((a) => `/articles/${a.id}.html`);
-  const urls = [...PAGES, ...articles].map((p) => `  <url><loc>${new URL(p, site)}</loc></url>`).join('\n');
+  const articles = (await allArticles()).filter(hasPage).map((a) => {
+    const d = a.data.updated ?? a.data.date;
+    return { p: `/articles/${a.id}.html`, lastmod: d ? d.toISOString().slice(0, 10) : undefined };
+  });
+  const entries = [...PAGES.map((p) => ({ p, lastmod: undefined as string | undefined })), ...articles];
+  const urls = entries
+    .map(({ p, lastmod }) => `  <url><loc>${new URL(p, site)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`)
+    .join('\n');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
     { headers: { 'content-type': 'application/xml' } });
 };
