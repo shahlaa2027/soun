@@ -1,0 +1,16 @@
+name: probe
+on: push
+jobs:
+  probe:
+    if: github.ref_name == 'astro'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 120
+          U=https://astro-soun-site.fatimaalsawadi.workers.dev
+          curl -s $U/articles/custody-mercy-or-texts.html > a.html
+          grep -oE '<meta (property|name)="(og|twitter|article|robots)[^>]*>' a.html
+          grep -oE '<script type="application/ld\+json">[^<]*' a.html | cut -c1-900
+          grep -oE '<aside class="license-box share-box".*</aside>' a.html | head -c 1500; echo
+          curl -sI $U/assets/img/mother-children-paper-og.jpg | head -3
+          curl -s $U/sitemap.xml | grep -i articles
