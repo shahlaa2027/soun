@@ -10,8 +10,8 @@ imageHeight: 1117
 imageAlt: "أم تحتضن طفلها في غرفة المعيشة"
 readMinutes: 7
 author: "فريق صون"
-featured: true
-order: 0
+featured: false
+order: 1
 sample: true
 ---
 
