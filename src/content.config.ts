@@ -15,6 +15,9 @@ const articles = defineCollection({
     imageWidth: z.number(),
     imageHeight: z.number(),
     imageAlt: z.string(),
+    socialImage: z.string().optional(),     // 1200×630 JPEG for link previews; defaults to image
+    updated: z.coerce.date().optional(),    // last meaningful edit (sitemap lastmod, dateModified)
+    tags: z.array(z.string()).optional(),   // keywords for search engines
     readMinutes: z.number().int().positive(),
     author: z.string().optional(),
     date: z.coerce.date().optional(),       // publication date; articles sort newest first

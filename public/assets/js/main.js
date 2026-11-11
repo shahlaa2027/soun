@@ -96,10 +96,30 @@
       whatsapp: 'https://wa.me/?text=' + t + '%20' + u,
       telegram: 'https://t.me/share/url?url=' + u + '&text=' + t,
       x: 'https://x.com/intent/post?url=' + u + '&text=' + t,
-      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u
+      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u,
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u
     };
     $$('[data-net]', box).forEach(function (a) { a.href = links[a.dataset.net]; });
     var c = $('[data-copy]', box); if (c) c.addEventListener('click', function () { copy(url, c); });
+
+    /* مشاركة الصورة مع الرابط من الهاتف (Web Share API) */
+    var nb = $('[data-native]', box), img = box.dataset.shareImage;
+    if (!nb || !navigator.share) return;
+    var file = null;
+    if (img && window.File && navigator.canShare) {
+      fetch(img).then(function (r) { return r.blob(); }).then(function (b) {
+        var f = new File([b], img.split('/').pop(), { type: b.type || 'image/jpeg' });
+        if (navigator.canShare({ files: [f] })) file = f;
+      }).catch(function () {});
+    }
+    nb.hidden = false;
+    nb.addEventListener('click', function () {
+      var data = { title: document.title, text: text + '\n' + url, url: url };
+      if (file) data.files = [file];
+      navigator.share(data).catch(function (e) {
+        if (file && e && e.name !== 'AbortError') navigator.share({ title: data.title, text: text, url: url }).catch(function () {});
+      });
+    });
   });
 
   /* ---------- اللقاء: الموعد، العدّ التنازلي، التقويم ---------- */

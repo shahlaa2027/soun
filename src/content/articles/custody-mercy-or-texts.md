@@ -8,6 +8,8 @@ image: "/assets/img/mother-children-paper-900.webp"
 imageWidth: 900
 imageHeight: 900
 imageAlt: "أم جاثية تمدّ يدها إلى طفلها عبر شقّ مضيء بين ورقتين كبيرتين من نصوص القانون، وأخته جالسة على الرصيف"
+socialImage: "/assets/img/mother-children-paper-og.jpg"
+tags: ["الحضانة", "الولاية", "قانون الأحوال الشخصية السوري", "سقوط الحضانة بزواج الأم", "حقوق الأرملة", "مصلحة الطفل"]
 readMinutes: 6
 author: "فريق صون"
 date: 2026-11-11
