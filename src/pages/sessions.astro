@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import events from '../data/events.json';
+import Subscribe from '../components/Subscribe.astro';
 const upcoming = events.filter((e) => e.status !== 'past');
 const past = events.filter((e) => e.status === 'past');
 ---
-<Base title="اللقاءات: جلسات وورش مناقشة التقرير الأول — صون" description="سجّل في جلسات صون وورشها لمناقشة التقرير الأول: جلسة عامة لعرض التقرير، وورشة لكل تصنيف من تصنيفات الإشكالات الأربعة." current="sessions">
+<Base title="اللقاءات: جلسات وورش مناقشة التقرير الأول — صون" description="سجّل في جلسات صون وورشها لمناقشة التقرير الأول: جلسة عامة لعرض التقرير، وورشة لكل تصنيف من تصنيفات الإشكالات الأربعة." current="sessions" footerSubscribe={false}>
 <section class="page-hero" aria-labelledby="page-title">
   <div class="wrap">
     <div>
@@ -104,6 +105,7 @@ const past = events.filter((e) => e.status === 'past');
         <div class="field"><label for="r-phone">واتساب أو تيليغرام (اختياري)</label><input id="r-phone" name="phone" dir="ltr" autocomplete="tel"></div>
       </div>
       <div class="field"><label for="r-notes">ما الذي تريد طرحه في النقاش؟ (اختياري)</label><textarea id="r-notes" name="notes" rows="4" placeholder="إشكال تريد إضافته، أو ملاحظة على قسم من التقرير، أو تجربة تودّ مشاركتها"></textarea></div>
+      <label class="consent"><input type="checkbox" name="newsletter"> اشترك أيضًا في القائمة البريدية لصون لتصلك مواعيد اللقاءات القادمة وأخبار الحملة.</label>
       <label class="consent"><input type="checkbox" name="consent" required> أوافق على استخدام بياناتي لتنظيم اللقاءات والتواصل معي بشأنها وفق <a href="/privacy.html">سياسة الخصوصية</a>.</label>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn--primary" type="submit">أرسل التسجيل</button>
@@ -127,7 +129,9 @@ const past = events.filter((e) => e.status === 'past');
   </div>
 </section>
 
-<section class="section" style="padding-top:0" aria-labelledby="share-h">
+<Subscribe id="ssub" title="لا تفوّت اللقاء القادم" text="لم تحدّد اللقاء الذي يناسبك بعد؟ اشترك في القائمة البريدية لصون، وسنرسل إليك مواعيد الجلسات والورش فور الإعلان عنها، مع أخبار التقرير والحملة." />
+
+<section class="section" aria-labelledby="share-h">
   <div class="wrap">
     <div class="band">
       <h2 id="share-h">شارك الدعوة</h2>

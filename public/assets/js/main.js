@@ -218,7 +218,9 @@
       });
       if (!ok) {
         msg.classList.add('is-err');
-        msg.textContent = form.querySelector('[data-required-group][aria-invalid=true]') ? 'اختر لقاءً واحدًا على الأقل، وأكمل الحقول المطلوبة.' : 'أكمل الحقول المطلوبة وتأكد من صيغة البريد الإلكتروني.';
+        msg.textContent = form.querySelector('[data-required-group][aria-invalid=true]') ? 'اختر لقاءً واحدًا على الأقل، وأكمل الحقول المطلوبة.'
+          : form.dataset.form === 'subscribe' ? 'اكتب بريدك الإلكتروني بصيغة صحيحة، ووافق على تلقي رسائل صون.'
+          : 'أكمل الحقول المطلوبة وتأكد من صيغة البريد الإلكتروني.';
         if (first) first.focus();
         return;
       }
@@ -228,7 +230,8 @@
       var sentText = {
         registration: 'وصل تسجيلك. سنرسل إليك موعد كل لقاء اخترته ورابط الدخول على بريدك الإلكتروني.',
         review: 'وصلت ملاحظتك. شكرًا لك، سيراجعها فريق صون.',
-        contact: 'وصلت رسالتك. سيرد عليك فريق صون قريبًا.'
+        contact: 'وصلت رسالتك. سيرد عليك فريق صون قريبًا.',
+        subscribe: 'تم اشتراكك في القائمة البريدية لصون. شكرًا لك، ستصلك أخبارنا على بريدك.'
       }[data.type];
       var sbtn = $('button[type=submit]', form); sbtn.disabled = true;
       if (!CFG.rest) { /* لا خادم للنماذج بعد: لا نوهم المستخدم بأن رسالته أُرسلت */
@@ -238,7 +241,7 @@
       }
       fetch(CFG.rest + 'submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': CFG.nonce || '' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
-        .then(function () { form.classList.add('is-sent'); msg.classList.add('is-ok'); msg.textContent = sentText; })
+        .then(function (j) { form.classList.add('is-sent'); msg.classList.add('is-ok'); msg.textContent = (j && j.message) || sentText; })
         .catch(function (err) {
           sbtn.disabled = false; msg.classList.add('is-err');
           msg.textContent = (err && err.message) || 'تعذّر الإرسال. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.';

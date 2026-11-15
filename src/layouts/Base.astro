@@ -15,8 +15,9 @@ interface Props {
   type?: 'website' | 'article';
   article?: { published?: Date; modified?: Date; author?: string; section?: string; tags?: string[] };
   jsonld?: object[];      // extra structured data (Article, BreadcrumbList…)
+  footerSubscribe?: boolean; // mailing-list strip in the footer; off on pages that show the full sign-up section
 }
-const { title, description, current, image = site.ogImage, imageAlt, imageWidth, imageHeight, type = 'website', article, jsonld = [] } = Astro.props;
+const { title, description, current, image = site.ogImage, imageAlt, imageWidth, imageHeight, type = 'website', article, jsonld = [], footerSubscribe = true } = Astro.props;
 const imageUrl = new URL(image, site.url).href;
 const path = Astro.url.pathname === '/index.html' ? '/' : Astro.url.pathname;
 const canonical = new URL(path, site.url).href;
@@ -57,7 +58,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: si
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/zarid-vf.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/lama-regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css?v=20261116a">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261116b">
 <slot name="head" />
 <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
 {jsonld.map((d) => <script type="application/ld+json" is:inline set:html={JSON.stringify(d)} />)}
@@ -68,8 +69,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: si
 <main id="main">
 <slot />
 </main>
-<SiteFooter />
-<script is:inline src="/assets/js/main.js?v=20261116a" defer></script>
+<SiteFooter subscribe={footerSubscribe} />
+<script is:inline src="/assets/js/main.js?v=20261116b" defer></script>
 <slot name="scripts" />
 </body>
 </html>

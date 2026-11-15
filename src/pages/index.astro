@@ -1,20 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
-import ev from '../data/event.json';
+import Subscribe from '../components/Subscribe.astro';
+import PostCard from '../components/PostCard.astro';
+import events from '../data/events.json';
 import report from '../data/report.json';
-import articlesSection from '../data/articles-section.json';
+import { cats, total, REPORT_PDF } from '../lib/report';
+import { allArticles, hasPage, hrefFor } from '../lib/articles';
+
+const upcoming = events.filter((e) => e.status !== 'past');
+const past = events.filter((e) => e.status === 'past');
+const workshops = upcoming.filter((e) => e.kind === 'ورشة').length;
+const sessionsCount = upcoming.length - workshops;
+const nextDated = upcoming.find((e) => e.dateText);
+
+const list = await allArticles();
+const published = list.filter(hasPage);
+const [lead, ...more] = published;
 ---
-<Base title="صون — حملة العدالة الاجتماعية" description="صون حملة مجتمعية تشاركية تعمل بالأدلة والتوثيق على سدّ الفجوة بين مقاصد الشريعة في العدل والرحمة وإجراءات قانون الأحوال الشخصية في سوريا." current="index">
+<Base title="صون — حملة العدالة الاجتماعية" description="صون حملة مجتمعية تشاركية تعمل بالأدلة والتوثيق على سدّ الفجوة بين مقاصد الشريعة في العدل والرحمة وإجراءات قانون الأحوال الشخصية في سوريا." current="index" footerSubscribe={false}>
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div>
       <h1 id="hero-title"><span>نصون الأسرة</span><span>ونحمي المجتمع</span></h1>
       <p class="hero__lead">صون حملة مجتمعية تشاركية تعمل على سدّ الفجوة بين مقاصد الشريعة في العدل والرحمة، والإجراءات التي تحكم قضايا الأسرة في المحاكم السورية. نعمل بالتوثيق والأدلة، ونقدّم حلولًا تحفظ كرامة الرجل والمرأة وتضع مصلحة الطفل أولًا.</p>
       <div class="btn-row">
-        <a class="btn btn--light" href={ev.registerUrl} target="_blank" rel="noopener">سجّل في اللقاء التعريفي</a>
+        <a class="btn btn--light" href="/sessions.html">سجّل في اللقاءات</a>
         <a class="btn btn--ghost-light" href="/about.html">تعرّف إلى صون</a>
       </div>
-      <p class="hero__meta"><span class="dot" aria-hidden="true"></span><span><strong>اللقاء التعريفي الافتتاحي</strong> عبر الإنترنت، <time datetime={ev.start}>{ev.dateShort}، {ev.timeText}</time> بتوقيت دمشق</span></p>
+      <p class="hero__meta"><span class="dot" aria-hidden="true"></span><span><strong>التسجيل مفتوح</strong> في جلسة عرض التقرير الأول و{workshops} ورش لمناقشته، عبر الإنترنت</span></p>
     </div>
     <figure class="embrace" aria-hidden="true">
       <div class="embrace__photo">
@@ -66,34 +79,40 @@ import articlesSection from '../data/articles-section.json';
   </div>
 </section>
 
-<section class="section section--tint" aria-labelledby="kick-title">
+<section class="section section--tint" aria-labelledby="sess-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="kick-title">اللقاء التعريفي الافتتاحي</h2>
-      <a class="link-more" href="/kick-off-session.html">تفاصيل اللقاء</a>
-      <p>من التعريف إلى التنسيق والعمل المشترك. لقاء مفتوح نعرض فيه رؤية صون ومسارات العمل، ونتعرّف إلى من يرغب في المساهمة. قد يُسجَّل اللقاء للتوثيق الداخلي فقط، ولن يُنشر التسجيل أو يُعالَج بالذكاء الاصطناعي.</p>
+      <h2 id="sess-title">اللقاءات</h2>
+      <a class="link-more" href="/sessions.html">كل اللقاءات</a>
+      <p>نعرض التقرير الأول في جلسة عامة، ثم نناقش كل تصنيف من تصنيفات الإشكالات الأربعة في ورشة مستقلة مع أصحاب الخبرة والتجربة. اللقاءات مجانية وعبر الإنترنت.</p>
     </div>
     <div class="kickoff">
       <div class="date-card">
         <div>
-          <h3>موعد اللقاء</h3>
+          <h3>سجّل في اللقاءات</h3>
           <dl>
-            <div><dt>التاريخ</dt><dd><time datetime={ev.start}>{ev.dateText}</time></dd></div>
-            <div><dt>الوقت</dt><dd>{ev.timeText} بتوقيت دمشق</dd></div>
+            <div><dt>اللقاءات</dt><dd>{sessionsCount === 1 ? 'جلسة عامة' : `${sessionsCount} جلسات`} و{workshops} ورش</dd></div>
+            <div><dt>الموعد</dt><dd>{nextDated ? `${nextDated.dateText}، ${nextDated.timeText}` : 'يُعلن قريبًا، ويصل إلى المسجّلين بالبريد'}</dd></div>
             <div><dt>المكان</dt><dd>عبر الإنترنت على Google Meet</dd></div>
-            <div><dt>المدة</dt><dd>{ev.durationText}</dd></div>
+            <div><dt>الرسوم</dt><dd>مجانية ومفتوحة للجميع</dd></div>
           </dl>
         </div>
-        <a class="btn btn--light" href={ev.registerUrl} target="_blank" rel="noopener">سجّل حضورك</a>
+        <a class="btn btn--light" href="/sessions.html#register">سجّل الآن</a>
       </div>
       <div>
-        <h3 class="sr-only">محاور اللقاء</h3>
-        <ol class="agenda">
-          <li><div><h3>التعرّف إلى صون</h3><p>القضية وسياقها القانوني والتاريخي، والرؤية والرسالة والأهداف ومراحل العمل القادمة.</p></div></li>
-          <li><div><h3>آلية العمل والمساهمة المفتوحة</h3><p>مساران للمشاركة: مساهمات رسمية باسم صون، ومبادرات مستقلة تستند إلى موادها المفتوحة.</p></div></li>
-          <li><div><h3>التنسيق الإعلامي</h3><p>فرص التعاون في النشر والتغطية وصناعة المحتوى والترجمة والتصميم.</p></div></li>
-          <li><div><h3>الخطوات التالية</h3><p>الاستماع إلى المقترحات، وتحديد مجالات المساهمة، والاتفاق على آليات المتابعة.</p></div></li>
+        <h3 class="sr-only">اللقاءات المفتوحة للتسجيل</h3>
+        <ol class="agenda home-sess">
+          {upcoming.map((e) => (
+            <li><div>
+              <span class="sess__kind">{e.kind}{'cat' in e && e.cat ? ` · التصنيف (${e.cat})` : ''}</span>
+              <h3><a href={`/sessions.html#e-${e.id}`}>{e.title}</a></h3>
+              <p>{e.summary}</p>
+            </div></li>
+          ))}
         </ol>
+        {past.length > 0 && (
+          <p class="home-sess__past">انعقد: {past.map((e, i) => <>{i > 0 && '، '}<a href={'page' in e && e.page ? e.page : '/sessions.html'}>{e.title}</a> ({e.dateText})</>)}</p>
+        )}
       </div>
     </div>
   </div>
@@ -104,61 +123,63 @@ import articlesSection from '../data/articles-section.json';
     <div class="report-cover" aria-hidden="true">
       <span class="brand"><img src="/assets/img/symbol-96.webp" width="40" height="40" alt="" loading="lazy"><svg class="brand__word" aria-hidden="true" focusable="false"><use href="#soun-wordmark"/></svg></span>
       <div>
-        <small>التقرير الأول</small>
-        <h3>{report.published ? 'نسخة أولى مفتوحة للمراجعة' : `يُنشر ${report.launchShort}`}</h3>
+        <small>التقرير الأول · نسخة أولى للمراجعة</small>
+        <h3>تشخيص الثغرات التشريعية والإجرائية والاجتماعية</h3>
       </div>
     </div>
     <div>
       {report.published
         ? <span class="status">نسخة أولى مفتوحة للمراجعة</span>
         : <span class="status">يُطلق <time datetime={report.launch.slice(0, 10)}>{report.launchShort}</time></span>}
-      <h2 id="report-title">التقرير الأول: مفتوح لمراجعتكم</h2>
+      <h2 id="report-title">التقرير الأول: تشخيص الثغرات في منظومة الأحوال الشخصية السورية</h2>
+      <p class="lead">دراسة تشخيصية تحصر الثغرات في قانون الأحوال الشخصية رقم 59 لعام 1953 وتعديلاته، وتربط كل إشكال بمادته القانونية ومستنده الشرعي، وتقرأ أثره في المحاكم وفي حياة الأسرة.</p>
+      <ul class="report-stats">
+        <li><b>4</b>تصنيفات رئيسية</li>
+        <li><b>{total}</b>إشكالًا هيكليًا</li>
+        <li><b>3</b>أبعاد: تشريعي وإجرائي واجتماعي</li>
+      </ul>
+      <ul class="report-cats">
+        {cats.map((c) => (
+          <li><span class={`report-cats__k report-cats__k--${c.mod}`}>{c.k}</span><span>{c.name.replace('مشاكل متعلقة ب', '')}</span><small>{c.items.length === 1 ? 'إشكال واحد' : c.items.length === 2 ? 'إشكالان' : `${c.items.length} ${c.items.length < 11 ? 'إشكالات' : 'إشكالًا'}`}</small></li>
+        ))}
+      </ul>
       {report.published
-        ? <p class="lead">نشرنا النسخة الأولى من التقرير الأول «تشخيص الثغرات التشريعية والإجرائية والاجتماعية في منظومة الأحوال الشخصية السورية»، وهي مفتوحة للمراجعة العامة قبل اعتماد النسخة النهائية. حمّلها بصيغة PDF أو Word، وأرسل ملاحظتك.</p>
-        : <p class="lead">يُنشر التقرير الأول كاملًا على الموقع يوم {report.launchText}، ونفتح كل قسم فيه للمراجعة العامة قبل اعتماد نسخته النهائية. ملاحظتك جزء من صياغته.</p>}
-      <ol class="steps">
-        <li>اقرأ التقرير قسمًا قسمًا، مع المراجع والحواشي.</li>
-        <li>أضف ملاحظتك على القسم الذي تريده: تصحيح، أو مصدر، أو اقتراح.</li>
-        <li>يراجع فريق صون الملاحظات وتنعكس في النسخة النهائية.</li>
-      </ol>
-      <a class="btn btn--primary" href="/report.html">{report.published ? 'اقرأ التقرير وحمّله' : 'تفاصيل الإطلاق'}</a>
+        ? <p class="report-note">النسخة الحالية مفتوحة للمراجعة العامة قبل اعتماد النسخة النهائية، وملاحظتك جزء من صياغتها.</p>
+        : <p class="report-note">يُنشر التقرير كاملًا يوم {report.launchText}، ويُفتح للمراجعة العامة.</p>}
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/report.html">{report.published ? 'اقرأ التقرير' : 'تفاصيل الإطلاق'}</a>
+        {report.published && <a class="btn btn--ghost" href={REPORT_PDF} download>حمّل PDF</a>}
+        {report.published && <a class="link-more" href="/report.html#review">أرسل ملاحظتك</a>}
+      </div>
     </div>
   </div>
 </section>
 
-{articlesSection.published && (
+{lead && (
 <section class="section section--tint" aria-labelledby="posts-title">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="posts-title">أحدث المقالات</h2>
       <a class="link-more" href="/articles.html">كل المقالات</a>
     </div>
-    <div class="posts">
-      <a class="post" href="/articles.html">
-        <div class="post__img"><img src="/assets/img/mother-son-480.webp" srcset="/assets/img/mother-son-480.webp 480w, /assets/img/mother-son-900.webp 900w" sizes="(max-width:860px) 92vw, 380px" width="480" height="596" alt="أم تحتضن طفلها في غرفة المعيشة" loading="lazy"></div>
-        <span class="post__cat">الحضانة</span>
-        <h3>مصلحة المحضون: من مبدأ فقهي إلى معيار قضائي</h3>
-        <p>كيف يتحوّل مبدأ متّفق عليه إلى معايير واضحة يطبّقها القاضي في كل قضية؟</p>
-        <span class="post__meta">٧ دقائق قراءة</span>
-      </a>
-      <a class="post" href="/articles.html">
-        <div class="post__img"><img src="/assets/img/father-son-480.webp" srcset="/assets/img/father-son-480.webp 480w, /assets/img/father-son-900.webp 900w" sizes="(max-width:860px) 92vw, 380px" width="480" height="596" alt="أب يبني مع ابنه مجسمًا من قطع خشبية" loading="lazy"></div>
-        <span class="post__cat">المشاهدة والاستزارة</span>
-        <h3>ما الذي يحتاجه الطفل من لقاء والده؟</h3>
-        <p>قراءة في واقع أماكن المشاهدة ومدتها، وما يمكن أن يتغيّر لصالح الطفل.</p>
-        <span class="post__meta">٥ دقائق قراءة</span>
-      </a>
-      <a class="post" href="/articles.html">
-        <div class="post__img"><img src="/assets/img/child-school-480.webp" srcset="/assets/img/child-school-480.webp 480w, /assets/img/child-school-900.webp 900w" sizes="(max-width:860px) 92vw, 380px" width="480" height="596" alt="طفل يكتب في دفتره داخل الصف" loading="lazy"></div>
-        <span class="post__cat">الإجراءات</span>
-        <h3>الطريق الطويل إلى حكم النفقة</h3>
-        <p>تتبّع خطوات دعوى النفقة من تقديمها حتى تنفيذها، وأين تتعطّل.</p>
-        <span class="post__meta">٦ دقائق قراءة</span>
-      </a>
+    <PostCard article={lead} href={hrefFor(lead, list)} feature />
+    {more.length > 0 && (
+      <div class="posts" style="margin-top:var(--gap)">
+        {more.slice(0, 3).map((a) => <PostCard article={a} href={hrefFor(a, list)} />)}
+      </div>
+    )}
+    <div class="write-cta">
+      <div>
+        <h3>اكتب مع صون</h3>
+        <p>لديك معرفة قانونية أو شرعية، أو تجربة مع المحاكم وقضايا الأسرة؟ نرحّب بمقالك ودراستك وشهادتك، وبمساهماتك في الترجمة والتصميم والنشر.</p>
+      </div>
+      <a class="btn btn--primary" href="/contribute.html">ساهم معنا</a>
     </div>
   </div>
 </section>
 )}
+
+<Subscribe id="hsub" />
 
 <section class="section" aria-labelledby="contrib-title">
   <div class="wrap">

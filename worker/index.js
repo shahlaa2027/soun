@@ -1,7 +1,9 @@
 // Soun — Cloudflare Worker: serves the static site (public/) and receives form submissions.
 // POST /api/submit  → validate → store in D1 (table created on first use).
+// type "subscribe" = mailing list sign-up: one row per address (no duplicates), exported from
+// /api/admin/subscribers until a mailing service is chosen.
 
-const TYPES = new Set(['contact', 'review', 'registration']);
+const TYPES = new Set(['contact', 'review', 'registration', 'subscribe']);
 const MAX_FIELD = 5000;      // chars per field
 const MAX_BODY = 20000;      // bytes per request
 const RATE_PER_HOUR = 10;    // submissions per IP per hour
@@ -59,19 +61,51 @@ async function submit(request, env) {
     return json({ message: 'وصلنا عدد كبير من الرسائل منك. حاول مجددًا بعد ساعة.' }, 429);
   }
 
-  const { type, page, name = null, email = null } = data;
-  delete data.type; delete data.page;
+  const { type, page } = data;
+  const name = data.name ? data.name.trim().slice(0, 200) : null;
+  const email = data.email ? data.email.trim() : null;
+  delete data.type; delete data.page; delete data.name; delete data.email;
+  const country = request.cf?.country || null;
+  const pagePath = String(page || '').slice(0, 200);
+
+  if (type === 'subscribe') {
+    if (!email) return json({ message: 'اكتب بريدك الإلكتروني.' }, 400);
+    if (!data.consent) return json({ message: 'وافق على تلقي رسائل صون للمتابعة.' }, 400);
+    const added = await addSubscriber(env, { email, name, page: pagePath, source: data.source || 'form', ipHash, country });
+    if (pagePath === '/ci' && name === 'CI smoke test' && added) {
+      await env.DB.prepare('DELETE FROM submissions WHERE id = ?').bind(added).run();
+    }
+    return json(added ? { ok: true } : { ok: true, message: 'بريدك مشترك في قائمة صون من قبل. شكرًا لك.' });
+  }
+
   const res = await env.DB
     .prepare('INSERT INTO submissions (type, page, name, email, data, ip_hash, country) VALUES (?, ?, ?, ?, ?, ?, ?)')
-    .bind(type, String(page || '').slice(0, 200), name, email, JSON.stringify(data), ipHash, request.cf?.country || null)
+    .bind(type, pagePath, name, email, JSON.stringify(data), ipHash, country)
     .run();
 
+  // Session registration can also opt in to the mailing list.
+  if (type === 'registration' && data.newsletter && email) {
+    await addSubscriber(env, { email, name, page: pagePath, source: 'registration', ipHash, country });
+  }
+
   // Automated smoke tests (scripts/smoke.py) exercise the real write, then remove their own row.
-  if (page === '/ci' && name === 'CI smoke test') {
+  if (pagePath === '/ci' && name === 'CI smoke test') {
     await env.DB.prepare('DELETE FROM submissions WHERE id = ?').bind(res.meta.last_row_id).run();
   }
 
   return json({ ok: true });
+}
+
+/** Adds an address to the mailing list. Returns the new row id, or 0 if it was already there. */
+async function addSubscriber(env, { email, name, page, source, ipHash, country }) {
+  const addr = email.toLowerCase();
+  const seen = await env.DB.prepare("SELECT id FROM submissions WHERE type = 'subscribe' AND email = ? LIMIT 1").bind(addr).first();
+  if (seen) return 0;
+  const res = await env.DB
+    .prepare('INSERT INTO submissions (type, page, name, email, data, ip_hash, country) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind('subscribe', page, name, addr, JSON.stringify({ source: String(source).slice(0, 50) }), ipHash, country)
+    .run();
+  return res.meta.last_row_id;
 }
 
 
@@ -169,7 +203,7 @@ async function review(request, env) {
 
 // ---------------------------------------------------------------------------
 // Team-only view of report reviews: /api/admin/reviews?token=…  and
-// /api/admin/file/<submission id>?token=…  and /api/admin/registrations?token=… . Off unless the ADMIN_TOKEN secret is set.
+// /api/admin/file/<submission id>?token=…  and /api/admin/registrations?token=…  and /api/admin/subscribers?token=… . Off unless the ADMIN_TOKEN secret is set.
 // ---------------------------------------------------------------------------
 function tokenOk(url, env) {
   const t = url.searchParams.get('token') || '';
@@ -204,6 +238,22 @@ async function admin(url, env) {
       return `<tr><td>${r.id}</td><td>${escH(r.created_at)}</td><td>${escH(r.name)}<br><small>${escH(r.email)}</small></td><td>${escH(d.org)}<br><small>${escH(d.role)}</small></td><td dir="ltr">${escH(d.phone)}<br>${escH(d.telegram)}</td><td>${escH(d.kind)} ${escH(d.section)}</td><td style="white-space:pre-wrap;max-width:32rem">${escH(d.comment || d.text)}</td><td>${f}</td></tr>`;
     }).join('');
     const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>مراجعات التقرير — صون</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:24px;color:#1C1D3F}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:start}th{background:#2E3191;color:#fff}small{color:#666}</style><h1>مراجعات التقرير الأول (${rows.results.length})</h1><table><tr><th>#</th><th>التاريخ</th><th>الاسم والبريد</th><th>الجهة والصفة</th><th>الجوال وتيليجرام</th><th>النوع والقسم</th><th>التعليق</th><th>الملف</th></tr>${tr}</table></html>`;
+    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  }
+  if (url.pathname === '/api/admin/subscribers') {
+    // Mailing list: one row per address. &format=csv gives a file ready to import into a mailing service.
+    const rows = await env.DB.prepare("SELECT id, created_at, page, name, email, data, country FROM submissions WHERE type = 'subscribe' ORDER BY id DESC LIMIT 20000").all();
+    const list = rows.results.map((r) => { let d = {}; try { d = JSON.parse(r.data); } catch {} return { ...r, source: d.source || '' }; });
+    const SRC = { form: 'نموذج الاشتراك', registration: 'التسجيل في اللقاءات' };
+    const cols = [['email', 'البريد'], ['name', 'الاسم'], ['created_at', 'تاريخ الاشتراك'], ['page', 'الصفحة'], ['source', 'المصدر'], ['country', 'البلد']];
+    const val = (r, k) => (k === 'source' ? SRC[r.source] || r.source : r[k]) ?? '';
+    if (url.searchParams.get('format') === 'csv') {
+      const q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+      const csv = '\ufeff' + [cols.map((c) => q(c[1])).join(','), ...list.map((r) => cols.map((c) => q(val(r, c[0]))).join(','))].join('\r\n');
+      return new Response(csv, { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="soun-subscribers.csv"', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+    }
+    const tr = list.map((r) => `<tr>${cols.map((c) => `<td${c[0] === 'email' ? ' dir="ltr"' : ''}>${escH(val(r, c[0]))}</td>`).join('')}</tr>`).join('');
+    const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>القائمة البريدية — صون</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:24px;color:#1C1D3F}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:start}th{background:#2E3191;color:#fff}a{color:#2E3191}p{line-height:1.9}</style><h1>القائمة البريدية (${list.length})</h1><p><a href="?token=${tok}&format=csv">تنزيل CSV</a></p><table><tr>${cols.map((c) => `<th>${c[1]}</th>`).join('')}</tr>${tr}</table></html>`;
     return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   }
   if (url.pathname === '/api/admin/registrations') {

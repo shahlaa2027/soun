@@ -1,5 +1,8 @@
 ---
 import Socials from './Socials.astro';
+import Subscribe from './Subscribe.astro';
+interface Props { subscribe?: boolean }
+const { subscribe = true } = Astro.props;
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -43,6 +46,7 @@ import Socials from './Socials.astro';
         </ul>
       </div>
     </div>
+    {subscribe && <Subscribe id="fsub" variant="footer" />}
     <div class="footer-bottom">
       <span>© صون — حملة العدالة الاجتماعية، <a href="/privacy.html">سياسة الخصوصية</a></span>
       <span>المواد الموسومة بذلك متاحة وفق ترخيص <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" rel="license noopener">CC BY 4.0</a></span>

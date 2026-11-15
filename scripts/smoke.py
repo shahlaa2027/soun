@@ -33,6 +33,10 @@ if post:
     code, body, _ = req("/api/submit", json.dumps(payload).encode())
     ok = code == 200 and json.loads(body).get("ok") is True
     print(("ok  " if ok else "FAIL"), code, "POST /api/submit", body[:200]); fail += not ok
+    sub = {"type": "subscribe", "name": "CI smoke test", "email": "ci@soun4sy.online", "consent": "on", "website": "", "page": "/ci"}
+    code, body, _ = req("/api/submit", json.dumps(sub).encode())
+    ok = code == 200 and json.loads(body).get("ok") is True
+    print(("ok  " if ok else "FAIL"), code, "POST /api/submit subscribe", body[:200]); fail += not ok
     code, body, _ = req("/api/submit", json.dumps({"type": "bogus"}).encode())
     print(("ok  " if code == 400 else "FAIL"), code, "POST /api/submit bad type (expect 400)"); fail += code != 400
     code, body, _ = req("/api/review")

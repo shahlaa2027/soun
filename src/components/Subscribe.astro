@@ -1,0 +1,51 @@
+---
+// نموذج الاشتراك في القائمة البريدية لصون.
+// variant="section": قسم كامل (الرئيسية واللقاءات)، variant="footer": شريط مختصر في التذييل.
+// يحفظ الاشتراك في D1 (النوع subscribe) عبر /api/submit، ويُصدَّر من /api/admin/subscribers.
+interface Props { id: string; variant?: 'section' | 'footer'; title?: string; text?: string }
+const {
+  id,
+  variant = 'section',
+  title = 'النشرة البريدية لصون',
+  text = 'اشترك لتصلك مواعيد اللقاءات والورش، والتقارير والمقالات الجديدة، وأخبار الحملة أولًا بأول.',
+} = Astro.props;
+---
+{variant === 'section' ? (
+<section class="section section--blue subscribe" id="subscribe" aria-labelledby={`${id}-h`}>
+  <div class="wrap subscribe__in">
+    <div>
+      <h2 id={`${id}-h`}>{title}</h2>
+      <p class="lead lead--light">{text}</p>
+      <ul class="subscribe__list">
+        <li>رسائل قليلة ومفيدة، لا أكثر من رسالتين في الشهر عادةً.</li>
+        <li>يمكنك إلغاء الاشتراك في أي وقت.</li>
+      </ul>
+    </div>
+    <form class="form card-form" data-form="subscribe" novalidate>
+      <div class="field"><label for={`${id}-email`}>البريد الإلكتروني</label><input id={`${id}-email`} name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com"></div>
+      <div class="field"><label for={`${id}-name`}>الاسم (اختياري)</label><input id={`${id}-name`} name="name" autocomplete="name"></div>
+      <label class="consent"><input type="checkbox" name="consent" required> أوافق على تلقي رسائل صون على بريدي، وفق <a href="/privacy.html">سياسة الخصوصية</a>.</label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn--primary" type="submit">اشترك</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+) : (
+<div class="footer-news" aria-labelledby={`${id}-h`}>
+  <div>
+    <h2 id={`${id}-h`}>{title}</h2>
+    <p>{text}</p>
+  </div>
+  <form class="form subscribe-inline" data-form="subscribe" novalidate>
+    <div class="subscribe-inline__row">
+      <label class="sr-only" for={`${id}-email`}>البريد الإلكتروني</label>
+      <input id={`${id}-email`} name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com">
+      <button class="btn btn--light" type="submit">اشترك</button>
+    </div>
+    <label class="consent"><input type="checkbox" name="consent" required> أوافق على تلقي رسائل صون على بريدي، وفق <a href="/privacy.html">سياسة الخصوصية</a>.</label>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="form-msg" role="status"></p>
+  </form>
+</div>
+)}
