@@ -1,154 +1,710 @@
 ---
-// النص الكامل لصفحة التقرير الأول. لا يُبنى ولا يُنشر إلا حين تكون
-// "published": true في src/data/report.json
----
-<div class="read-progress" aria-hidden="true"><span></span></div>
+// صفحة التقرير الأول (النسخة الأولى المفتوحة للمراجعة).
+// لا تُبنى ولا تُنشر إلا حين تكون "published": true في src/data/report.json
+// الأنماط كلها محصورة تحت .rp حتى لا تمس بقية صفحات الموقع.
+const PDF = '/downloads/soun-report-1-draft-v1.pdf';
+const DOCX = '/downloads/soun-report-1-draft-v1.docx';
 
-<section class="page-hero page-hero--report" aria-labelledby="page-title">
+const cats = [
+  { k: 'أ', name: 'مشاكل متعلقة بعقد الزواج والقوامة', mod: 'a', page: 7,
+    def: 'يتناول هذا التصنيف الاختلالات التشريعية في تنظيم عقد الزواج وما ينشأ عنه من حقوق والتزامات، وهي اختلالات تتداخل في تكوينها عوامل تشريعية وفقهية واجتماعية واقتصادية؛ أبرزها قصور بعض الأحكام القانونية عن مواكبة التحولات الاجتماعية والاقتصادية، وتفاوت تفسير النصوص الشرعية وتطبيقها، واستمرار أعراف اجتماعية تعزز السلطة التقديرية للولي أو الزوج على حساب مراد الشارع عز وجل. وقد أسهم غياب آليات فعالة لضمان توثيق الزواج وحماية الحقوق المالية للمرأة، إلى جانب ضعف الرقابة على إساءة استعمال الولاية الزوجية ومفهوم الطاعة والنشوز، في استمرار هذه المشكلات وتفاقم آثارها على النساء والأطفال.',
+    items: [['001', 'الازدواجية بين المرجعية الدينية والمرجعية القانونية في تنظيم تثبيت الزواج', 7], ['002', 'الولاية في عقد الزواج وعضل الولي', 11], ['003', 'تآكل القيمة الاقتصادية للمهر ومهر المثل', 13], ['004', 'أخذ الزوجة للخدمة في المنزل أو الأملاك بما يفني جسدها دون تعويض حقيقي أو ضمان', 16], ['005', 'مفهوم الطاعة والنشوز', 20]] },
+  { k: 'ب', name: 'مشاكل متعلقة بالفرقة و/أو النفقة', mod: 'b', page: 23,
+    def: 'يتناول هذا التصنيف القصور التشريعي والتناقضات في تنظيم الحقوق والالتزامات المترتبة على الفرقة والنفقة، وهي مشكلات ناشئة عن تداخل عوامل تشريعية وفقهية واجتماعية واقتصادية، أبرزها عدم مواكبة بعض الأحكام القانونية للتغيرات الاجتماعية والاقتصادية، وتفاوت تفسير النصوص الشرعية وتطبيقها، واستمرار أعراف اجتماعية تعزز السلطة التقديرية للولي أو الزوج على حساب مراد الشارع عز وجل.',
+    items: [['001', 'تسجيل الطلاق والتعليق القسري', 23], ['002', 'الخلع والتعسف في شروط العوض والتفريق', 25], ['003', 'تقدير النفقة وإثبات الدخل والتضخم', 27], ['004', 'عدم نفقة العصبة بعد أخذها للإرث', 29]] },
+  { k: 'ج', name: 'مشاكل متعلقة بالحضانة', mod: 'c', page: 31,
+    def: 'يتناول هذا التصنيف القصور التشريعي والإجرائي في تنظيم حضانة الأطفال ورعايتهم، وما يتصل بها من ولاية ووصاية ورؤية وسفر وإثبات، وتضارب بعض النصوص فيما بينها، أو سكوتها عن مسائل واقعية تمس مصلحة المحضون وحاضنه.',
+    items: [['001', 'سقوط الحضانة عند زواج الحاضنة', 31], ['002', 'تحميل الأم - أو من يقوم مقامها في الحضانة - نفقة المحضون رغم وجوبها على الأب', 34], ['003', 'عدم إقرار التقادم في المطالبة بالحضانة', 37], ['004', 'قصور تنظيم الرؤية والزيارة', 39], ['005', 'قصور تنظيم صلاحيات الحاضن في إدارة شؤون المحضون وتمثيله القانوني والإداري', 41], ['006', 'قصور إجراءات إثبات الحضانة واستخراج وثيقة مستقلة بها', 45], ['007', 'عدم وجود نظام ينظم التبني والكفالات لأبناء الشهداء والمفقودين', 47]] },
+  { k: 'د', name: 'العقود خارج سوريا والتنفيذ الدولي', mod: 'd', page: 49,
+    def: 'يُعنى هذا التصنيف بدراسة الإشكاليات القانونية والعملية الناشئة عن العقود المبرمة خارج الأراضي السورية وتحديات التنفيذ الدولي والإثبات المرتبط بها.',
+    items: [['001', 'الزواج غير المسجل مدنيًّا أو بوجود أوراق ناقصة أو ببيانات مغلوطة', 49]] },
+];
+const total = cats.reduce((n, c) => n + c.items.length, 0);
+
+const values = [
+  ['المسؤولية', 'فالإصلاح الاجتماعي والتعديل الإجرائي للمنظومة القانونية مسؤولية مجتمعية ومعرفية واعية، وأداء كل فرد لمسؤوليته واجب.', '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>'],
+  ['الإنسانية', 'تحقيق كمال العبودية لله تعالى، والاستسلام لأمره في إقامة العدل، وصيانة الكرامة، ورفع الظلم عن خلقه؛ فالإنسان مكرّم لأنه مخلوق لله، ورفع الضرر عنه قربةٌ يُبتغى بها وجهه سبحانه.', '<path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>'],
+  ['الكرامة والإنصاف', 'لكل فرد في المنظومة الأسرية (الرجل والمرأة والطفل) كرامة مصونة يحرم التعدي عليها أو امتهانها تحت أي ظرف، ويترفع المشروع عن التحيزات والأيديولوجيات والخطاب الجندري الصدامي، ويحذر من الاستقطاب والمصطلحات المشحونة.', '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5"/>'],
+  ['العدالة', 'طاعةً لله وإقامةً لميزان الشريعة بوضع كل شيء في موضعه الصحيح؛ وهو عدلٌ يرفض المساواة الجافة التي تعمي العين عن الفوارق والاحتياجات، كما يرفض الانتصار لطرف على حساب طرف آخر.', '<path d="M12 3v18M5 21h14M4 8h16M7 8l-3 7h6zM17 8l-3 7h6z"/>'],
+  ['الاتزان', 'بين الأصالة والمعاصرة؛ فلا نقل حرفيًا جامدًا للأحكام التاريخية دون فقهٍ للواقع وتغيرات الزمان والتضخم، ولا انزلاق وراء نماذج التحديث والتفكيك التي تقوّض البنية الأسرية.', '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>'],
+];
+
+const dims = [
+  { n: 'البعد التشريعي القانوني', t: 'قصور النصوص والمفاهيم وتناقضها وجمودها', mod: '1',
+    p: 'يتمثل في قصور النصوص والمفاهيم عن مجاراة المجتمع وقضاياه وانعكاسات النصوص عليه، وهو البعد المختص بالقواعد والنصوص والمفاهيم التشريعية المكتوبة في القانون والمنظمة للعلاقات والروابط الأسرية. فاليوم، بدل أن تكون القوانين عونًا على تحقيق العدل، صارت تُصعّبه، بل تكرّس الظلم أحيانًا.',
+    tags: ['الثغرات والنقائص', 'الجمود التشريعي', 'التناقض بين المواد', 'النوازل المعاصرة'] },
+  { n: 'البعد الإجرائي القضائي', t: 'خطوات التقاضي والتنفيذ والإثبات والتوثيق', mod: '2',
+    p: 'يتعلق بسلسلة الخطوات والتنظيمات الإدارية والتنفيذية المتبعة لإنجاز المعاملات الأسرية وفصل النزاعات وإدارة الدعاوى وتنفيذ الأحكام داخل أروقة المحاكم.',
+    tags: ['بيروقراطية التقاضي وبطؤه', 'تشتيت النزاع', 'إثبات الضرر والدخل', 'تخلف الأتمتة', 'سلطة تقديرية بلا تسبيب', 'صورية التحكيم والصلح'] },
+  { n: 'البعد الاجتماعي التوعوي', t: 'الأعراف والجهل بالحقوق والتحيزات', mod: '3',
+    p: 'يتعلق بالبيئة الثقافية والمجتمعية الحاضنة لتطبيق القانون، التي تؤثر في ممارسة الأفراد لحقوقهم وتنعكس على واقع التقاضي، وقد تُفرغ الأحكام والنصوص من مضمون عدالتها عند الممارسة الواقعية.',
+    tags: ['الأعراف المخالفة', 'الجهل بالحقوق والمهل', 'التجاذبات الأيديولوجية', 'فقه النوازل الأسري', 'التحيزات المسبقة'] },
+];
+const short = (s: string) => s.replace('مشاكل متعلقة ب', '');
+---
+<div class="rp" id="rp">
+
+<!-- ========== تنبيه النسخة الأولى ========== -->
+<div class="rp-draftbar" role="note">
   <div class="wrap">
-    <div>
-      <p class="crumbs"><a href="/">الرئيسية</a> / التقرير الأول</p>
-      <span class="status status--light">مفتوح للمراجعة العامة</span>
-      <h1 id="page-title">عنوان التقرير الأول</h1>
-      <p>يُنشر التقرير هنا كاملًا. اقرأه قسمًا قسمًا، وأضف ملاحظتك على أي قسم: تصحيح، أو مصدر، أو اقتراح. تُراجَع الملاحظات وتنعكس في النسخة النهائية.</p>
-      <dl class="report-meta">
-        <div><dt>الإصدار</dt><dd>مسودة للمراجعة</dd></div>
-        <div><dt>آخر تحديث</dt><dd><span class="ph">[التاريخ]</span></dd></div>
-        <div><dt>وقت القراءة</dt><dd data-readtime>—</dd></div>
-        <div><dt>الترخيص</dt><dd>CC BY 4.0</dd></div>
-      </dl>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>
+    <p><strong>نسخة أولى مفتوحة للمراجعة.</strong> هذه ليست النسخة النهائية المعتمدة؛ قد تتغير محتوياتها بعد المراجعة العامة. <a href="#review">شاركنا ملاحظتك</a></p>
+  </div>
+</div>
+
+<!-- ========== الواجهة ========== -->
+<header class="rp-hero" aria-labelledby="page-title">
+  <canvas class="rp-arcs" aria-hidden="true"></canvas>
+  <div class="wrap rp-hero__in">
+    <p class="crumbs"><a href="/">الرئيسية</a> / التقرير الأول</p>
+    <p class="rp-badge"><i></i> نسخة أولى مفتوحة للمراجعة · قراءة نقدية</p>
+    <p class="rp-kicker">التقرير الأول</p>
+    <h1 id="page-title">تشخيص الثغرات التشريعية والإجرائية والاجتماعية</h1>
+    <p class="rp-sub">في منظومة الأحوال الشخصية السورية — دراسة تشخيصية تحصر الثغرات وتربطها بموادها القانونية ومستندها الشرعي.</p>
+    <p class="rp-meta"><span>تاريخ الإعداد: 8 نوفمبر 2026م</span><span>القانون رقم 59 لعام 1953 وتعديلاته</span><span>56 صفحة</span></p>
+    <div class="rp-stats">
+      <div class="rp-stat"><b data-count="4">4</b><span>تصنيفات رئيسية</span></div>
+      <div class="rp-stat"><b data-count={total}>{total}</b><span>إشكالًا هيكليًا</span></div>
+      <div class="rp-stat"><b data-count="3">3</b><span>أبعاد تحليلية متقاطعة</span></div>
+      <div class="rp-stat"><b data-count="5">5</b><span>قيم ومنطلقات</span></div>
     </div>
-    <div class="report-cover report-cover--hero" aria-hidden="true">
-      <span class="brand"><img src="/assets/img/symbol-96.webp" width="40" height="40" alt=""><svg class="brand__word" aria-hidden="true" focusable="false"><use href="#soun-wordmark"/></svg></span>
-      <div><small>التقرير الأول</small><h3>عنوان التقرير</h3></div>
+    <div class="rp-cta">
+      <a class="rp-btn rp-btn--light" href="#download">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        حمّل التقرير (PDF / Word)
+      </a>
+      <a class="rp-btn rp-btn--ghost" href="#map">استكشف خريطة المشكلات</a>
+      <a class="rp-btn rp-btn--ghost" href="#review">أرسل ملاحظتك</a>
+    </div>
+  </div>
+  <svg class="rp-hero__curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,90 L0,60 Q720,-20 1440,60 L1440,90 Z" fill="#fff"/></svg>
+</header>
+
+<!-- ========== المقدمة ========== -->
+<section class="rp-sec" id="intro" aria-labelledby="intro-h">
+  <div class="wrap">
+    <p class="rp-basmala rp-rv">بسم الله الرحمن الرحيم</p>
+    <div class="rp-intro">
+      <div>
+        <p class="rp-eyebrow rp-rv">المقدمة</p>
+        <h2 id="intro-h" class="rp-h2 rp-rv">أمانة استكمال بناء صرح العدل</h2>
+        <div class="rp-quote rp-rv">
+          <p>الحمد لله رب العالمين، والصلاة والسلام على نبينا محمد ﷺ، وعلى آله وصحبه أجمعين. وبعد؛</p>
+          <p>فإن ما أكرمنا الله به بالتحرر من طاغيةٍ يقف في مصافّ أعتى طغاة الأرض، يفرض علينا أمانة استكمال بناء صرح العدل ورفع الظلم، استهداءً بهدي النبي ﷺ، كلٌّ من موقعه ومسؤوليته التي سيسأله الله عنها ويحاسبه على كل تقصير أو ظلم. فالظلم يمتد ليصيب المجتمع بأسره متى رضي به أو سكت عنه حتى يقوّض أسس العدالة والأمان والاستقرار، ولا سيما حين يمسّ الضعفاء ويضع الأسرة أمام خيارات إجرائية معقدة تُربكها وتُهدد تماسكها.</p>
+        </div>
+      </div>
+      <div>
+        <p class="rp-eyebrow rp-rv">السياق</p>
+        <p class="rp-muted rp-rv">تبرز أهمية مراجعة المنظومة القانونية الناظمة لشؤون الأسرة في سوريا، والتي تنظّم الزواج والطلاق والنفقة والحضانة والنسب والولاية والوصاية والإرث، وتستند بصورة رئيسة إلى الراجح من المذهب الحنفي وأحكام الشريعة الإسلامية.</p>
+        <ol class="rp-tl rp-rv">
+          <li><b>1953</b><span class="t">القانون رقم 59</span><span class="d">قانون الأحوال الشخصية السوري — المرجع الأساسي لشؤون الأسرة.</span></li>
+          <li><b>2019</b><span class="t">القانون رقم 4</span><span class="d">من أبرز التعديلات التشريعية المتعاقبة على القانون.</span></li>
+          <li><b>2020</b><span class="t">القانون رقم 20</span><span class="d">تعديل لاحق — ومع ذلك تستمر الثغرات التشريعية والإشكاليات الإجرائية.</span></li>
+          <li class="now"><b>2026</b><span class="t">التقرير الأول لحملة «صون»</span><span class="d">قراءة تشخيصية نقدية للنصوص وتطبيقاتها في المحاكم الشرعية.</span></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="report-layout wrap">
-  <aside class="report-side" aria-label="أدوات التقرير">
-    <div class="report-side__inner">
-      <div class="search">
-        <label for="rs" class="sr-only">ابحث في التقرير</label>
-        <input id="rs" type="search" placeholder="ابحث في التقرير" autocomplete="off">
-        <span class="search__count" aria-live="polite"></span>
-        <button type="button" class="search__next" aria-label="النتيجة التالية" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-      </div>
-      <nav class="toc" aria-label="فهرس التقرير"><p class="toc__title">الفهرس</p><ol></ol></nav>
-      <div class="side-actions">
-        <a class="btn btn--primary" href="#review">أرسل مراجعة عامة</a>
-        <a class="btn btn--ghost" href="#" aria-disabled="true" title="يتاح عند اعتماد النسخة النهائية">تحميل PDF</a>
-      </div>
+<!-- ========== القيم ========== -->
+<section class="rp-sec rp-sec--tint" id="values" aria-labelledby="values-h">
+  <div class="wrap">
+    <p class="rp-eyebrow rp-rv">المنطلقات والقيم</p>
+    <h2 id="values-h" class="rp-h2 rp-rv">منظومة القيم التي تسلّحت بها الحملة</h2>
+    <div class="rp-vgrid">
+      {values.map((v, i) => (
+        <article class="rp-val rp-rv" style={`transition-delay:${i * 90}ms`}>
+          <span class="rp-val__n" aria-hidden="true">{i + 1}</span>
+          <span class="rp-val__ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={v[2]}></svg></span>
+          <h3>{v[0]}</h3>
+          <p>{v[1]}</p>
+        </article>
+      ))}
     </div>
-  </aside>
-
-  <article class="report-body prose" id="report">
-    <!-- ======================================================
-         محتوى التقرير: كل عنوان من المستوى الثاني (h2) يصبح قسمًا
-         في الفهرس، ويحصل تلقائيًا على زر «أضف ملاحظة».
-         في ووردبريس: يُلصق التقرير في المحرر كما هو.
-         ====================================================== -->
-    <div class="draft-note"><strong>نص تجريبي.</strong> هذه الصفحة جاهزة لاستقبال التقرير الأول، والنص أدناه لعرض طريقة القراءة والمراجعة فقط.</div>
-
-    <h2 id="s-summary">الملخص التنفيذي</h2>
-    <p>يقدّم هذا التقرير قراءة موثّقة في إجراءات قضايا الأحوال الشخصية، ويركّز على مواضع الفجوة بين المقاصد التي قامت عليها أحكام الأسرة وبين ما يجري في التطبيق. يعتمد التقرير على مراجعة النصوص القانونية، وتحليل عيّنة من مسارات التقاضي، ومقابلات مع أطراف ذوي صلة.<sup class="fn"><a href="#fn1" id="fr1">١</a></sup></p>
-    <p>ويخلص إلى جملة من المقترحات التشريعية والإجرائية، يعرضها للنقاش العام قبل اعتمادها في صيغتها النهائية.</p>
-
-    <h2 id="s-context">السياق القانوني والتاريخي</h2>
-    <p>يعرض هذا القسم تطوّر التشريعات الناظمة لشؤون الأسرة، بما في ذلك القانون الصادر عام 1949 وما تلاه من تعديلات، ويبيّن المصادر التي استندت إليها هذه التشريعات.<sup class="fn"><a href="#fn2" id="fr2">٢</a></sup></p>
-    <blockquote><p>مساحة لاقتباس نص قانوني أو فقهي مع ذكر مصدره كاملًا.</p></blockquote>
-    <p>ويوضح كيف انتقلت بعض الأحكام من صيغتها الأولى إلى ممارسات إجرائية لم تعد تحقق الغاية التي وُضعت من أجلها.</p>
-
-    <h2 id="s-method">المنهجية</h2>
-    <p>اعتمد التقرير منهجية التصميم القانوني المتمحور حول الإنسان، فبدأ من تجربة الأسرة مع الإجراءات، ثم عاد إلى النصوص لتحديد مواضع الخلل.</p>
-    <ul>
-      <li>مراجعة النصوص القانونية والاجتهادات القضائية المنشورة.</li>
-      <li>تحليل مسارات عيّنة من الدعاوى من تقديمها حتى تنفيذ الحكم.</li>
-      <li>مقابلات مع محامين وقضاة سابقين ومرشدين أسريين وأسر متأثرة.</li>
-    </ul>
-
-    <h2 id="s-findings">النتائج الرئيسية</h2>
-    <p>تُعرض النتائج هنا مدعومة بالبيانات والجداول.</p>
-    <figure class="table-wrap">
-      <table>
-        <caption>جدول توضيحي: متوسط مدد الإجراءات</caption>
-        <thead><tr><th scope="col">الإجراء</th><th scope="col">المدة المتوقعة</th><th scope="col">المدة الفعلية</th></tr></thead>
-        <tbody>
-          <tr><td>دعوى نفقة</td><td><span class="ph">[—]</span></td><td><span class="ph">[—]</span></td></tr>
-          <tr><td>دعوى حضانة</td><td><span class="ph">[—]</span></td><td><span class="ph">[—]</span></td></tr>
-          <tr><td>تنفيذ حكم مشاهدة</td><td><span class="ph">[—]</span></td><td><span class="ph">[—]</span></td></tr>
-        </tbody>
-      </table>
-    </figure>
-
-    <h2 id="s-recs">التوصيات</h2>
-    <ol>
-      <li>إنشاء هيئة حكومية رسمية تدرس النوازل وتعيد تقييم قانون الأحوال الشخصية في ضوئها.</li>
-      <li>تعديل أحكام النفقة والحضانة وإجراءاتهما بما يحقّق مصلحة المحضون.</li>
-      <li>إطلاق حراك علمي واجتماعي وتوعوي يثري المحتوى السوري في قضايا الأسرة.</li>
-    </ol>
-
-    <h2 id="s-refs">المراجع والحواشي</h2>
-    <ol class="footnotes">
-      <li id="fn1">مرجع توضيحي: اسم المصدر، الجهة، السنة. <a href="#fr1" aria-label="العودة إلى النص">↩</a></li>
-      <li id="fn2">مرجع توضيحي: نص القانون وتاريخ صدوره ورقم الجريدة الرسمية. <a href="#fr2" aria-label="العودة إلى النص">↩</a></li>
-    </ol>
-
-    <section class="review-box" id="review" aria-labelledby="review-h">
-      <h2 id="review-h" data-no-toc>أرسل مراجعة عامة</h2>
-      <p>ملاحظة على التقرير كله، أو على منهجيته، أو مصدر ترى أنه يجب أن يُضاف.</p>
-      <form class="form" data-form="review" novalidate>
-  <input type="hidden" name="section" value="عام">
-  <fieldset class="field"><legend>نوع الملاحظة</legend>
-    <div class="chips">
-      <label><input type="radio" name="kind" value="تصحيح" required><span>تصحيح معلومة</span></label>
-      <label><input type="radio" name="kind" value="مصدر"><span>إضافة مصدر</span></label>
-      <label><input type="radio" name="kind" value="اقتراح"><span>اقتراح</span></label>
-      <label><input type="radio" name="kind" value="صياغة"><span>صياغة ولغة</span></label>
-      <label><input type="radio" name="kind" value="أخرى"><span>أخرى</span></label>
-    </div>
-  </fieldset>
-  <div class="field"><label for="rv-text">ملاحظتك</label><textarea id="rv-text" name="text" rows="5" required></textarea></div>
-  <div class="field"><label for="rv-src">المصدر أو المرجع <span class="opt">(اختياري)</span></label><input id="rv-src" name="source" placeholder="رابط، أو اسم كتاب، أو رقم مادة قانونية"></div>
-  <div class="field-row">
-    <div class="field"><label for="rv-name">الاسم <span class="opt">(اختياري)</span></label><input id="rv-name" name="name" autocomplete="name"></div>
-    <div class="field"><label for="rv-role">الصفة <span class="opt">(اختياري)</span></label><input id="rv-role" name="role" placeholder="باحث، محامٍ، إعلامي..."></div>
   </div>
-  <div class="field"><label for="rv-email">البريد الإلكتروني <span class="opt">(اختياري، إن أردت أن نتواصل معك)</span></label><input id="rv-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
-  <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="btn btn--primary" type="submit">أرسل الملاحظة</button>
-  <p class="form-msg" role="status"></p>
-</form>
-    </section>
-  </article>
+</section>
+
+<!-- ========== الأبعاد ========== -->
+<section class="rp-sec" id="dimensions" aria-labelledby="dims-h">
+  <div class="wrap">
+    <p class="rp-eyebrow rp-rv">الأبعاد التحليلية</p>
+    <h2 id="dims-h" class="rp-h2 rp-rv">ثلاثة أبعاد متداخلة ومتقاطعة</h2>
+    <p class="rp-lead rp-rv">عولجت المشكلات ضمن ثلاثة أبعاد متقاطعة، وليست تصنيفات بديلة عن فئات المشكلات الأربع (أ، ب، ج، د)؛ فالمشكلة الواحدة قد تحمل وجهًا تشريعيًا وآخر إجرائيًا وثالثًا اجتماعيًا.</p>
+    <div class="rp-dims">
+      {dims.map((d, i) => (
+        <article class={`rp-dim rp-dim--${d.mod} rp-rv`} style={`transition-delay:${i * 120}ms`}>
+          <span class="rp-dim__dot" aria-hidden="true"></span>
+          <h3>{d.n}</h3>
+          <p class="rp-dim__t">{d.t}</p>
+          <p>{d.p}</p>
+          <ul>{d.tags.map((t) => <li>{t}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ========== خريطة المشكلات ========== -->
+<section class="rp-sec rp-sec--tint" id="map" aria-labelledby="map-h">
+  <div class="wrap">
+    <p class="rp-eyebrow rp-rv">خريطة المشكلات</p>
+    <h2 id="map-h" class="rp-h2 rp-rv">{total} إشكالًا في أربعة تصنيفات</h2>
+    <p class="rp-lead rp-rv">انقر على أي مشكلة لعرض تفاصيلها وموضعها في التقرير، أو صفِّ حسب التصنيف، أو ابحث بكلمة.</p>
+    <div class="rp-toolbar rp-rv">
+      <div class="rp-chips" role="group" aria-label="تصفية حسب التصنيف">
+        <button type="button" class="rp-chip is-on" data-f="-1" aria-pressed="true">الكل ({total})</button>
+        {cats.map((c, i) => <button type="button" class={`rp-chip rp-c-${c.mod}`} data-f={i} aria-pressed="false">({c.k}) {short(c.name)} · {c.items.length}</button>)}
+      </div>
+      <label class="rp-search"><span class="sr-only">ابحث في المشكلات</span><input id="rp-q" type="search" placeholder="ابحث: الحضانة، النفقة، المهر…" autocomplete="off"></label>
+    </div>
+    <div class="rp-tree" id="rp-tree">
+      <svg class="rp-links" id="rp-links" aria-hidden="true"></svg>
+      <div class="rp-root rp-rv" id="rp-root">
+        <h3>التقرير الأول — حملة «صون»</h3>
+        <p>تشخيص الوضع الراهن وحصر الثغرات وربطها بموادها ومستندها الشرعي — دون حلول أو توصيات</p>
+      </div>
+      <div class="rp-cols">
+        {cats.map((c, ci) => (
+          <div class={`rp-col rp-c-${c.mod}`} data-ci={ci}>
+            <button type="button" class="rp-colhead" data-ci={ci}><span class="rp-cnt">{c.items.length}</span><b>التصنيف ({c.k})</b><span>{c.name}</span></button>
+            <ul class="rp-items">
+              {c.items.map((it, ii) => (
+                <li><button type="button" class="rp-item" data-code={it[0] + c.k} style={`transition-delay:${ii * 110 + 200}ms`}><span class="rp-code">{it[0]}{c.k}</span><span class="rp-tt">{it[1]}</span></button></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="rp-empty" id="rp-empty" hidden>لا توجد نتائج مطابقة لبحثك.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== التوزيع ========== -->
+<section class="rp-sec" id="stats" aria-labelledby="stats-h">
+  <div class="wrap">
+    <p class="rp-eyebrow rp-rv">التوزيع</p>
+    <h2 id="stats-h" class="rp-h2 rp-rv">كيف تتوزع المشكلات على التصنيفات؟</h2>
+    <div class="rp-chart">
+      <div class="rp-bars">
+        {cats.map((c) => (
+          <div class={`rp-bar rp-c-${c.mod} rp-rv`}><span>({c.k}) {short(c.name)}</span><span class="rp-track"><span class="rp-fill" data-w={c.items.length / 7 * 100} style={`--w:${c.items.length / 7 * 100}%`}></span></span><b>{c.items.length}</b></div>
+        ))}
+      </div>
+      <div class="rp-donut rp-rv" id="rp-donut">
+        <svg viewBox="0 0 260 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="rpg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E3191"/><stop offset="1" stop-color="#5A2C90"/></linearGradient>
+            <linearGradient id="rpg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3145A"/><stop offset="1" stop-color="#A3227F"/></linearGradient>
+            <linearGradient id="rpg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#92278E"/><stop offset="1" stop-color="#B01C74"/></linearGradient>
+            <linearGradient id="rpg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E3191"/><stop offset="1" stop-color="#D3145A"/></linearGradient>
+          </defs>
+          <circle cx="130" cy="130" r="100" stroke="#ECECF5"/>
+          {(() => { const C = 2 * Math.PI * 100; let off = 0; return cats.map((c, i) => { const len = c.items.length / total * C; const el = <circle class="rp-seg" cx="130" cy="130" r="100" stroke={`url(#rpg${i})`} stroke-dasharray={`0 ${C}`} stroke-dashoffset={-off} data-len={len - 2} data-c={C} />; off += len; return el; }); })()}
+        </svg>
+        <div class="rp-donut__c"><b>{total}</b><span>إشكالًا هيكليًا</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== التصنيفات بالتفصيل ========== -->
+<section class="rp-sec rp-sec--tint" id="categories" aria-labelledby="cats-h">
+  <div class="wrap">
+    <p class="rp-eyebrow rp-rv">التصنيفات بالتفصيل</p>
+    <h2 id="cats-h" class="rp-h2 rp-rv">التعريف الدقيق لكل تصنيف كما ورد في التقرير</h2>
+    <div class="rp-cats">
+      {cats.map((c, ci) => (
+        <details class={`rp-cat rp-c-${c.mod} rp-rv`} open={ci === 0}>
+          <summary><span class="rp-lt">{c.k}</span><span class="rp-ttl"><b>التصنيف ({c.k}): {c.name}</b><span>{c.items.length} {c.items.length === 1 ? 'مشكلة' : 'مشكلات'} فرعية · تبدأ من الصفحة {c.page}</span></span><svg class="rp-chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="rp-cat__body">
+            <blockquote>«{c.def}»</blockquote>
+            <ol>
+              {c.items.map((it) => <li><button type="button" class="rp-li" data-code={it[0] + c.k}><em>{it[0]}{c.k}</em><span>{it[1]}</span><small>ص {it[2]}</small></button></li>)}
+            </ol>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ========== التحميل ========== -->
+<section class="rp-dl" id="download" aria-labelledby="dl-h">
+  <div class="wrap rp-dl__grid">
+    <div class="rp-doc rp-rv" aria-hidden="true">
+      <div class="rp-page rp-page--3"></div>
+      <div class="rp-page rp-page--2"></div>
+      <div class="rp-page rp-page--1">
+        <h4>التقرير الأول<br>تشخيص الثغرات التشريعية والإجرائية والاجتماعية</h4>
+        <span class="rp-sl" style="width:90%"></span><span class="rp-sl" style="width:75%"></span><span class="rp-sl" style="width:85%"></span><span class="rp-sl" style="width:60%"></span><span class="rp-sl" style="width:80%"></span><span class="rp-sl" style="width:70%"></span>
+        <span class="rp-tagv">نسخة أولى مفتوحة للمراجعة</span>
+      </div>
+    </div>
+    <div class="rp-rv">
+      <p class="rp-eyebrow rp-eyebrow--light">النص الكامل</p>
+      <h2 id="dl-h">حمّل التقرير الأول</h2>
+      <div class="rp-warn" role="note">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>
+        <p><strong>تنبيه: نسخة أولى مفتوحة للمراجعة.</strong> نشرناها للنقاش العام قبل اعتماد النسخة النهائية، وقد يتغير نصها بعد المراجعة. عند الاقتباس، اذكر أنها «النسخة الأولى — للمراجعة».</p>
+      </div>
+      <div class="rp-files">
+        <div class="rp-file">
+          <span class="rp-fi rp-fi--pdf">PDF</span>
+          <div class="rp-file__info"><b>التقرير الأول — نسخة أولى للمراجعة</b><small>PDF · 56 صفحة · 1.4 م.ب</small></div>
+          <div class="rp-file__act">
+            <a class="rp-btn rp-btn--light" href={PDF} download="صون - التقرير الأول - نسخة أولى للمراجعة.pdf">تحميل PDF</a>
+            <a class="rp-btn rp-btn--ghost" href={PDF} target="_blank" rel="noopener">اقرأ في المتصفح</a>
+          </div>
+        </div>
+        <div class="rp-file">
+          <span class="rp-fi rp-fi--doc">DOCX</span>
+          <div class="rp-file__info"><b>التقرير الأول — نسخة أولى للمراجعة</b><small>Word · 2.1 م.ب · قابل للتعليق والتعديل</small></div>
+          <div class="rp-file__act">
+            <a class="rp-btn rp-btn--light" href={DOCX} download="صون - التقرير الأول - نسخة أولى للمراجعة.docx">تحميل Word</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== المراجعة ========== -->
+<section class="rp-sec" id="review" aria-labelledby="review-h">
+  <div class="wrap rp-review">
+    <div>
+      <p class="rp-eyebrow rp-rv">المراجعة العامة</p>
+      <h2 id="review-h" class="rp-h2 rp-rv">هذه نسخة أولى… وملاحظتك جزء من صياغتها</h2>
+      <p class="rp-lead rp-rv">أرسل تصحيحًا، أو مصدرًا، أو اقتراحًا على أي قسم. اذكر رمز المشكلة (مثل 002ب) أو رقم الصفحة ليسهل الرجوع إليه. يراجع فريق صون الملاحظات وتنعكس في النسخة النهائية.</p>
+    </div>
+    <form class="form rp-form" data-form="review" novalidate>
+      <fieldset class="field"><legend>نوع الملاحظة</legend>
+        <div class="chips">
+          <label><input type="radio" name="kind" value="تصحيح" required><span>تصحيح معلومة</span></label>
+          <label><input type="radio" name="kind" value="مصدر"><span>إضافة مصدر</span></label>
+          <label><input type="radio" name="kind" value="اقتراح"><span>اقتراح</span></label>
+          <label><input type="radio" name="kind" value="صياغة"><span>صياغة ولغة</span></label>
+          <label><input type="radio" name="kind" value="أخرى"><span>أخرى</span></label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="rv-sec">القسم أو رمز المشكلة <span class="opt">(اختياري)</span></label><input id="rv-sec" name="section" placeholder="مثال: 002ب، أو الصفحة 25، أو المقدمة"></div>
+      <div class="field"><label for="rv-text">ملاحظتك</label><textarea id="rv-text" name="text" rows="5" required></textarea></div>
+      <div class="field"><label for="rv-src">المصدر أو المرجع <span class="opt">(اختياري)</span></label><input id="rv-src" name="source" placeholder="رابط، أو اسم كتاب، أو رقم مادة قانونية"></div>
+      <div class="field-row">
+        <div class="field"><label for="rv-name">الاسم <span class="opt">(اختياري)</span></label><input id="rv-name" name="name" autocomplete="name"></div>
+        <div class="field"><label for="rv-role">الصفة <span class="opt">(اختياري)</span></label><input id="rv-role" name="role" placeholder="باحث، محامٍ، إعلامي..."></div>
+      </div>
+      <div class="field"><label for="rv-email">البريد الإلكتروني <span class="opt">(اختياري، إن أردت أن نتواصل معك)</span></label><input id="rv-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn--primary" type="submit">أرسل الملاحظة</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ========== لوحة تفاصيل المشكلة ========== -->
+<div class="rp-scrim" id="rp-scrim" hidden></div>
+<aside class="rp-drawer" id="rp-drawer" aria-hidden="true" aria-labelledby="rp-dtitle" role="dialog">
+  <div class="rp-dh"><button type="button" class="rp-x" id="rp-dx" aria-label="إغلاق">×</button><div class="rp-dcode" id="rp-dcode"></div><h3 id="rp-dtitle"></h3><p id="rp-dcat"></p></div>
+  <div class="rp-db">
+    <h4>موضعها في التقرير</h4>
+    <p class="rp-pgrow"><span class="rp-pg" id="rp-dpage"></span><a class="rp-open" id="rp-dopen" href={PDF} target="_blank" rel="noopener">افتح الصفحة في PDF ↗</a></p>
+    <h4>تعريف التصنيف الذي تنتمي إليه</h4>
+    <p id="rp-ddef"></p>
+    <h4>تُقرأ عبر الأبعاد الثلاثة</h4>
+    <p class="rp-dmini"><span><i class="rp-d1"></i>التشريعي القانوني</span><span><i class="rp-d2"></i>الإجرائي القضائي</span><span><i class="rp-d3"></i>الاجتماعي التوعوي</span></p>
+    <h4>مشكلات أخرى في التصنيف نفسه</h4>
+    <div id="rp-dsib"></div>
+    <a class="rp-btn rp-btn--grad" href="#review" id="rp-dreview">أرسل ملاحظة على هذه المشكلة</a>
+  </div>
+  <div class="rp-dnav"><button type="button" class="rp-btn rp-btn--line" id="rp-dprev">→ السابقة</button><button type="button" class="rp-btn rp-btn--line" id="rp-dnext">التالية ←</button></div>
+</aside>
+
+<script is:inline type="application/json" id="rp-data" set:html={JSON.stringify(cats.map((c) => ({ k: c.k, name: c.name, def: c.def, mod: c.mod, items: c.items })))}></script>
 </div>
 
-<dialog class="note-dialog" id="note-dialog" aria-labelledby="nd-title">
-  <form method="dialog" class="nd-close-form"><button class="nd-close" aria-label="إغلاق">×</button></form>
-  <p class="nd-eyebrow">ملاحظة على قسم</p>
-  <h2 id="nd-title">—</h2>
-  <form class="form" data-form="review" novalidate>
-  <input type="hidden" name="section" value="">
-  <fieldset class="field"><legend>نوع الملاحظة</legend>
-    <div class="chips">
-      <label><input type="radio" name="kind" value="تصحيح" required><span>تصحيح معلومة</span></label>
-      <label><input type="radio" name="kind" value="مصدر"><span>إضافة مصدر</span></label>
-      <label><input type="radio" name="kind" value="اقتراح"><span>اقتراح</span></label>
-      <label><input type="radio" name="kind" value="صياغة"><span>صياغة ولغة</span></label>
-      <label><input type="radio" name="kind" value="أخرى"><span>أخرى</span></label>
-    </div>
-  </fieldset>
-  <div class="field"><label for="nd-text">ملاحظتك</label><textarea id="nd-text" name="text" rows="5" required></textarea></div>
-  <div class="field"><label for="nd-src">المصدر أو المرجع <span class="opt">(اختياري)</span></label><input id="nd-src" name="source" placeholder="رابط، أو اسم كتاب، أو رقم مادة قانونية"></div>
-  <div class="field-row">
-    <div class="field"><label for="nd-name">الاسم <span class="opt">(اختياري)</span></label><input id="nd-name" name="name" autocomplete="name"></div>
-    <div class="field"><label for="nd-role">الصفة <span class="opt">(اختياري)</span></label><input id="nd-role" name="role" placeholder="باحث، محامٍ، إعلامي..."></div>
-  </div>
-  <div class="field"><label for="nd-email">البريد الإلكتروني <span class="opt">(اختياري، إن أردت أن نتواصل معك)</span></label><input id="nd-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
-  <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="btn btn--primary" type="submit">أرسل الملاحظة</button>
-  <p class="form-msg" role="status"></p>
-</form>
-</dialog>
+<style is:global>
+.rp{--grad:linear-gradient(120deg,#2E3191 0%,#4B2E95 25%,#92278E 55%,#D3145A 80%,#92278E 100%);--rp-ink:#1C1D3F;--rp-muted:#5D5F7E;--rp-line:#E3E3EF;--rp-tint:#F6F6FB;
+  --dg1:linear-gradient(120deg,#0B7F72,#14A893,#3CC2A8,#0B7F72);--dg2:linear-gradient(120deg,#C9690A,#E89A1F,#F2B84A,#C9690A);--dg3:linear-gradient(120deg,#4A8A22,#6DAE35,#9BCB5A,#4A8A22);
+  color:var(--rp-ink);overflow-x:clip}
+.rp .rp-c-a{--c:#2E3191;--cbg:linear-gradient(120deg,#2E3191,#3E3098,#5A2C90,#2E3191);--cl:linear-gradient(120deg,#EEEEF8,#F3EEF8)}
+.rp .rp-c-b{--c:#C0124F;--cbg:linear-gradient(120deg,#D3145A,#C01A68,#A3227F,#D3145A);--cl:linear-gradient(120deg,#FCEBF1,#F7EDF6)}
+.rp .rp-c-c{--c:#92278E;--cbg:linear-gradient(120deg,#92278E,#7A2A90,#B01C74,#92278E);--cl:linear-gradient(120deg,#F6ECF6,#FCEEF3)}
+.rp .rp-c-d{--c:#6A2A90;--cbg:linear-gradient(120deg,#2E3191,#92278E,#D3145A,#92278E,#2E3191);--cl:linear-gradient(120deg,#EEEEF8,#F6ECF6,#FCEBF1)}
+@keyframes rpwave{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.rp .rp-wave,.rp-hero,.rp-dl,.rp .rp-colhead,.rp .rp-code,.rp .rp-lt,.rp-drawer .rp-dh,.rp .rp-fill,.rp .rp-chip.is-on,.rp .rp-root,.rp .rp-val__ic,.rp .rp-tagv,.rp .rp-btn--grad,.rp .rp-dim__dot,.rp .rp-dim::after,.rp .rp-tl::before,.rp .rp-items::before,.rp .rp-item::before,.rp-draftbar,.rp .rp-eyebrow,.rp .rp-h2,.rp .rp-stat{background-size:240% 240%;animation:rpwave 9s ease-in-out infinite;background-size:240% 240%!important}
+
+/* شريط التنبيه */
+.rp-draftbar{background:linear-gradient(90deg,#D3145A,#B01C74,#92278E,#B01C74,#D3145A);color:#fff;position:relative;z-index:2}
+.rp-draftbar .wrap{display:flex;align-items:center;gap:.8rem;padding-block:.7rem}
+.rp-draftbar p{margin:0;font-size:.98rem;line-height:1.6}
+.rp-draftbar a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:.25em;white-space:nowrap}
+.rp-draftbar svg{flex:none}
+
+/* الواجهة */
+.rp-hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(125deg,#2E3191,#3A2F94,#5A2C90,#92278E,#C01A68,#92278E,#2E3191);isolation:isolate}
+.rp-arcs{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.rp-hero__in{padding-block:clamp(3rem,2rem + 4vw,5.5rem) clamp(5rem,4rem + 4vw,7.5rem)}
+.rp-hero .crumbs,.rp-hero .crumbs a{color:rgba(255,255,255,.8)}
+.rp-badge{display:inline-flex;gap:.6rem;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:.4rem 1rem;border-radius:999px;font-weight:700;font-size:.95rem;margin:0 0 1.2rem}
+.rp-badge i{width:9px;height:9px;border-radius:50%;background:#fff;animation:rppulse 2s infinite}
+@keyframes rppulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.rp-kicker{font-family:var(--f-head);font-weight:800;font-size:clamp(1.2rem,1rem + 1vw,1.7rem);margin:0;opacity:.9}
+.rp-hero h1{color:#fff;font-size:clamp(2.1rem,1.4rem + 3.4vw,4.2rem);line-height:1.25;max-width:20ch;margin:.2em 0 .3em}
+.rp-sub{font-size:clamp(1.05rem,1rem + .5vw,1.35rem);color:rgba(255,255,255,.88);max-width:46rem}
+.rp-meta{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.92rem;color:rgba(255,255,255,.75)}
+.rp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2.2rem;max-width:58rem}
+.rp-stat{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05),rgba(211,20,90,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);border-radius:22px 22px 22px 6px;padding:1.1rem 1.2rem}
+.rp-stat b{display:block;font-family:var(--f-head);font-weight:800;font-size:2.6rem;line-height:1.1}
+.rp-stat span{font-size:.92rem;opacity:.85}
+.rp-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.rp-hero__curve{position:absolute;bottom:-1px;left:0;width:100%;height:70px}
+@media(max-width:760px){.rp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* أزرار الصفحة */
+.rp-btn{display:inline-flex;align-items:center;gap:.55rem;font:700 1rem/1.2 var(--f-body);padding:.9rem 1.4rem;border-radius:18px 18px 18px 5px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.rp-btn:hover{transform:translateY(-2px)}
+.rp-btn--light{background:#fff;color:#2E3191;box-shadow:0 12px 30px -14px rgba(0,0,0,.5)}
+.rp-btn--ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.rp-btn--grad{background:var(--grad);color:#fff;margin-top:1.4rem}
+.rp-btn--line{background:#fff;color:#2E3191;border:1px solid var(--rp-line)}
+.rp-btn[disabled]{opacity:.4;cursor:default;transform:none}
+
+/* أقسام */
+.rp-sec{padding-block:clamp(3.5rem,2.5rem + 4vw,6rem);position:relative}
+.rp-sec--tint{background:var(--rp-tint);overflow:hidden}
+.rp-sec--tint::before{content:"";position:absolute;inset:0;background-image:var(--crescent);background-size:220px;background-repeat:no-repeat;background-position:left -60px top -40px;opacity:.06;pointer-events:none}
+.rp .rp-sec .wrap{position:relative}
+.rp-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:700;color:#2E3191;background:linear-gradient(120deg,#EAEAF4,#F4E9F4,#FBE7EE,#EAEAF4);padding:.25rem .9rem;border-radius:14px 14px 14px 3px;margin:0 0 .8rem}
+.rp-eyebrow::before{content:"";width:12px;height:12px;background:var(--crescent) center/contain no-repeat}
+.rp-eyebrow--light{background:rgba(255,255,255,.15)!important;color:#fff}
+.rp .rp-h2{font-size:clamp(1.7rem,1.3rem + 1.8vw,2.6rem);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:fit-content;max-width:100%;padding-bottom:.1em}
+.rp-lead{font-size:1.08rem;color:var(--rp-muted);max-width:48rem}
+.rp-muted{color:var(--rp-muted)}
+.rp-basmala{font-family:var(--f-head);font-size:1.6rem;font-weight:700;text-align:center;color:#2E3191;margin-bottom:1.5rem}
+
+/* كشف تدريجي (لا يُخفى شيء بلا جافاسكربت) */
+.rp.js .rp-rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rp.js .rp-rv.in{opacity:1;transform:none}
+
+/* المقدمة */
+.rp-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:start}
+.rp-quote{position:relative;background:#fff;border:1px solid var(--rp-line);border-radius:26px 26px 26px 6px;padding:2.2rem 2rem;box-shadow:0 20px 60px -30px rgba(46,49,145,.35);font-size:1.05rem}
+.rp-quote::before{content:"";position:absolute;top:-22px;inset-inline-start:22px;width:46px;height:46px;background:var(--crescent) center/contain no-repeat}
+.rp-quote p:last-child{margin:0}
+.rp-tl{list-style:none;margin:1.5rem 0 0;padding:0 1.9rem 0 0;position:relative}
+.rp-tl::before{content:"";position:absolute;inset-inline-start:8px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,#2E3191,#92278E,#D3145A,#92278E)}
+.rp-tl li{position:relative;padding-bottom:1.4rem;display:flex;flex-direction:column}
+.rp-tl li::before{content:"";position:absolute;inset-inline-start:-27px;top:9px;width:16px;height:16px;border-radius:50%;background:var(--grad);border:3px solid #fff;box-shadow:0 0 0 2px var(--rp-line)}
+.rp-tl b{font-family:var(--f-head);font-weight:800;font-size:1.6rem;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rp-tl .t{font-weight:700}
+.rp-tl .d{color:var(--rp-muted);font-size:.93rem}
+@media(max-width:900px){.rp-intro{grid-template-columns:1fr}}
+
+/* القيم */
+.rp-vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.rp-val{position:relative;background:#fff;border:1px solid var(--rp-line);border-radius:24px 24px 24px 6px;padding:1.6rem 1.2rem;transition:transform .35s,box-shadow .35s}
+.rp-val:hover{transform:translateY(-6px);box-shadow:0 24px 50px -28px rgba(46,49,145,.55)}
+.rp-val__ic{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;margin-bottom:1rem;transition:transform .35s}
+.rp-val:hover .rp-val__ic{transform:rotate(-8deg) scale(1.08)}
+.rp-val h3{font-size:1.25rem;margin:0 0 .4rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rp-val p{font-size:.92rem;color:var(--rp-muted);margin:0}
+.rp-val__n{position:absolute;top:.4rem;inset-inline-end:1rem;font-family:var(--f-head);font-size:3rem;font-weight:800;color:rgba(46,49,145,.07)}
+@media(max-width:1000px){.rp-vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rp-vgrid{grid-template-columns:1fr}}
+
+/* الأبعاد */
+.rp-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin-top:2rem}
+.rp-dim--1{--dg:var(--dg1);--dc:#0B7F72;--dl:linear-gradient(120deg,#E3F5F2,#EAF8F1)}
+.rp-dim--2{--dg:var(--dg2);--dc:#9A5306;--dl:linear-gradient(120deg,#FDF1E0,#FEF6E6)}
+.rp-dim--3{--dg:var(--dg3);--dc:#3F7A1C;--dl:linear-gradient(120deg,#EBF4E3,#F2F8EA)}
+.rp-dim{position:relative;overflow:hidden;background:#fff;border:1px solid var(--rp-line);border-radius:24px 24px 24px 6px;padding:1.8rem;transition:transform .35s,box-shadow .35s}
+.rp-dim::after{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:var(--dg)}
+.rp-dim:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(0,0,0,.3)}
+.rp-dim__dot{display:block;width:54px;height:54px;border-radius:50%;background:var(--dg);margin-bottom:1rem;position:relative}
+.rp-dim__dot::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--dc);animation:rpring 2.8s infinite}
+@keyframes rpring{from{transform:scale(1);opacity:.6}to{transform:scale(1.8);opacity:0}}
+.rp-dim h3{font-size:1.3rem;margin:0;color:var(--dc)}
+.rp-dim__t{font-size:.85rem;color:var(--rp-muted);margin:.2rem 0 .8rem}
+.rp-dim p{font-size:.95rem}
+.rp-dim ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.rp-dim li{font-size:.8rem;padding:.2rem .7rem;border-radius:999px;background:var(--dl);color:var(--dc);font-weight:700}
+@media(max-width:900px){.rp-dims{grid-template-columns:1fr}}
+
+/* الخريطة */
+.rp-toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin:1.8rem 0 1.6rem}
+.rp-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.rp-chip{border:1px solid var(--rp-line);background:#fff;font:700 .9rem/1.3 var(--f-body);padding:.55rem 1rem;border-radius:999px;cursor:pointer;color:var(--rp-muted)}
+.rp-chip.is-on{background:var(--cbg,var(--grad));color:#fff;border-color:transparent}
+.rp-search input{font:inherit;padding:.65rem 1rem;border-radius:999px;border:1px solid var(--rp-line);background:#fff;width:280px;max-width:100%}
+.rp-search input:focus{outline:none;border-color:#2E3191;box-shadow:0 0 0 4px #EAEAF4}
+.rp-tree{position:relative}
+.rp-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rp-links path{fill:none;stroke-width:2;stroke-linecap:round}
+.rp-root{margin:0 auto;max-width:620px;background:var(--grad);color:#fff;border-radius:28px 28px 28px 6px;padding:1.4rem 1.6rem;text-align:center;box-shadow:0 24px 60px -30px rgba(46,49,145,.9)}
+.rp-root h3{color:#fff;font-size:1.4rem;margin:0 0 .2rem}
+.rp-root p{margin:0;font-size:.9rem;opacity:.85}
+.rp-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;margin-top:3.4rem;align-items:start}
+.rp-col{transition:opacity .4s,filter .4s}
+.rp-col.is-out{opacity:.25;filter:grayscale(1)}
+.rp-colhead{display:block;width:100%;border:0;background:var(--cbg);color:#fff;border-radius:20px 20px 20px 4px;padding:.9rem 1rem;text-align:center;position:relative;cursor:pointer;font:inherit;transition:transform .3s}
+.rp-colhead:hover{transform:translateY(-3px)}
+.rp-colhead b{display:block;font-family:var(--f-head);font-size:1.2rem}
+.rp-colhead span{font-size:.82rem;opacity:.92}
+.rp-colhead .rp-cnt{position:absolute;top:-10px;inset-inline-start:-10px;width:30px;height:30px;border-radius:50%;background:linear-gradient(#fff,#fff) padding-box,var(--cbg) border-box;border:2px solid transparent;color:var(--c);font-weight:800;display:grid;place-items:center;font-size:.9rem;opacity:1}
+.rp-items{list-style:none;margin:1rem 0 0;padding:0 0 0 0;padding-inline-end:22px;position:relative}
+.rp-items::before{content:"";position:absolute;inset-inline-end:8px;top:-16px;width:2px;height:calc(100% - 20px);border-radius:2px;background:var(--cbg)}
+.rp-item{position:relative;display:flex;align-items:center;gap:.7rem;width:100%;text-align:start;font:inherit;color:var(--rp-ink);background:var(--cl);border:1px solid var(--rp-line);border-radius:18px 18px 18px 4px;padding:.6rem .7rem;margin-bottom:.7rem;cursor:pointer;transition:opacity .5s,transform .5s,box-shadow .25s}
+.rp-item::before{content:"";position:absolute;inset-inline-end:-15px;top:50%;width:14px;height:2px;background:var(--cbg)}
+.rp-item:hover,.rp-item:focus-visible{box-shadow:0 14px 30px -18px var(--c);background:linear-gradient(#fff,#fff) padding-box,var(--cbg) border-box;border-color:transparent}
+.rp.js .rp-col .rp-item{opacity:0;transform:translateX(-20px)}
+.rp.js .rp-col.in .rp-item{opacity:1;transform:none}
+.rp-code{flex:none;background:var(--cbg);color:#fff;font-weight:800;font-size:.85rem;border-radius:14px 14px 14px 3px;padding:.45rem .6rem;min-width:58px;text-align:center}
+.rp-tt{font-size:.88rem;font-weight:700;line-height:1.55}
+.rp-tt mark{background:#FBD3E1;border-radius:4px;padding:0 2px}
+.rp-items li.is-hidden{display:none}
+.rp-empty{text-align:center;color:var(--rp-muted);padding:2rem}
+@media(max-width:1000px){.rp-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rp-cols{grid-template-columns:1fr}}
+
+/* الرسوم */
+.rp-chart{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;margin-top:1.6rem}
+.rp-bars{display:flex;flex-direction:column;gap:1.1rem}
+.rp-bar{display:grid;grid-template-columns:150px 1fr 40px;gap:.8rem;align-items:center;font-size:.92rem}
+.rp-track{height:16px;background:#ECECF5;border-radius:999px;overflow:hidden}
+.rp-fill{display:block;height:100%;width:0;border-radius:999px;background:var(--cbg);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.rp:not(.js) .rp-fill{width:var(--w)}
+.rp-bar b{font-family:var(--f-head);font-weight:800;font-size:1.25rem;color:var(--c)}
+.rp-donut{position:relative;display:grid;place-items:center}
+.rp-donut svg{width:260px;height:260px;transform:rotate(-90deg)}
+.rp-donut circle{fill:none;stroke-width:34}
+.rp-seg{transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1)}
+.rp-donut__c{position:absolute;text-align:center}
+.rp-donut__c b{display:block;font-family:var(--f-head);font-weight:800;font-size:3.2rem;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rp-donut__c span{font-size:.9rem;color:var(--rp-muted)}
+@media(max-width:860px){.rp-chart{grid-template-columns:1fr}.rp-bar{grid-template-columns:110px 1fr 34px}}
+
+/* التصنيفات */
+.rp-cats{display:flex;flex-direction:column;gap:.9rem;margin-top:2rem}
+.rp-cat{background:#fff;border:1px solid var(--rp-line);border-radius:24px 24px 24px 6px;overflow:hidden}
+.rp-cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:1rem;padding:1.2rem 1.4rem}
+.rp-cat summary::-webkit-details-marker{display:none}
+.rp-lt{width:48px;height:48px;flex:none;border-radius:50%;background:var(--cbg);color:#fff;font-weight:800;font-size:1.3rem;display:grid;place-items:center}
+.rp-ttl{flex:1}
+.rp-ttl b{display:block;font-family:var(--f-head);font-size:1.2rem;color:var(--c)}
+.rp-ttl span{font-size:.85rem;color:var(--rp-muted)}
+.rp-chev{transition:transform .35s;color:var(--rp-muted)}
+.rp-cat[open] .rp-chev{transform:rotate(180deg)}
+.rp-cat__body{padding:0 1.4rem 1.4rem;display:grid;grid-template-columns:1.3fr 1fr;gap:1.4rem}
+.rp-cat blockquote{margin:0;position:relative;background:var(--cl);padding:1rem 1.4rem 1rem 1rem;padding-inline-start:1.5rem;border-radius:16px 16px 16px 4px;font-size:.98rem;border:0}
+.rp-cat blockquote::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;border-radius:5px;background:var(--cbg)}
+.rp-cat ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.rp-li{display:flex;gap:.6rem;align-items:center;width:100%;text-align:start;font:inherit;font-size:.92rem;color:var(--rp-ink);padding:.55rem .7rem;border-radius:12px;background:var(--rp-tint);border:0;cursor:pointer}
+.rp-li:hover,.rp-li:focus-visible{background:var(--cl)}
+.rp-li em{font-style:normal;font-weight:800;color:var(--c);min-width:50px}
+.rp-li small{margin-inline-start:auto;color:var(--rp-muted);font-size:.78rem;white-space:nowrap}
+@media(max-width:800px){.rp-cat__body{grid-template-columns:1fr}}
+
+/* التحميل */
+.rp-dl{position:relative;overflow:hidden;color:#fff;background:linear-gradient(125deg,#2E3191,#4B2E95,#7A2A90,#92278E,#4B2E95,#2E3191);padding-block:clamp(3.5rem,2.5rem + 4vw,6rem)}
+.rp-dl h2{color:#fff;font-size:clamp(1.7rem,1.3rem + 1.8vw,2.6rem)}
+.rp-dl__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center;position:relative}
+.rp-doc{position:relative;width:240px;height:320px;margin:0 auto;perspective:1000px}
+.rp-page{position:absolute;inset:0;background:#fff;border-radius:18px 18px 18px 4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);padding:1.5rem 1.3rem;color:var(--rp-ink);transform-origin:right center;transition:transform .6s;display:flex;flex-direction:column}
+.rp-page--2{transform:rotate(-6deg) translateX(-14px);background:#E9D6EA}
+.rp-page--3{transform:rotate(-12deg) translateX(-28px);background:#F4C9D9}
+.rp-doc:hover .rp-page--1{transform:rotateY(-14deg) translateX(8px)}
+.rp-doc:hover .rp-page--2{transform:rotate(-9deg) translateX(-22px)}
+.rp-doc:hover .rp-page--3{transform:rotate(-16deg) translateX(-40px)}
+.rp-page h4{font-size:1rem;line-height:1.5;margin:0 0 .6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rp-sl{display:block;height:7px;background:#E6E6F1;border-radius:4px;margin:.45rem 0}
+.rp-tagv{margin-top:auto;align-self:flex-start;font-size:.72rem;background:var(--grad);color:#fff;padding:.2rem .7rem;border-radius:999px;font-weight:700}
+.rp-warn{display:flex;gap:.8rem;align-items:flex-start;background:linear-gradient(120deg,rgba(211,20,90,.95),rgba(176,28,116,.95));border-radius:18px 18px 18px 4px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+.rp-warn p{margin:0;line-height:1.7}
+.rp-warn svg{flex:none;margin-top:.2rem}
+.rp-files{display:flex;flex-direction:column;gap:.9rem}
+.rp-file{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px 22px 22px 6px;padding:1rem 1.1rem}
+.rp-fi{width:56px;height:64px;flex:none;border-radius:10px 10px 10px 3px;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#fff}
+.rp-fi--pdf{background:linear-gradient(135deg,#D3145A,#92278E)}
+.rp-fi--doc{background:linear-gradient(135deg,#2E3191,#5A5FD0)}
+.rp-file__info{flex:1;min-width:12rem}
+.rp-file__info b{display:block}
+.rp-file__info small{color:rgba(255,255,255,.75)}
+.rp-file__act{display:flex;flex-wrap:wrap;gap:.5rem}
+.rp-file .rp-btn{padding:.7rem 1.1rem;font-size:.95rem}
+@media(max-width:860px){.rp-dl__grid{grid-template-columns:1fr}}
+
+/* المراجعة */
+.rp-review{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.rp-form{background:#fff;border:1px solid var(--rp-line);border-radius:26px 26px 26px 6px;padding:1.6rem;box-shadow:0 24px 60px -36px rgba(46,49,145,.4)}
+@media(max-width:900px){.rp-review{grid-template-columns:1fr}}
+
+/* لوحة التفاصيل */
+.rp-scrim{position:fixed;inset:0;background:rgba(20,21,70,.5);backdrop-filter:blur(3px);z-index:80}
+.rp-drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(480px,100%);background:#fff;z-index:90;display:flex;flex-direction:column;transform:translateX(105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.rp-drawer.is-on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 80px rgba(0,0,0,.3)}
+.rp-dh{background:var(--cbg,var(--grad));color:#fff;padding:1.8rem 1.6rem 1.4rem;position:relative}
+.rp-dcode{font-family:var(--f-head);font-size:2.6rem;font-weight:800;line-height:1}
+.rp-dh h3{color:#fff;font-size:1.3rem;margin:.6rem 0 .3rem;line-height:1.5}
+.rp-dh p{margin:0;font-size:.88rem;opacity:.85}
+.rp-x{position:absolute;top:.9rem;inset-inline-end:.9rem;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;font-size:1.3rem}
+.rp-db{padding:1.4rem 1.6rem;overflow:auto;flex:1}
+.rp-db h4{font-size:.85rem;color:var(--rp-muted);margin:1rem 0 .4rem;font-family:var(--f-body)}
+.rp-db p{font-size:.95rem}
+.rp-pgrow{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.rp-pg{display:inline-flex;background:var(--rp-tint);border-radius:10px;padding:.4rem .8rem;font-weight:700;color:#2E3191}
+.rp-open{font-weight:700;font-size:.9rem}
+.rp-dmini{display:flex;gap:.5rem;flex-wrap:wrap}
+.rp-dmini span{font-size:.8rem;padding:.2rem .7rem;border-radius:999px;border:1px solid var(--rp-line);display:flex;gap:.4rem;align-items:center}
+.rp-dmini i{width:10px;height:10px;border-radius:50%}
+.rp-dmini .rp-d1{background:var(--dg1)}.rp-dmini .rp-d2{background:var(--dg2)}.rp-dmini .rp-d3{background:var(--dg3)}
+.rp-dnav{display:flex;justify-content:space-between;gap:.6rem;padding:1rem 1.6rem;border-top:1px solid var(--rp-line)}
+#rp-dsib .rp-item{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){.rp *,.rp *::before,.rp *::after{animation:none!important;transition:none!important}.rp.js .rp-rv,.rp.js .rp-col .rp-item{opacity:1;transform:none}}
+</style>
+
+<script is:inline>
+(function () {
+  var rp = document.getElementById('rp'); if (!rp) return;
+  rp.classList.add('js');
+  var $ = function (s, c) { return (c || rp).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || rp).querySelectorAll(s)); };
+  var CATS = JSON.parse(document.getElementById('rp-data').textContent);
+  var PDF = '/downloads/soun-report-1-draft-v1.pdf';
+  var ALL = [];
+  CATS.forEach(function (c, ci) { c.items.forEach(function (it) { ALL.push({ cat: ci, code: it[0] + c.k, title: it[1], page: it[2] }); }); });
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var esc = function (s) { return s.replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
+
+  /* عدّاد الأرقام */
+  function countUp(el) {
+    if (el.dataset.done || reduce) return; el.dataset.done = 1;
+    var to = +el.dataset.count, t0 = performance.now();
+    (function f(t) { var p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+  setTimeout(function () { $$('.rp-stat [data-count]').forEach(countUp); }, 400);
+
+  /* الكشف التدريجي */
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; var t = e.target; t.classList.add('in');
+      if (t.classList.contains('rp-bar')) { var f = $('.rp-fill', t); f.style.width = f.dataset.w + '%'; }
+      if (t.id === 'rp-donut') $$('.rp-seg', t).forEach(function (s, i) { setTimeout(function () { s.setAttribute('stroke-dasharray', s.dataset.len + ' ' + s.dataset.c); }, i * 250); });
+      if (t.classList.contains('rp-col')) setTimeout(drawLinks, 60);
+      io.unobserve(t);
+    });
+  }, { threshold: 0.12 }) : null;
+  $$('.rp-rv,.rp-col').forEach(function (el) { if (io) io.observe(el); else el.classList.add('in'); });
+  if (!io) { $$('.rp-fill').forEach(function (f) { f.style.width = f.dataset.w + '%'; }); }
+
+  /* خطوط الشجرة */
+  var LC = ['#2E3191', '#D3145A', '#92278E', '#D3145A'];
+  function drawLinks() {
+    var svg = $('#rp-links'), tree = $('#rp-tree'), root = $('#rp-root');
+    var cols = $$('.rp-col');
+    if (!cols.length || cols[0].offsetTop !== cols[cols.length - 1].offsetTop) { svg.innerHTML = ''; return; }
+    var tr = tree.getBoundingClientRect(), rr = root.getBoundingClientRect();
+    var x0 = rr.left + rr.width / 2 - tr.left, y0 = rr.bottom - tr.top, h = '';
+    $$('.rp-colhead').forEach(function (hd, i) {
+      var r = hd.getBoundingClientRect(), x = r.left + r.width / 2 - tr.left, y = r.top - tr.top, my = (y0 + y) / 2;
+      var col = hd.parentElement, shown = col.classList.contains('in');
+      h += '<defs><linearGradient id="rplk' + i + '" gradientUnits="userSpaceOnUse" x1="' + x0 + '" y1="' + y0 + '" x2="' + x + '" y2="' + y + '"><stop offset="0" stop-color="#2E3191"/><stop offset=".5" stop-color="#92278E"/><stop offset="1" stop-color="' + LC[i] + '"/></linearGradient></defs>' +
+        '<path d="M' + x0 + ',' + y0 + ' C' + x0 + ',' + my + ' ' + x + ',' + my + ' ' + x + ',' + y + '" stroke="url(#rplk' + i + ')" style="stroke-dasharray:600;stroke-dashoffset:' + (shown ? 0 : 600) + ';transition:stroke-dashoffset 1.2s ' + (i * .15) + 's ease;opacity:' + (col.classList.contains('is-out') ? .15 : .75) + '"/>';
+    });
+    svg.innerHTML = h;
+  }
+  window.addEventListener('resize', drawLinks);
+
+  /* التصفية والبحث */
+  var filter = -1;
+  function apply() {
+    var q = $('#rp-q').value.trim(), n = 0;
+    $$('.rp-col').forEach(function (col) {
+      var ci = +col.dataset.ci, off = filter > -1 && filter !== ci; col.classList.toggle('is-out', off);
+      $$('.rp-item', col).forEach(function (it) {
+        var a = ALL.filter(function (x) { return x.code === it.dataset.code; })[0];
+        var m = !q || a.title.indexOf(q) > -1 || a.code.indexOf(q) > -1;
+        it.parentElement.classList.toggle('is-hidden', !m);
+        $('.rp-tt', it).innerHTML = q && m ? esc(a.title).split(esc(q)).join('<mark>' + esc(q) + '</mark>') : esc(a.title);
+        if (m && !off) n++;
+      });
+    });
+    $('#rp-empty').hidden = !!n; drawLinks();
+  }
+  function setFilter(f) {
+    filter = f;
+    $$('.rp-chip').forEach(function (c) { var on = +c.dataset.f === filter; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
+    apply();
+  }
+  $$('.rp-chip').forEach(function (b) { b.addEventListener('click', function () { setFilter(+b.dataset.f); }); });
+  $$('.rp-colhead').forEach(function (h) { h.addEventListener('click', function () { var f = +h.dataset.ci; setFilter(filter === f ? -1 : f); }); });
+  $('#rp-q').addEventListener('input', apply);
+
+  /* لوحة التفاصيل */
+  var cur = 0, drawer = $('#rp-drawer'), scrim = $('#rp-scrim'), lastFocus = null;
+  var MODS = { 0: 'rp-c-a', 1: 'rp-c-b', 2: 'rp-c-c', 3: 'rp-c-d' };
+  function render() {
+    var a = ALL[cur], c = CATS[a.cat];
+    drawer.className = 'rp-drawer is-on ' + MODS[a.cat];
+    $('#rp-dcode').textContent = a.code; $('#rp-dtitle').textContent = a.title;
+    $('#rp-dcat').textContent = 'التصنيف (' + c.k + '): ' + c.name;
+    $('#rp-dpage').textContent = 'الصفحة ' + a.page + ' من التقرير';
+    $('#rp-dopen').href = PDF + '#page=' + a.page;
+    $('#rp-ddef').textContent = c.def;
+    $('#rp-dsib').innerHTML = c.items.filter(function (it) { return it[0] + c.k !== a.code; }).map(function (it) {
+      return '<button type="button" class="rp-item" data-code="' + it[0] + c.k + '"><span class="rp-code">' + it[0] + c.k + '</span><span class="rp-tt">' + esc(it[1]) + '</span></button>';
+    }).join('') || '<p class="rp-muted">لا توجد مشكلات أخرى في هذا التصنيف.</p>';
+    $('#rp-dprev').disabled = cur === 0; $('#rp-dnext').disabled = cur === ALL.length - 1;
+  }
+  function open(code) {
+    cur = ALL.map(function (a) { return a.code; }).indexOf(code); if (cur < 0) return;
+    lastFocus = document.activeElement; render();
+    drawer.setAttribute('aria-hidden', 'false'); scrim.hidden = false; $('#rp-dx').focus();
+  }
+  function close() {
+    if (!drawer.classList.contains('is-on')) return;
+    drawer.className = 'rp-drawer'; drawer.setAttribute('aria-hidden', 'true'); scrim.hidden = true;
+    if (lastFocus) lastFocus.focus();
+  }
+  rp.addEventListener('click', function (e) {
+    var t = e.target.closest('.rp-item,.rp-li'); if (t && t.dataset.code) open(t.dataset.code);
+  });
+  $('#rp-dx').addEventListener('click', close); scrim.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  $('#rp-dprev').addEventListener('click', function () { if (cur > 0) { cur--; render(); } });
+  $('#rp-dnext').addEventListener('click', function () { if (cur < ALL.length - 1) { cur++; render(); } });
+  $('#rp-dreview').addEventListener('click', function () {
+    var f = document.getElementById('rv-sec'); if (f) f.value = ALL[cur].code + ' — ' + ALL[cur].title;
+    close();
+  });
+
+  /* أقواس الواجهة: أهلّة مستدقة الطرفين على غرار أقواس الشعار */
+  var cv = $('.rp-arcs'); if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), W, H, A = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function rs() {
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var R = Math.max(W, H) * 0.62, cx = W * 0.18, cy = H * 0.55;
+    A = [
+      { cx: cx, cy: cy, R: R, T: 46, a0: 200, a1: 330, o: .2, s: .00012 },
+      { cx: cx, cy: cy, R: R * .9, T: 22, a0: 212, a1: 320, o: .35, s: -.00018 },
+      { cx: cx, cy: cy, R: R * .83, T: 10, a0: 225, a1: 310, o: .5, s: .00025 },
+      { cx: W * .95, cy: H * 1.1, R: R * .75, T: 30, a0: 190, a1: 260, o: .22, s: -.0001, pink: true }
+    ];
+  }
+  function crescent(p, t) {
+    var rot = Math.sin(t * p.s * 6) * 0.06, a0 = p.a0 * Math.PI / 180 + rot, a1 = p.a1 * Math.PI / 180 + rot, n = 70, i, th, w;
+    ctx.beginPath();
+    for (i = 0; i <= n; i++) { th = a0 + (a1 - a0) * i / n; ctx[i ? 'lineTo' : 'moveTo'](p.cx + p.R * Math.cos(th), p.cy + p.R * Math.sin(th)); }
+    for (i = n; i >= 0; i--) { th = a0 + (a1 - a0) * i / n; w = p.T * Math.pow(Math.sin(Math.PI * i / n), .9); ctx.lineTo(p.cx + (p.R - w) * Math.cos(th), p.cy + (p.R - w) * Math.sin(th)); }
+    ctx.closePath();
+    var g = ctx.createLinearGradient(p.cx + p.R * Math.cos(a0), p.cy + p.R * Math.sin(a0), p.cx + p.R * Math.cos(a1), p.cy + p.R * Math.sin(a1));
+    if (p.pink) { g.addColorStop(0, 'rgba(211,20,90,' + p.o * 2 + ')'); g.addColorStop(1, 'rgba(255,255,255,' + p.o + ')'); }
+    else { g.addColorStop(0, 'rgba(255,255,255,' + p.o * .3 + ')'); g.addColorStop(.5, 'rgba(255,255,255,' + p.o + ')'); g.addColorStop(1, 'rgba(255,255,255,' + p.o * .3 + ')'); }
+    ctx.fillStyle = g; ctx.fill();
+  }
+  function draw(t) { ctx.clearRect(0, 0, W, H); A.forEach(function (p) { crescent(p, t || 0); }); if (!reduce) requestAnimationFrame(draw); }
+  rs(); window.addEventListener('resize', rs); requestAnimationFrame(draw);
+})();
+</script>
