@@ -4,7 +4,7 @@ import Subscribe from '../components/Subscribe.astro';
 import PostCard from '../components/PostCard.astro';
 import events from '../data/events.json';
 import report from '../data/report.json';
-import { cats, total, REPORT_PDF } from '../lib/report';
+import { cats, total, dims, REPORT } from '../lib/report';
 import { allArticles, hasPage, hrefFor } from '../lib/articles';
 
 const upcoming = events.filter((e) => e.status !== 'past');
@@ -120,37 +120,27 @@ const [lead, ...more] = published;
 
 <section class="section" aria-labelledby="report-title">
   <div class="wrap report-teaser">
-    <div class="report-cover" aria-hidden="true">
-      <span class="brand"><img src="/assets/img/symbol-96.webp" width="40" height="40" alt="" loading="lazy"><svg class="brand__word" aria-hidden="true" focusable="false"><use href="#soun-wordmark"/></svg></span>
-      <div>
-        <small>التقرير الأول · نسخة أولى للمراجعة</small>
-        <h3>تشخيص الثغرات التشريعية والإجرائية والاجتماعية</h3>
-      </div>
-    </div>
+    <a class="report-cover-link" href={REPORT.url}>
+      <img src={REPORT.cover} width={REPORT.coverWidth} height={REPORT.coverHeight} alt={REPORT.coverAlt} loading="lazy">
+      <span class="report-cover-link__cta">{report.published ? REPORT.coverCta : 'تفاصيل الإطلاق'} <span aria-hidden="true">←</span></span>
+    </a>
     <div>
       {report.published
-        ? <span class="status">نسخة أولى مفتوحة للمراجعة</span>
+        ? <span class="status">{REPORT.status}</span>
         : <span class="status">يُطلق <time datetime={report.launch.slice(0, 10)}>{report.launchShort}</time></span>}
-      <h2 id="report-title">التقرير الأول: تشخيص الثغرات في منظومة الأحوال الشخصية السورية</h2>
-      <p class="lead">دراسة تشخيصية تحصر الثغرات في قانون الأحوال الشخصية رقم 59 لعام 1953 وتعديلاته، وتربط كل إشكال بمادته القانونية ومستنده الشرعي، وتقرأ أثره في المحاكم وفي حياة الأسرة.</p>
+      <h2 id="report-title"><a href={REPORT.url}>{REPORT.kicker}: {REPORT.title} {REPORT.subtitle}</a></h2>
+      <p class="lead">{REPORT.summary}</p>
       <ul class="report-stats">
-        <li><b>4</b>تصنيفات رئيسية</li>
+        <li><b>{cats.length}</b>تصنيفات رئيسية</li>
         <li><b>{total}</b>إشكالًا هيكليًا</li>
-        <li><b>3</b>أبعاد: تشريعي وإجرائي واجتماعي</li>
+        <li><b>{dims.length}</b>أبعاد تحليلية</li>
       </ul>
       <ul class="report-cats">
         {cats.map((c) => (
-          <li><span class={`report-cats__k report-cats__k--${c.mod}`}>{c.k}</span><span>{c.name.replace('مشاكل متعلقة ب', '')}</span><small>{c.items.length === 1 ? 'إشكال واحد' : c.items.length === 2 ? 'إشكالان' : `${c.items.length} ${c.items.length < 11 ? 'إشكالات' : 'إشكالًا'}`}</small></li>
+          <li><a href={`${REPORT.url}#map`}><span class={`report-cats__k report-cats__k--${c.mod}`}>{c.k}</span><span>{c.name.replace('مشاكل متعلقة ب', '')}</span><small>{c.items.length === 1 ? 'إشكال واحد' : c.items.length === 2 ? 'إشكالان' : `${c.items.length} ${c.items.length < 11 ? 'إشكالات' : 'إشكالًا'}`}</small></a></li>
         ))}
       </ul>
-      {report.published
-        ? <p class="report-note">النسخة الحالية مفتوحة للمراجعة العامة قبل اعتماد النسخة النهائية، وملاحظتك جزء من صياغتها.</p>
-        : <p class="report-note">يُنشر التقرير كاملًا يوم {report.launchText}، ويُفتح للمراجعة العامة.</p>}
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/report.html">{report.published ? 'اقرأ التقرير' : 'تفاصيل الإطلاق'}</a>
-        {report.published && <a class="btn btn--ghost" href={REPORT_PDF} download>حمّل PDF</a>}
-        {report.published && <a class="link-more" href="/report.html#review">أرسل ملاحظتك</a>}
-      </div>
+      <p class="report-note">{report.published ? REPORT.reviewNote : `يُنشر التقرير كاملًا يوم ${report.launchText}، ويُفتح للمراجعة العامة.`}</p>
     </div>
   </div>
 </section>
@@ -171,7 +161,7 @@ const [lead, ...more] = published;
     <div class="write-cta">
       <div>
         <h3>اكتب مع صون</h3>
-        <p>لديك معرفة قانونية أو شرعية، أو تجربة مع المحاكم وقضايا الأسرة؟ نرحّب بمقالك ودراستك وشهادتك، وبمساهماتك في الترجمة والتصميم والنشر.</p>
+        <p>لديك معرفة قانونية أو شرعية، أو تجربة مع المحاكم وقضايا الأسرة؟ نرحّب بمقالك وبمساهماتك.</p>
       </div>
       <a class="btn btn--primary" href="/contribute.html">ساهم معنا</a>
     </div>

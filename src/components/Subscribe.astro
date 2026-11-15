@@ -16,15 +16,11 @@ const {
     <div>
       <h2 id={`${id}-h`}>{title}</h2>
       <p class="lead lead--light">{text}</p>
-      <ul class="subscribe__list">
-        <li>رسائل قليلة ومفيدة، لا أكثر من رسالتين في الشهر عادةً.</li>
-        <li>يمكنك إلغاء الاشتراك في أي وقت.</li>
-      </ul>
     </div>
     <form class="form card-form" data-form="subscribe" novalidate>
       <div class="field"><label for={`${id}-email`}>البريد الإلكتروني</label><input id={`${id}-email`} name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com"></div>
       <div class="field"><label for={`${id}-name`}>الاسم (اختياري)</label><input id={`${id}-name`} name="name" autocomplete="name"></div>
-      <label class="consent"><input type="checkbox" name="consent" required> أوافق على تلقي رسائل صون على بريدي، وفق <a href="/privacy.html">سياسة الخصوصية</a>.</label>
+      <label class="consent"><input type="checkbox" name="consent" required> أوافق على تلقي رسائل صون على بريدي.</label>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn--primary" type="submit">اشترك</button>
       <p class="form-msg" role="status"></p>
@@ -43,7 +39,7 @@ const {
       <input id={`${id}-email`} name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com">
       <button class="btn btn--light" type="submit">اشترك</button>
     </div>
-    <label class="consent"><input type="checkbox" name="consent" required> أوافق على تلقي رسائل صون على بريدي، وفق <a href="/privacy.html">سياسة الخصوصية</a>.</label>
+    <label class="consent"><input type="checkbox" name="consent" required> أوافق على تلقي رسائل صون على بريدي.</label>
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="form-msg" role="status"></p>
   </form>
