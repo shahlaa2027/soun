@@ -41,6 +41,9 @@ const dims = [
     tags: ['الأعراف المخالفة', 'الجهل بالحقوق والمهل', 'التجاذبات الأيديولوجية', 'فقه النوازل الأسري', 'التحيزات المسبقة'] },
 ];
 const short = (s: string) => s.replace('مشاكل متعلقة ب', '');
+const DC = 2 * Math.PI * 100;
+let acc = 0;
+const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const s = { stroke: `url(#rpg${i})`, C: DC, off: -acc, len: len - 2 }; acc += len; return s; });
 ---
 <div class="rp" id="rp">
 
@@ -201,7 +204,7 @@ const short = (s: string) => s.replace('مشاكل متعلقة ب', '');
             <linearGradient id="rpg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E3191"/><stop offset="1" stop-color="#D3145A"/></linearGradient>
           </defs>
           <circle cx="130" cy="130" r="100" stroke="#ECECF5"/>
-          {(() => { const C = 2 * Math.PI * 100; let off = 0; return cats.map((c, i) => { const len = c.items.length / total * C; const el = <circle class="rp-seg" cx="130" cy="130" r="100" stroke={`url(#rpg${i})`} stroke-dasharray={`0 ${C}`} stroke-dashoffset={-off} data-len={len - 2} data-c={C} />; off += len; return el; }); })()}
+          {segs.map((s) => <circle class="rp-seg" cx="130" cy="130" r="100" stroke={s.stroke} stroke-dasharray={`0 ${s.C}`} stroke-dashoffset={s.off} data-len={s.len} data-c={s.C} />)}
         </svg>
         <div class="rp-donut__c"><b>{total}</b><span>إشكالًا هيكليًا</span></div>
       </div>
