@@ -74,12 +74,155 @@ async function submit(request, env) {
   return json({ ok: true });
 }
 
+
+// ---------------------------------------------------------------------------
+// POST /api/review → report review form (multipart, optional file upload).
+// Files live in D1 (R2 is not enabled on this account): split into ≤1.5 MB
+// chunks in review_files. Limit 10 MB; one file per submission.
+// ---------------------------------------------------------------------------
+const MAX_FILE = 10 * 1024 * 1024;
+const CHUNK = 1536 * 1024;
+const FILE_TYPES = {
+  pdf: 'application/pdf', doc: 'application/msword',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  odt: 'application/vnd.oasis.opendocument.text', rtf: 'application/rtf', txt: 'text/plain',
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png',
+};
+const REVIEW_FIELDS = { name: 200, email: 200, org: 300, role: 200, phone: 50, telegram: 100, section: 300, kind: 50, comment: MAX_FIELD };
+
+async function ensureFilesTable(env) {
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS review_files (id INTEGER PRIMARY KEY AUTOINCREMENT, submission_id INTEGER NOT NULL, name TEXT NOT NULL, mime TEXT NOT NULL, size INTEGER NOT NULL, chunk INTEGER NOT NULL, data BLOB NOT NULL)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_rf_sub ON review_files(submission_id, chunk)'),
+  ]);
+}
+
+async function review(request, env) {
+  if (request.method !== 'POST') return json({ message: 'Method not allowed' }, 405);
+  const origin = request.headers.get('origin');
+  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ message: 'تعذّر الإرسال.' }, 403);
+  const len = +(request.headers.get('content-length') || 0);
+  if (len > MAX_FILE + 200000) return json({ message: 'حجم الملف أكبر من 10 ميغابايت.' }, 413);
+
+  let form;
+  try { form = await request.formData(); } catch { return json({ message: 'تعذّر قراءة النموذج.' }, 400); }
+  if (form.get('website')) return json({ ok: true }); // honeypot
+
+  const data = {};
+  for (const [k, max] of Object.entries(REVIEW_FIELDS)) {
+    const v = String(form.get(k) ?? '').trim();
+    if (v.length > max) return json({ message: 'أحد الحقول أطول من المسموح.' }, 413);
+    if (v) data[k] = v;
+  }
+  if (!data.name) return json({ message: 'الاسم مطلوب.' }, 400);
+  if (!data.email || !/^\S+@\S+\.\S+$/.test(data.email)) return json({ message: 'تأكد من صيغة البريد الإلكتروني.' }, 400);
+
+  let file = form.get('file');
+  if (!(file && typeof file === 'object' && file.size > 0)) file = null;
+  let ext = '';
+  if (file) {
+    if (file.size > MAX_FILE) return json({ message: 'حجم الملف أكبر من 10 ميغابايت.' }, 413);
+    ext = (String(file.name).split('.').pop() || '').toLowerCase();
+    if (!FILE_TYPES[ext]) return json({ message: 'نوع الملف غير مدعوم. الأنواع المقبولة: PDF، Word، ODT، RTF، TXT، JPG، PNG.' }, 415);
+  }
+  if (!file && !data.comment) return json({ message: 'أرفق ملفًا أو اكتب تعليقًا.' }, 400);
+
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const ipHash = (await sha256(ip + (env.IP_SALT || 'soun'))).slice(0, 32);
+  const recent = await env.DB
+    .prepare("SELECT COUNT(*) AS n FROM submissions WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ','now','-1 hour')")
+    .bind(ipHash).first();
+  if (recent && recent.n >= RATE_PER_HOUR) return json({ message: 'وصلنا عدد كبير من الرسائل منك. حاول مجددًا بعد ساعة.' }, 429);
+
+  const page = String(form.get('page') || '/report.html').slice(0, 200);
+  const { name, email } = data;
+  if (file) data.file = { name: String(file.name).slice(0, 200), size: file.size, type: FILE_TYPES[ext] };
+  delete data.name; delete data.email;
+  const res = await env.DB
+    .prepare('INSERT INTO submissions (type, page, name, email, data, ip_hash, country) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind('report-review', page, name, email, JSON.stringify(data), ipHash, request.cf?.country || null)
+    .run();
+  const sid = res.meta.last_row_id;
+
+  if (file) {
+    try {
+      await ensureFilesTable(env);
+      const buf = new Uint8Array(await file.arrayBuffer());
+      for (let i = 0, c = 0; i < buf.length; i += CHUNK, c++) {
+        await env.DB.prepare('INSERT INTO review_files (submission_id, name, mime, size, chunk, data) VALUES (?, ?, ?, ?, ?, ?)')
+          .bind(sid, data.file.name, data.file.type, file.size, c, buf.slice(i, i + CHUNK).buffer).run();
+      }
+    } catch (e) {
+      console.error(e);
+      await env.DB.prepare('DELETE FROM review_files WHERE submission_id = ?').bind(sid).run().catch(() => {});
+      await env.DB.prepare('DELETE FROM submissions WHERE id = ?').bind(sid).run();
+      return json({ message: 'تعذّر حفظ الملف. حاول مجددًا أو أرسله إلى campaign@soun4sy.online.' }, 500);
+    }
+  }
+
+  if (page === '/ci' && name === 'CI smoke test') {
+    await env.DB.prepare('DELETE FROM review_files WHERE submission_id = ?').bind(sid).run().catch(() => {});
+    await env.DB.prepare('DELETE FROM submissions WHERE id = ?').bind(sid).run();
+  }
+  return json({ ok: true });
+}
+
+// ---------------------------------------------------------------------------
+// Team-only view of report reviews: /api/admin/reviews?token=…  and
+// /api/admin/file/<submission id>?token=… . Off unless the ADMIN_TOKEN secret is set.
+// ---------------------------------------------------------------------------
+function tokenOk(url, env) {
+  const t = url.searchParams.get('token') || '';
+  const want = env.ADMIN_TOKEN || '';
+  if (!want || t.length !== want.length) return false;
+  let d = 0; for (let i = 0; i < t.length; i++) d |= t.charCodeAt(i) ^ want.charCodeAt(i);
+  return d === 0;
+}
+const escH = (s) => String(s ?? '').replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+
+async function admin(url, env) {
+  if (!tokenOk(url, env)) return json({ message: 'Not found' }, 404);
+  const tok = encodeURIComponent(url.searchParams.get('token'));
+  const m = url.pathname.match(/^\/api\/admin\/file\/(\d+)$/);
+  if (m) {
+    const rows = await env.DB.prepare('SELECT name, mime, data FROM review_files WHERE submission_id = ? ORDER BY chunk').bind(+m[1]).all();
+    if (!rows.results.length) return json({ message: 'Not found' }, 404);
+    const parts = rows.results.map((r) => new Uint8Array(r.data));
+    const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+    let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+    const fname = rows.results[0].name;
+    return new Response(out, { headers: {
+      'content-type': rows.results[0].mime,
+      'content-disposition': `attachment; filename="review-${m[1]}.${fname.split('.').pop()}"; filename*=UTF-8''${encodeURIComponent(fname)}`,
+      'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  }
+  if (url.pathname === '/api/admin/reviews') {
+    const rows = await env.DB.prepare("SELECT id, created_at, name, email, data, country FROM submissions WHERE type IN ('report-review','review') ORDER BY id DESC LIMIT 500").all();
+    const tr = rows.results.map((r) => {
+      let d = {}; try { d = JSON.parse(r.data); } catch {}
+      const f = d.file ? `<a href="/api/admin/file/${r.id}?token=${tok}">${escH(d.file.name)}</a> <small>(${Math.round(d.file.size / 1024)} KB)</small>` : '—';
+      return `<tr><td>${r.id}</td><td>${escH(r.created_at)}</td><td>${escH(r.name)}<br><small>${escH(r.email)}</small></td><td>${escH(d.org)}<br><small>${escH(d.role)}</small></td><td dir="ltr">${escH(d.phone)}<br>${escH(d.telegram)}</td><td>${escH(d.kind)} ${escH(d.section)}</td><td style="white-space:pre-wrap;max-width:32rem">${escH(d.comment || d.text)}</td><td>${f}</td></tr>`;
+    }).join('');
+    const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>مراجعات التقرير — صون</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:24px;color:#1C1D3F}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:start}th{background:#2E3191;color:#fff}small{color:#666}</style><h1>مراجعات التقرير الأول (${rows.results.length})</h1><table><tr><th>#</th><th>التاريخ</th><th>الاسم والبريد</th><th>الجهة والصفة</th><th>الجوال وتيليجرام</th><th>النوع والقسم</th><th>التعليق</th><th>الملف</th></tr>${tr}</table></html>`;
+    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  }
+  return json({ message: 'Not found' }, 404);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/submit') {
       try { return await submit(request, env); }
       catch (e) { console.error(e); return json({ message: 'تعذّر الإرسال. حاول مجددًا بعد قليل.' }, 500); }
+    }
+    if (url.pathname === '/api/review') {
+      try { return await review(request, env); }
+      catch (e) { console.error(e); return json({ message: 'تعذّر الإرسال. حاول مجددًا بعد قليل.' }, 500); }
+    }
+    if (url.pathname.startsWith('/api/admin/')) {
+      try { return await admin(url, env); }
+      catch (e) { console.error(e); return json({ message: 'Error' }, 500); }
     }
     if (url.pathname.startsWith('/api/')) return json({ message: 'Not found' }, 404);
     // html_handling is "none" (URLs keep their .html), so map the root to index.html ourselves.

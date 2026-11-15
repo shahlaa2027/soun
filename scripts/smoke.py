@@ -35,6 +35,8 @@ if post:
     print(("ok  " if ok else "FAIL"), code, "POST /api/submit", body[:200]); fail += not ok
     code, body, _ = req("/api/submit", json.dumps({"type": "bogus"}).encode())
     print(("ok  " if code == 400 else "FAIL"), code, "POST /api/submit bad type (expect 400)"); fail += code != 400
+    code, body, _ = req("/api/review")
+    print(("ok  " if code == 405 else "FAIL"), code, "GET /api/review (expect 405)"); fail += code != 405
 
 print(f"\n{fail} failure(s)")
 sys.exit(1 if fail else 0)

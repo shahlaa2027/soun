@@ -279,29 +279,39 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
     <div>
       <p class="rp-eyebrow rp-rv">المراجعة العامة</p>
       <h2 id="review-h" class="rp-h2 rp-rv">هذه نسخة أولى… وملاحظتك جزء من صياغتها</h2>
-      <p class="rp-lead rp-rv">أرسل تصحيحًا، أو مصدرًا، أو اقتراحًا على أي قسم. اذكر رمز المشكلة (مثل 002ب) أو رقم الصفحة ليسهل الرجوع إليه. يراجع فريق صون الملاحظات وتنعكس في النسخة النهائية.</p>
+      <p class="rp-lead rp-rv">أرسل تعليقك أو نقدك أو مراجعتك على التقرير، مكتوبًا هنا أو في ملف مرفق (مثل نسخة Word عليها تعليقاتك). اذكر رمز المشكلة (مثل 002ب) أو رقم الصفحة ليسهل الرجوع إليه. يراجع فريق صون الملاحظات وتنعكس في النسخة النهائية.</p>
+      <ul class="rp-revsteps rp-rv"><li>حمّل التقرير بصيغة Word وأضف تعليقاتك عليه</li><li>أو اكتب ملاحظتك مباشرة في النموذج</li><li>أرسلها مع اسمك وبريدك لنتواصل معك عند الحاجة</li></ul>
     </div>
-    <form class="form rp-form" data-form="review" novalidate>
-      <fieldset class="field"><legend>نوع الملاحظة</legend>
-        <div class="chips">
-          <label><input type="radio" name="kind" value="تصحيح" required><span>تصحيح معلومة</span></label>
-          <label><input type="radio" name="kind" value="مصدر"><span>إضافة مصدر</span></label>
-          <label><input type="radio" name="kind" value="اقتراح"><span>اقتراح</span></label>
-          <label><input type="radio" name="kind" value="صياغة"><span>صياغة ولغة</span></label>
-          <label><input type="radio" name="kind" value="أخرى"><span>أخرى</span></label>
-        </div>
-      </fieldset>
-      <div class="field"><label for="rv-sec">القسم أو رمز المشكلة <span class="opt">(اختياري)</span></label><input id="rv-sec" name="section" placeholder="مثال: 002ب، أو الصفحة 25، أو المقدمة"></div>
-      <div class="field"><label for="rv-text">ملاحظتك</label><textarea id="rv-text" name="text" rows="5" required></textarea></div>
-      <div class="field"><label for="rv-src">المصدر أو المرجع <span class="opt">(اختياري)</span></label><input id="rv-src" name="source" placeholder="رابط، أو اسم كتاب، أو رقم مادة قانونية"></div>
+    <form class="form rp-form" id="rp-review-form" action="/api/review" method="post" enctype="multipart/form-data" novalidate>
+      <p class="rp-form__req">الحقول المعلَّمة بـ <span aria-hidden="true">*</span> مطلوبة.</p>
       <div class="field-row">
-        <div class="field"><label for="rv-name">الاسم <span class="opt">(اختياري)</span></label><input id="rv-name" name="name" autocomplete="name"></div>
-        <div class="field"><label for="rv-role">الصفة <span class="opt">(اختياري)</span></label><input id="rv-role" name="role" placeholder="باحث، محامٍ، إعلامي..."></div>
+        <div class="field"><label for="rv-name">الاسم <span class="rp-star" aria-hidden="true">*</span></label><input id="rv-name" name="name" autocomplete="name" required maxlength="200"></div>
+        <div class="field"><label for="rv-email">البريد الإلكتروني <span class="rp-star" aria-hidden="true">*</span></label><input id="rv-email" name="email" type="email" autocomplete="email" dir="ltr" required maxlength="200"></div>
       </div>
-      <div class="field"><label for="rv-email">البريد الإلكتروني <span class="opt">(اختياري، إن أردت أن نتواصل معك)</span></label><input id="rv-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
+      <div class="field-row">
+        <div class="field"><label for="rv-org">الجهة <span class="opt">(اختياري)</span></label><input id="rv-org" name="org" autocomplete="organization" placeholder="جامعة، مؤسسة، مكتب محاماة…" maxlength="300"></div>
+        <div class="field"><label for="rv-role">الصفة أو المهنة <span class="opt">(اختياري)</span></label><input id="rv-role" name="role" autocomplete="organization-title" placeholder="باحث، محامٍ، قاضٍ، إعلامي…" maxlength="200"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="rv-phone">رقم الجوال <span class="opt">(اختياري)</span></label><input id="rv-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" placeholder="+963 9xx xxx xxx" maxlength="50"></div>
+        <div class="field"><label for="rv-tg">حساب التيليجرام <span class="opt">(اختياري)</span></label><input id="rv-tg" name="telegram" dir="ltr" placeholder="@username" maxlength="100"></div>
+      </div>
+      <div class="field"><label for="rv-sec">القسم أو رمز المشكلة <span class="opt">(اختياري)</span></label><input id="rv-sec" name="section" placeholder="مثال: 002ب، أو الصفحة 25، أو المقدمة" maxlength="300"></div>
+      <div class="field">
+        <span class="rp-flabel" id="rv-file-l">ملف المراجعة أو النقد <span class="opt">(PDF، Word، ODT، RTF، TXT، JPG، PNG — حتى 10 م.ب)</span></span>
+        <input id="rv-file" name="file" type="file" class="sr-only" aria-labelledby="rv-file-l" accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text,application/rtf,text/plain,image/jpeg,image/png">
+        <label class="rp-drop" id="rp-drop" for="rv-file">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg>
+          <span class="rp-drop__t">اسحب الملف إلى هنا أو <u>اختر ملفًا</u></span>
+          <span class="rp-drop__f" id="rp-drop-f" aria-live="polite"></span>
+        </label>
+      </div>
+      <div class="field"><label for="rv-comment">تعليقك <span class="opt">(اختياري)</span></label><textarea id="rv-comment" name="comment" rows="5" maxlength="5000" placeholder="ملاحظتك، أو نقدك، أو اقتراحك على التقرير…"></textarea></div>
+      <p class="rp-form__hint">أرفق ملفًا أو اكتب تعليقًا (واحد منهما على الأقل). لا ننشر بياناتك، ونستخدمها للتواصل بشأن ملاحظتك فقط — <a href="/privacy.html">سياسة الخصوصية</a>.</p>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn--primary" type="submit">أرسل الملاحظة</button>
-      <p class="form-msg" role="status"></p>
+      <div class="rp-progress" id="rp-prog" hidden><span></span></div>
+      <button class="btn btn--primary" type="submit">أرسل المراجعة</button>
+      <p class="form-msg" id="rp-msg" role="status"></p>
     </form>
   </div>
 </section>
@@ -565,6 +575,25 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
 .rp-dnav{display:flex;justify-content:space-between;gap:.6rem;padding:1rem 1.6rem;border-top:1px solid var(--rp-line)}
 #rp-dsib .rp-item{opacity:1;transform:none}
 
+
+/* نموذج المراجعة */
+.rp-form__req{font-size:.85rem;color:var(--rp-muted);margin:0 0 .8rem}
+.rp-star{color:#D3145A;font-weight:800}
+.rp-flabel{display:block;font-weight:500;margin-bottom:.4rem}
+.rp-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center;padding:1.4rem 1rem;border:2px dashed #C9C9E0;border-radius:18px 18px 18px 4px;background:linear-gradient(120deg,#F6F6FB,#F8F1F8);color:#2E3191;cursor:pointer;transition:border-color .2s,background .2s}
+.rp-drop:hover,.rp-drop.is-over{border-color:#92278E;background:linear-gradient(120deg,#EEEEF8,#F6ECF6)}
+#rv-file:focus-visible + .rp-drop,.rp-drop:focus-within{outline:3px solid #92278E;outline-offset:2px}
+.rp-drop__t{font-weight:700}
+.rp-drop__f{font-size:.88rem;color:var(--rp-ink);direction:ltr;unicode-bidi:plaintext}
+.rp-drop.has-file{border-style:solid;border-color:#2E3191}
+.rp-form__hint{font-size:.88rem;color:var(--rp-muted)}
+.rp-progress{height:8px;background:#ECECF5;border-radius:999px;overflow:hidden;margin:0 0 1rem}
+.rp-progress span{display:block;height:100%;width:0;background:var(--grad);background-size:240% 240%;animation:rpwave 3s ease-in-out infinite;transition:width .2s}
+.rp-revsteps{list-style:none;margin:1.2rem 0 0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.rp-revsteps li{position:relative;padding-inline-start:2rem}
+.rp-revsteps li::before{content:"";position:absolute;inset-inline-start:0;top:.35em;width:1.1rem;height:1.1rem;background:var(--crescent) center/contain no-repeat}
+.rp-form.is-sent .field,.rp-form.is-sent .field-row,.rp-form.is-sent .rp-form__hint,.rp-form.is-sent button,.rp-form.is-sent .rp-form__req{display:none}
+
 @media (prefers-reduced-motion:reduce){.rp *,.rp *::before,.rp *::after{animation:none!important;transition:none!important}.rp.js .rp-rv,.rp.js .rp-col .rp-item{opacity:1;transform:none}}
 </style>
 
@@ -682,6 +711,56 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
     var f = document.getElementById('rv-sec'); if (f) f.value = ALL[cur].code + ' — ' + ALL[cur].title;
     close();
   });
+
+
+  /* نموذج المراجعة مع رفع ملف */
+  var form = document.getElementById('rp-review-form');
+  if (form) {
+    var fileIn = document.getElementById('rv-file'), drop = document.getElementById('rp-drop'), fl = document.getElementById('rp-drop-f');
+    var msg = document.getElementById('rp-msg'), prog = document.getElementById('rp-prog');
+    var OK_EXT = ['pdf', 'doc', 'docx', 'odt', 'rtf', 'txt', 'jpg', 'jpeg', 'png'], MAX = 10 * 1024 * 1024;
+    var showFile = function () {
+      var f = fileIn.files && fileIn.files[0];
+      drop.classList.toggle('has-file', !!f);
+      fl.textContent = f ? f.name + ' — ' + (f.size / 1048576).toFixed(1) + ' MB' : '';
+    };
+    fileIn.addEventListener('change', showFile);
+    ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('is-over'); }); });
+    drop.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files.length) { try { fileIn.files = e.dataTransfer.files; } catch (x) {} showFile(); } });
+    var err = function (t, el) { msg.className = 'form-msg is-err'; msg.textContent = t; if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      msg.className = 'form-msg'; msg.textContent = '';
+      $$('[aria-invalid]', form).forEach(function (x) { x.removeAttribute('aria-invalid'); });
+      var name = form.elements.name, email = form.elements.email, cm = form.elements.comment, f = fileIn.files && fileIn.files[0];
+      if (!name.value.trim()) return err('اكتب اسمك.', name);
+      if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) return err('اكتب بريدًا إلكترونيًا صحيحًا.', email);
+      if (f) {
+        var ext = (f.name.split('.').pop() || '').toLowerCase();
+        if (OK_EXT.indexOf(ext) < 0) return err('نوع الملف غير مدعوم. الأنواع المقبولة: PDF، Word، ODT، RTF، TXT، JPG، PNG.', fileIn);
+        if (f.size > MAX) return err('حجم الملف أكبر من 10 ميغابايت.', fileIn);
+      }
+      if (!f && !cm.value.trim()) return err('أرفق ملفًا أو اكتب تعليقًا.', cm);
+      var fd = new FormData(form); fd.append('page', location.pathname);
+      if (!f) fd.delete('file');
+      var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+      var bar = prog.querySelector('span'); prog.hidden = !f; bar.style.width = '0';
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', '/api/review');
+      xhr.upload.onprogress = function (ev) { if (ev.lengthComputable) bar.style.width = Math.round(ev.loaded / ev.total * 100) + '%'; };
+      xhr.onload = function () {
+        var j = {}; try { j = JSON.parse(xhr.responseText); } catch (x) {}
+        btn.disabled = false; prog.hidden = true;
+        if (xhr.status >= 200 && xhr.status < 300 && j.ok) {
+          form.classList.add('is-sent'); msg.className = 'form-msg is-ok';
+          msg.textContent = 'وصلت مراجعتك' + (f ? ' والملف المرفق' : '') + '. شكرًا لك، سيراجعها فريق صون وتنعكس في النسخة النهائية.';
+        } else err(j.message || 'تعذّر الإرسال. حاول مجددًا بعد قليل.');
+      };
+      xhr.onerror = function () { btn.disabled = false; prog.hidden = true; err('تعذّر الإرسال. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.'); };
+      xhr.send(fd);
+    });
+  }
 
   /* أقواس الواجهة: أهلّة مستدقة الطرفين على غرار أقواس الشعار */
   var cv = $('.rp-arcs'); if (!cv || !cv.getContext) return;
