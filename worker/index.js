@@ -169,7 +169,7 @@ async function review(request, env) {
 
 // ---------------------------------------------------------------------------
 // Team-only view of report reviews: /api/admin/reviews?token=…  and
-// /api/admin/file/<submission id>?token=… . Off unless the ADMIN_TOKEN secret is set.
+// /api/admin/file/<submission id>?token=…  and /api/admin/registrations?token=… . Off unless the ADMIN_TOKEN secret is set.
 // ---------------------------------------------------------------------------
 function tokenOk(url, env) {
   const t = url.searchParams.get('token') || '';
@@ -204,6 +204,26 @@ async function admin(url, env) {
       return `<tr><td>${r.id}</td><td>${escH(r.created_at)}</td><td>${escH(r.name)}<br><small>${escH(r.email)}</small></td><td>${escH(d.org)}<br><small>${escH(d.role)}</small></td><td dir="ltr">${escH(d.phone)}<br>${escH(d.telegram)}</td><td>${escH(d.kind)} ${escH(d.section)}</td><td style="white-space:pre-wrap;max-width:32rem">${escH(d.comment || d.text)}</td><td>${f}</td></tr>`;
     }).join('');
     const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>مراجعات التقرير — صون</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:24px;color:#1C1D3F}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:start}th{background:#2E3191;color:#fff}small{color:#666}</style><h1>مراجعات التقرير الأول (${rows.results.length})</h1><table><tr><th>#</th><th>التاريخ</th><th>الاسم والبريد</th><th>الجهة والصفة</th><th>الجوال وتيليجرام</th><th>النوع والقسم</th><th>التعليق</th><th>الملف</th></tr>${tr}</table></html>`;
+    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  }
+  if (url.pathname === '/api/admin/registrations') {
+    // ?event=0002 filters by session; &format=csv downloads a spreadsheet-ready file.
+    const ev = (url.searchParams.get('event') || '').replace(/[^0-9]/g, '');
+    const rows = await env.DB.prepare("SELECT id, created_at, page, name, email, data FROM submissions WHERE type = 'registration' AND page = '/sessions.html' ORDER BY id DESC LIMIT 2000").all();
+    const list = rows.results.map((r) => { let d = {}; try { d = JSON.parse(r.data); } catch {} return { ...r, d }; })
+      .filter((r) => !ev || String(r.d.events || '').split(', ').some((x) => x.startsWith(ev)));
+    const cols = [['id', 'رقم'], ['created_at', 'التاريخ'], ['name', 'الاسم'], ['email', 'البريد'], ['events', 'اللقاءات'], ['role', 'الصفة'], ['org', 'الجهة'], ['country', 'البلد'], ['phone', 'واتساب/تيليغرام'], ['notes', 'ما يريد طرحه']];
+    const val = (r, k) => (k in r.d ? r.d[k] : r[k]) ?? '';
+    if (url.searchParams.get('format') === 'csv') {
+      const q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+      const csv = '\ufeff' + [cols.map((c) => q(c[1])).join(','), ...list.map((r) => cols.map((c) => q(val(r, c[0]))).join(','))].join('\r\n');
+      return new Response(csv, { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="soun-registrations${ev ? '-' + ev : ''}.csv"`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+    }
+    const counts = {};
+    for (const r of rows.results) { let d = {}; try { d = JSON.parse(r.data); } catch {} for (const e of String(d.events || '').split(', ')) if (e) counts[e] = (counts[e] || 0) + 1; }
+    const filt = Object.entries(counts).sort().map(([e, n]) => `<a href="?token=${tok}&event=${e.slice(0, 4)}">${escH(e)} (${n})</a>`).join(' · ');
+    const tr = list.map((r) => `<tr>${cols.map((c) => `<td${c[0] === 'notes' ? ' style="white-space:pre-wrap;max-width:28rem"' : ''}>${escH(val(r, c[0]))}</td>`).join('')}</tr>`).join('');
+    const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>التسجيل في اللقاءات — صون</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:24px;color:#1C1D3F}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:start}th{background:#2E3191;color:#fff}a{color:#2E3191}p{line-height:1.9}</style><h1>التسجيل في اللقاءات (${list.length})</h1><p><a href="?token=${tok}">الكل</a> · ${filt}</p><p><a href="?token=${tok}${ev ? '&event=' + ev : ''}&format=csv">تنزيل CSV</a></p><table><tr>${cols.map((c) => `<th>${c[1]}</th>`).join('')}</tr>${tr}</table></html>`;
     return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   }
   return json({ message: 'Not found' }, 404);

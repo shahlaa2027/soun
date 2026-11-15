@@ -1,8 +1,13 @@
 ---
 import Socials from './Socials.astro';
 import nav from '../data/nav.json';
+import events from '../data/events.json';
 interface Props { current?: string }
 const { current } = Astro.props;
+/* صفحات تُعدّ جزءًا من قائمة «اللقاءات» */
+const eventKeys = ['sessions', 'kick-off-session'];
+const evHref = (e: (typeof events)[number]) => ('page' in e && e.page) ? e.page : `/sessions.html#e-${e.id}`;
+const evNote = (e: (typeof events)[number]) => e.status === 'past' ? 'انعقد' : (e.dateText ?? 'الموعد يُعلن قريبًا');
 ---
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <div class="topbar"><div class="wrap"><p class="topbar__lbl">تابعوا صون على منصّاتها <bdi dir="ltr">@soun4sy</bdi></p><Socials variant="bar" /></div></div>
@@ -17,7 +22,24 @@ const { current } = Astro.props;
       القائمة
     </button>
     <nav class="nav" id="site-nav" aria-label="القائمة الرئيسية">
-      {nav.map((item) => <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a>)}
+      {nav.map((item) => 'menu' in item && item.menu === 'events' ? (
+        <div class="nav-dd" data-dd>
+          <button class:list={['nav-dd__btn', { 'is-current': current && eventKeys.includes(current) }]} type="button" aria-expanded="false" aria-controls={`dd-${item.key}`}>
+            {item.label}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="nav-dd__menu" id={`dd-${item.key}`}>
+            <li><a class="nav-dd__all" href={item.href} aria-current={current === item.key ? 'page' : undefined}>كل اللقاءات والتسجيل</a></li>
+            {events.map((e) => (
+              <li><a href={evHref(e)} aria-current={'page' in e && e.page === '/kick-off-session.html' && current === 'kick-off-session' ? 'page' : undefined}>
+                <span class="nav-dd__num">{e.kind} {e.id}</span>
+                <span class="nav-dd__title">{e.title}</span>
+                <span class:list={['nav-dd__note', { 'is-past': e.status === 'past' }]}>{evNote(e)}</span>
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      ) : <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a>)}
     </nav>
   </div>
 </header>

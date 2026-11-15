@@ -25,9 +25,10 @@
     "label": "التقرير الأول"
   },
   {
-    "href": "/kick-off-session.html",
-    "key": "kick-off-session",
-    "label": "اللقاء التعريفي"
+    "href": "/sessions.html",
+    "key": "sessions",
+    "label": "اللقاءات",
+    "menu": "events"
   },
   {
     "href": "/contribute.html",

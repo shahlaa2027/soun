@@ -4,7 +4,7 @@ import json, sys, urllib.request, urllib.error
 
 base = sys.argv[1].rstrip("/")
 post = "--no-post" not in sys.argv
-PAGES = ["/", "/about.html", "/timeline.html", "/articles.html", "/report.html", "/kick-off-session.html",
+PAGES = ["/", "/about.html", "/timeline.html", "/articles.html", "/report.html", "/sessions.html", "/kick-off-session.html",
          "/contribute.html", "/faq.html", "/contact.html", "/media.html", "/privacy.html",
          "/assets/css/main.css", "/assets/js/main.js", "/robots.txt", "/sitemap.xml"]
 fail = 0

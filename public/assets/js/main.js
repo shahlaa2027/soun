@@ -44,6 +44,28 @@
       }
     });
   }
+  /* القائمة المنسدلة (اللقاءات): نقر أو لوحة مفاتيح، وتمرير المؤشر على الشاشات الواسعة */
+  var wide = matchMedia('(min-width:1081px)');
+  $$('[data-dd]').forEach(function (dd) {
+    var b = $('.nav-dd__btn', dd), t = 0;
+    var set = function (open) { dd.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    b.addEventListener('click', function () { set(!dd.classList.contains('is-open')); });
+    dd.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && wide.matches) { clearTimeout(t); set(true); } });
+    dd.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && wide.matches) t = setTimeout(function () { set(false); }, 180); });
+    dd.addEventListener('focusout', function (e) { if (wide.matches && !dd.contains(e.relatedTarget)) set(false); });
+    dd.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.classList.contains('is-open')) { e.stopPropagation(); set(false); b.focus(); } });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target) && wide.matches) set(false); });
+    $$('a', dd).forEach(function (a) { a.addEventListener('click', function () { set(false); if (nav && nav.classList.contains('is-open') && a.hash && a.pathname === location.pathname) { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); } }); });
+  });
+
+  /* صفحة اللقاءات: زر «سجّل» يختار اللقاء في النموذج */
+  var pick = function (id) {
+    var box = $('form[data-form="registration"] input[data-id="' + id + '"]');
+    if (box) box.checked = true;
+  };
+  $$('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { pick(a.dataset.pick); }); });
+  var m0 = location.hash.match(/^#e-(\d+)$/); if (m0) pick(m0[1]);
+
   var bar = $('.read-progress span');
   var onScroll = function () {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -186,12 +208,17 @@
         f.setAttribute('aria-invalid', bad ? 'true' : 'false');
         if (bad) { ok = false; first = first || f; }
       });
+      $$('[data-required-group]', form).forEach(function (g) {
+        var bad = !g.querySelector('input:checked');
+        g.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        if (bad) { ok = false; first = first || g.querySelector('input'); }
+      });
       $$('input[type=email]:not([required])', form).forEach(function (f) {
         if (f.value && !/^\S+@\S+\.\S+$/.test(f.value)) { ok = false; first = first || f; f.setAttribute('aria-invalid', 'true'); }
       });
       if (!ok) {
         msg.classList.add('is-err');
-        msg.textContent = 'أكمل الحقول المطلوبة وتأكد من صيغة البريد الإلكتروني.';
+        msg.textContent = form.querySelector('[data-required-group][aria-invalid=true]') ? 'اختر لقاءً واحدًا على الأقل، وأكمل الحقول المطلوبة.' : 'أكمل الحقول المطلوبة وتأكد من صيغة البريد الإلكتروني.';
         if (first) first.focus();
         return;
       }
@@ -199,7 +226,7 @@
       new FormData(form).forEach(function (v, k) { data[k] = data[k] ? [].concat(data[k], v) : v; });
       data.type = form.dataset.form; data.page = location.pathname;
       var sentText = {
-        registration: 'تم تسجيلك في اللقاء. ستصلك تفاصيل الدخول على بريدك الإلكتروني قبل الموعد.',
+        registration: 'وصل تسجيلك. سنرسل إليك موعد كل لقاء اخترته ورابط الدخول على بريدك الإلكتروني.',
         review: 'وصلت ملاحظتك. شكرًا لك، سيراجعها فريق صون.',
         contact: 'وصلت رسالتك. سيرد عليك فريق صون قريبًا.'
       }[data.type];

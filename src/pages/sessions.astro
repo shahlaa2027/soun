@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import events from '../data/events.json';
+const upcoming = events.filter((e) => e.status !== 'past');
+const past = events.filter((e) => e.status === 'past');
+---
+<Base title="اللقاءات: جلسات وورش مناقشة التقرير الأول — صون" description="سجّل في جلسات صون وورشها لمناقشة التقرير الأول: جلسة عامة لعرض التقرير، وورشة لكل تصنيف من تصنيفات الإشكالات الأربعة." current="sessions">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="/">الرئيسية</a> / اللقاءات</p>
+      <p class="eyebrow-light">جلسات وورش مناقشة التقرير الأول</p>
+      <h1 id="page-title">اللقاءات</h1>
+      <p>التقرير الأول نسخة أولى، ونريد أن تشارك في صياغة نسخته التالية. نعرضه في جلسة عامة، ثم نناقش كل تصنيف من تصنيفات الإشكالات الأربعة في ورشة مستقلة مع أصحاب الخبرة والتجربة.</p>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn btn--light" href="#register">سجّل الآن</a>
+        <a class="btn btn--ghost-light" href="/report.html">اقرأ التقرير الأول</a>
+      </div>
+    </div>
+    <div class="sess-count" aria-hidden="true">
+      <b>{upcoming.length}</b>
+      <span>لقاءات مفتوحة للتسجيل</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="list-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="list-h">اللقاءات القادمة</h2><p>اختر لقاءً أو أكثر، وسجّل في النموذج أسفل الصفحة. نعلن موعد كل لقاء هنا ونرسله إلى المسجّلين بالبريد.</p></div>
+    <ol class="sess-list">
+      {upcoming.map((e) => (
+        <li class="sess" id={`e-${e.id}`}>
+          <div class="sess__side">
+            <span class="sess__kind">{e.kind}</span>
+            <span class="sess__num">{e.id}</span>
+            {'cat' in e && e.cat && <span class="sess__cat">التصنيف ({e.cat})</span>}
+          </div>
+          <div class="sess__body">
+            <h3>{e.title}</h3>
+            <p>{e.summary}</p>
+            <dl class="sess__meta">
+              <div><dt>الموعد</dt><dd>{e.dateText ? <time datetime={e.start ?? undefined}>{e.dateText}{e.timeText && ` · ${e.timeText} بتوقيت دمشق`}</time> : <span class="sess__tbd">يُعلن قريبًا</span>}</dd></div>
+              <div><dt>المكان</dt><dd>{e.location}</dd></div>
+              {'audience' in e && e.audience && <div><dt>نخصّ بالدعوة</dt><dd>{e.audience}</dd></div>}
+            </dl>
+          </div>
+          <div class="sess__act">
+            <a class="btn btn--primary" href="#register" data-pick={e.id}>سجّل في {e.kind === 'ورشة' ? 'الورشة' : 'الجلسة'}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    {past.length > 0 && (
+      <>
+        <h2 class="h3-like sess-past-h">لقاءات انعقدت</h2>
+        <ul class="sess-past">
+          {past.map((e) => (
+            <li><a href={'page' in e && e.page ? e.page : `#e-${e.id}`}><span class="sess__kind">{e.kind} {e.id}</span> <strong>{e.title}</strong> <span class="sess-past__date">{e.dateText}</span></a></li>
+          ))}
+        </ul>
+      </>
+    )}
+  </div>
+</section>
+
+<section class="section section--blue" id="register" aria-labelledby="reg-h">
+  <div class="wrap form-wrap">
+    <div>
+      <h2 id="reg-h">سجّل في اللقاءات</h2>
+      <p class="lead lead--light">التسجيل مجاني. اختر اللقاءات التي تهمّك، وسنرسل إليك الموعد ورابط الدخول على بريدك الإلكتروني قبل كل لقاء.</p>
+      <ul class="sess-notes">
+        <li>تُعقد اللقاءات عبر الإنترنت، باللغة العربية.</li>
+        <li>عدد المقاعد في الورش محدود، ونراعي فيها تنوّع الخبرات والتجارب.</li>
+        <li>قد تُسجَّل اللقاءات للتوثيق الداخلي فقط، ولن يُنشر التسجيل.</li>
+        <li>لتنظيم ورشة باسمك أو باسم مؤسستك، راجع <a href="/contribute.html">ساهم معنا</a>.</li>
+      </ul>
+    </div>
+    <form class="form card-form" data-form="registration" novalidate>
+      <fieldset class="field" data-required-group>
+        <legend>اللقاءات التي تريد حضورها</legend>
+        <div class="chips sess-chips">
+          {upcoming.map((e) => (
+            <label><input type="checkbox" name="events" value={`${e.id} — ${e.title}`} data-id={e.id}><span>{e.title}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="field-row">
+        <div class="field"><label for="r-name">الاسم</label><input id="r-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="r-email">البريد الإلكتروني</label><input id="r-email" name="email" type="email" required autocomplete="email" dir="ltr"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="r-role">صفتك</label>
+          <select id="r-role" name="role" required>
+            <option value="">اختر</option>
+            <option>محامٍ أو قاضٍ</option><option>متخصص شرعي</option><option>باحث أو أكاديمي</option>
+            <option>مختص نفسي أو اجتماعي</option><option>إعلامي أو صانع محتوى</option>
+            <option>ممثل مؤسسة أو مبادرة</option><option>أب أو أم مرّ بالتجربة</option><option>مهتم بالقضية</option>
+          </select></div>
+        <div class="field"><label for="r-org">الجهة (اختياري)</label><input id="r-org" name="org" autocomplete="organization"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="r-country">بلد الإقامة</label><input id="r-country" name="country" required autocomplete="country-name"></div>
+        <div class="field"><label for="r-phone">واتساب أو تيليغرام (اختياري)</label><input id="r-phone" name="phone" dir="ltr" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="r-notes">ما الذي تريد طرحه في النقاش؟ (اختياري)</label><textarea id="r-notes" name="notes" rows="4" placeholder="إشكال تريد إضافته، أو ملاحظة على قسم من التقرير، أو تجربة تودّ مشاركتها"></textarea></div>
+      <label class="consent"><input type="checkbox" name="consent" required> أوافق على استخدام بياناتي لتنظيم اللقاءات والتواصل معي بشأنها وفق <a href="/privacy.html">سياسة الخصوصية</a>.</label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn--primary" type="submit">أرسل التسجيل</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-h">
+  <div class="wrap faq-short">
+    <div>
+      <h2 id="faq-h">أسئلة عن اللقاءات</h2>
+      <p><a class="link-more" href="/faq.html">كل الأسئلة</a></p>
+    </div>
+    <div class="acc">
+      <details><summary>هل أحتاج إلى قراءة التقرير قبل الحضور؟</summary><p>يفيدك ذلك، خاصة في الورش. يكفي أن تقرأ القسم الخاص بتصنيف الورشة في <a href="/report.html">التقرير الأول</a>.</p></details>
+      <details><summary>هل يمكنني التسجيل في أكثر من لقاء؟</summary><p>نعم. اختر كل اللقاءات التي تهمّك في النموذج نفسه.</p></details>
+      <details><summary>متى يصلني رابط الدخول؟</summary><p>نرسل الموعد فور تحديده، ثم نرسل رابط الدخول قبل اللقاء بيوم إلى البريد الذي سجّلت به.</p></details>
+      <details><summary>لا أستطيع الحضور، فكيف أشارك؟</summary><p>أرسل ملاحظاتك مكتوبة من <a href="/report.html#review-h">نموذج المراجعة في صفحة التقرير</a>، وتُعرض في اللقاء المعني.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="share-h">
+  <div class="wrap">
+    <div class="band">
+      <h2 id="share-h">شارك الدعوة</h2>
+      <p>شارك رابط اللقاءات مع من يملك خبرة أو تجربة تضيف إلى نقاش التقرير.</p>
+      <div class="btn-row share" style="margin-top:2rem" data-share-text="سجّل في جلسات وورش مناقشة التقرير الأول لحملة صون">
+        <button class="btn btn--light" type="button" data-copy>نسخ الرابط</button>
+        <a class="btn btn--ghost-light" data-net="whatsapp" href="#" rel="noopener" target="_blank">واتساب</a>
+        <a class="btn btn--ghost-light" data-net="telegram" href="#" rel="noopener" target="_blank">تيليغرام</a>
+        <a class="btn btn--ghost-light" data-net="x" href="#" rel="noopener" target="_blank">X</a>
+        <a class="btn btn--ghost-light" data-net="facebook" href="#" rel="noopener" target="_blank">فيسبوك</a>
+      </div>
+    </div>
+  </div>
+</section>
+</Base>
