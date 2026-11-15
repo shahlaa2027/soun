@@ -1,8 +1,6 @@
 ---
-import ev from '../data/event.json';
 import Socials from './Socials.astro';
 import nav from '../data/nav.json';
-import site from '../data/site.json';
 interface Props { current?: string }
 const { current } = Astro.props;
 ---
@@ -20,8 +18,6 @@ const { current } = Astro.props;
     </button>
     <nav class="nav" id="site-nav" aria-label="القائمة الرئيسية">
       {nav.map((item) => <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a>)}
-      <a class="btn btn--pink" href={site.registerUrl} target="_blank" rel="noopener">احجز مقعدك<span class="cta-date"> · {ev.dateShort}</span></a>
     </nav>
-    <a class="btn btn--pink header-cta" href={site.registerUrl} target="_blank" rel="noopener" title={`اللقاء التعريفي الافتتاحي: ${ev.dateText}، ${ev.timeText} بتوقيت دمشق`}>احجز مقعدك<span class="cta-date"> · {ev.dateShort}</span></a>
   </div>
 </header>
