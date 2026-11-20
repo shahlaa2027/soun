@@ -2,10 +2,13 @@
 import Base from '../layouts/Base.astro';
 import data from '../data/initiatives.json';
 
-type Item = (typeof data.items)[number] & { verify?: boolean; highlight?: boolean };
+type Item = (typeof data.items)[number] & { verify?: boolean; highlight?: boolean; orientationSource?: { title: string; url: string } };
 const items = data.items as Item[];
 const tracks = data.tracks as Record<string, { label: string; color: string }>;
 const types = data.types as Record<string, string>;
+const stances = data.stances as Record<string, { label: string; desc: string }>;
+const STANCE_ORDER = ['civil', 'reform', 'general', 'separate', 'existing', 'none'];
+const byStance = STANCE_ORDER.map((k) => ({ k, s: stances[k], list: items.filter((i) => i.stance === k) }));
 
 // Year of each item (first 4-digit number in its date); undated items stay off the overview strip.
 const yearOf = (d: string) => { const m = d.match(/\d{4}/); return m ? +m[0] : null; };
@@ -63,6 +66,25 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
   </div>
 </section>
 
+<section class="section section--tint ci-map" aria-labelledby="ci-map-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="ci-map-h">خريطة المواقف والتيارات</h2>
+      <p>أين تقف كل جهة من قانون الأسرة؟ مرتبة من المطالبة بقانون مدني موحّد إلى العمل ضمن الإطار القائم. اضغط على أي عمود لعرض مبادراته فقط.</p>
+    </div>
+    <div class="ci-spectrum">
+      {byStance.map(({ k, s: st, list }) => (
+        <button type="button" class="ci-col" data-stance-pick={k} aria-label={`${st.label}: ${list.length}`}>
+          <span class="ci-col__head"><b>{list.length}</b>{st.label}</span>
+          <span class="ci-col__desc">{st.desc}</span>
+          <ul>{list.map((i) => <li>{i.title}<small>{i.orientation.split(/[:؛،]/)[0]}</small></li>)}</ul>
+        </button>
+      ))}
+    </div>
+    <details class="ci-method"><summary>كيف صنّفنا الجهات؟</summary><p>{data.method}</p></details>
+  </div>
+</section>
+
 <div class="ci-filters" id="ci-filters">
   <div class="wrap">
     <div class="ci-filters__group" role="group" aria-label="تصفية حسب المحور">
@@ -77,6 +99,11 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
       <select id="ci-type">
         <option value="">كل الأنواع</option>
         {Object.entries(types).map(([k, v]) => <option value={k}>{v}</option>)}
+      </select>
+      <label class="ci-filters__label" for="ci-stance">الموقف</label>
+      <select id="ci-stance">
+        <option value="">كل المواقف</option>
+        {STANCE_ORDER.map((k) => <option value={k}>{stances[k].label}</option>)}
       </select>
       <span class="ci-count" id="ci-count" aria-live="polite"></span>
     </div>
@@ -103,7 +130,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
               const anchor = y && y !== lastYear ? `y-${y}` : undefined;
               if (y) lastYear = y;
               return (
-                <li class:list={['ci-card', { 'is-highlight': i.highlight, 'is-verify': i.verify }]} id={anchor} data-tracks={i.tracks.join(' ')} data-type={i.type}>
+                <li class:list={['ci-card', { 'is-highlight': i.highlight, 'is-verify': i.verify }]} id={anchor} data-tracks={i.tracks.join(' ')} data-type={i.type} data-stance={i.stance}>
                   <div class="ci-card__meta">
                     <time>{i.date}</time>
                     <span class="ci-type">{types[i.type]}</span>
@@ -111,6 +138,11 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
                   <h3>{i.title}</h3>
                   <p class="ci-card__actor">{i.actor}</p>
                   <p>{i.summary}</p>
+                  <dl class="ci-id">
+                    <div><dt>التصنيف</dt><dd>{i.actorType}</dd></div>
+                    <div><dt>التيار أو المرجعية</dt><dd>{i.orientation} <span class="ci-basis">{i.orientationSource ? <a href={i.orientationSource.url} rel="noopener" target="_blank" title={i.orientationSource.title}>{i.basis}</a> : i.basis}</span></dd></div>
+                    <div><dt>الموقف من القانون</dt><dd><span class={`ci-stance ci-stance--${i.stance}`}>{stances[i.stance].label}</span></dd></div>
+                  </dl>
                   <div class="ci-card__foot">
                     <ul class="ci-tags">
                       {i.tracks.map((k) => <li style={`--c:${tracks[k].color}`}>{tracks[k].label}</li>)}
@@ -167,6 +199,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
           <label><input type="radio" name="kind" value="إضافة مبادرة جديدة" checked required><span>مبادرة جديدة</span></label>
           <label><input type="radio" name="kind" value="تصحيح معلومة"><span>تصحيح معلومة</span></label>
           <label><input type="radio" name="kind" value="مصدر لمبادرة موجودة"><span>مصدر لمبادرة موجودة</span></label>
+          <label><input type="radio" name="kind" value="تصحيح تيار جهة أو تصنيفها"><span>تصحيح تيار جهة</span></label>
         </div>
       </fieldset>
       <div class="field"><label for="i-title">اسم المبادرة أو الحملة أو الوثيقة</label><input id="i-title" name="title" required maxlength="300"></div>
@@ -180,6 +213,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
         <div class="field"><label for="i-itype">النوع</label>
           <select id="i-itype" name="itemType"><option value="">اختر</option>{Object.values(types).map((t) => <option>{t}</option>)}</select></div>
       </div>
+      <div class="field"><label for="i-orient">تيار الجهة أو مرجعيتها <span class="opt">(اختياري، ويُفضّل مع مصدر)</span></label><input id="i-orient" name="orientation" maxlength="300" placeholder="مثال: كما تعرّف الجهة نفسها في موقعها"></div>
       <div class="field"><label for="i-desc">الوصف أو التصحيح</label><textarea id="i-desc" name="description" rows="5" required maxlength="4000" placeholder="ماذا فعلت المبادرة؟ ما مطالبها؟ وما الذي تحقق منها؟"></textarea></div>
       <div class="field"><label for="i-url">رابط المصدر <span class="opt">(موصى به)</span></label><input id="i-url" name="source" type="url" dir="ltr" maxlength="1000" placeholder="https://"></div>
       <div class="field-row">
@@ -198,19 +232,20 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
 (function () {
   var chips = [].slice.call(document.querySelectorAll('.ci-chip'));
   var sel = document.getElementById('ci-type');
+  var stSel = document.getElementById('ci-stance');
   var cards = [].slice.call(document.querySelectorAll('.ci-card'));
   var phases = [].slice.call(document.querySelectorAll('.ci-phase'));
   var count = document.getElementById('ci-count');
   var empty = document.getElementById('ci-empty');
   var track = '';
   function apply() {
-    var type = sel.value, n = 0;
+    var type = sel.value, st = stSel.value, n = 0;
     cards.forEach(function (c) {
-      var ok = (!track || (' ' + c.dataset.tracks + ' ').indexOf(' ' + track + ' ') > -1) && (!type || c.dataset.type === type);
+      var ok = (!track || (' ' + c.dataset.tracks + ' ').indexOf(' ' + track + ' ') > -1) && (!type || c.dataset.type === type) && (!st || c.dataset.stance === st);
       c.hidden = !ok; if (ok) n++;
     });
     phases.forEach(function (p) { p.hidden = !p.querySelector('.ci-card:not([hidden])'); });
-    count.textContent = (track || type) ? 'يظهر ' + n + ' من ' + cards.length : '';
+    count.textContent = (track || type || st) ? 'يظهر ' + n + ' من ' + cards.length : '';
     empty.hidden = n > 0;
   }
   chips.forEach(function (b) {
@@ -222,6 +257,13 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
     });
   });
   sel.addEventListener('change', apply);
+  stSel.addEventListener('change', apply);
+  [].slice.call(document.querySelectorAll('[data-stance-pick]')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      stSel.value = b.dataset.stancePick; apply();
+      document.getElementById('ci-filters').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
 })();
 </script>
 </Base>

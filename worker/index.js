@@ -115,7 +115,7 @@ async function submit(request, env, ctx) {
 async function notifyInitiative(env, request, { id, name, email, data, country }) {
   if (!env.MAIL_WEBHOOK_URL || !env.MAIL_WEBHOOK_SECRET) { console.log('initiative', id, 'saved; mail webhook not configured'); return; }
   const host = new URL(request.url).host;
-  const L = { kind: 'نوع المساهمة', title: 'المبادرة', actor: 'الجهة', date: 'التاريخ', track: 'المحور', itemType: 'النوع', description: 'الوصف أو التصحيح', source: 'رابط المصدر' };
+  const L = { kind: 'نوع المساهمة', title: 'المبادرة', actor: 'الجهة', date: 'التاريخ', track: 'المحور', itemType: 'النوع', orientation: 'التيار أو المرجعية', description: 'الوصف أو التصحيح', source: 'رابط المصدر' };
   const lines = [
     `مساهمة جديدة لصفحة المبادرات المدنية (#${id})`,
     `البيئة: ${host}`,
@@ -288,7 +288,7 @@ async function admin(url, env) {
     const tr = rows.results.map((r) => {
       let d = {}; try { d = JSON.parse(r.data); } catch {}
       const src = d.source && /^https?:\/\//i.test(d.source) ? `<a href="${escH(d.source)}" rel="noopener noreferrer" target="_blank" dir="ltr">${escH(d.source)}</a>` : escH(d.source);
-      return `<tr><td>${r.id}</td><td>${escH(r.created_at)}</td><td>${escH(d.kind)}</td><td><b>${escH(d.title)}</b><br><small>${escH(d.actor)} · ${escH(d.date)}</small></td><td>${escH(d.track)}<br><small>${escH(d.itemType)}</small></td><td style="white-space:pre-wrap;max-width:32rem">${escH(d.description)}</td><td>${src}</td><td>${escH(r.name)}<br><small>${escH(r.email)}</small></td></tr>`;
+      return `<tr><td>${r.id}</td><td>${escH(r.created_at)}</td><td>${escH(d.kind)}</td><td><b>${escH(d.title)}</b><br><small>${escH(d.actor)} · ${escH(d.date)}</small>${d.orientation ? `<br><small>التيار: ${escH(d.orientation)}</small>` : ''}</td><td>${escH(d.track)}<br><small>${escH(d.itemType)}</small></td><td style="white-space:pre-wrap;max-width:32rem">${escH(d.description)}</td><td>${src}</td><td>${escH(r.name)}<br><small>${escH(r.email)}</small></td></tr>`;
     }).join('');
     const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>مساهمات صفحة المبادرات — صون</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:24px;color:#1C1D3F}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:start}th{background:#2E3191;color:#fff}small{color:#666}a{color:#2E3191;word-break:break-all}</style><h1>مساهمات صفحة المبادرات المدنية (${rows.results.length})</h1><table><tr><th>#</th><th>التاريخ</th><th>النوع</th><th>المبادرة</th><th>المحور</th><th>الوصف</th><th>المصدر</th><th>المرسل</th></tr>${tr}</table></html>`;
     return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });

@@ -11,320 +11,905 @@
     "official": "إجراء رسمي"
   },
   "tracks": {
-    "family": { "label": "قانون الأسرة", "color": "#2E3191" },
-    "custody": { "label": "الولاية والحضانة", "color": "#D3145A" },
-    "nationality": { "label": "الجنسية", "color": "#92278E" },
-    "violence": { "label": "العنف الأسري", "color": "#0F7C82" }
+    "family": {
+      "label": "قانون الأسرة",
+      "color": "#2E3191"
+    },
+    "custody": {
+      "label": "الولاية والحضانة",
+      "color": "#D3145A"
+    },
+    "nationality": {
+      "label": "الجنسية",
+      "color": "#92278E"
+    },
+    "violence": {
+      "label": "العنف الأسري",
+      "color": "#0F7C82"
+    }
   },
   "phases": [
-    { "id": "p0", "years": "قبل 2011", "title": "الجذر: معركة 2009", "intro": "الحملة التي أسقطت مسودة قانون الأحوال الشخصية، وصارت نموذجًا لما بعدها." },
-    { "id": "p1", "years": "2011 – 2018", "title": "الحرب والعمل من الخارج", "intro": "ضاقت المساحة داخل سوريا، فانتقل جزء كبير من العمل إلى المنفى وإلى الآليات الأممية." },
-    { "id": "p2", "years": "2019", "title": "تعديل بلا تشاور", "intro": "القانون 4 لعام 2019 عدّل نحو ربع مواد القانون، ومرّ دون نقاش مجتمعي." },
-    { "id": "p3", "years": "2020 – 2024", "title": "صياغة البديل المتكامل", "intro": "من المطالب المتفرقة إلى مبادئ قانون أسرة مدني مكتوبة." },
-    { "id": "p4", "years": "2025 – 2026", "title": "بعد 8 ديسمبر 2024", "intro": "عاد النشاط إلى دمشق، وبدأت أولى تجارب الشراكة التشريعية مع المنظمات." }
+    {
+      "id": "p0",
+      "years": "قبل 2011",
+      "title": "الجذر: معركة 2009",
+      "intro": "الحملة التي أسقطت مسودة قانون الأحوال الشخصية، وصارت نموذجًا لما بعدها."
+    },
+    {
+      "id": "p1",
+      "years": "2011 – 2018",
+      "title": "الحرب والعمل من الخارج",
+      "intro": "ضاقت المساحة داخل سوريا، فانتقل جزء كبير من العمل إلى المنفى وإلى الآليات الأممية."
+    },
+    {
+      "id": "p2",
+      "years": "2019",
+      "title": "تعديل بلا تشاور",
+      "intro": "القانون 4 لعام 2019 عدّل نحو ربع مواد القانون، ومرّ دون نقاش مجتمعي."
+    },
+    {
+      "id": "p3",
+      "years": "2020 – 2024",
+      "title": "صياغة البديل المتكامل",
+      "intro": "من المطالب المتفرقة إلى مبادئ قانون أسرة مدني مكتوبة."
+    },
+    {
+      "id": "p4",
+      "years": "2025 – 2026",
+      "title": "بعد 8 ديسمبر 2024",
+      "intro": "عاد النشاط إلى دمشق، وبدأت أولى تجارب الشراكة التشريعية مع المنظمات."
+    }
   ],
   "items": [
     {
-      "phase": "p0", "date": "2009", "type": "campaign", "tracks": ["family"],
+      "phase": "p0",
+      "date": "2009",
+      "type": "campaign",
+      "tracks": [
+        "family"
+      ],
       "title": "حملة إسقاط مسودة قانون الأحوال الشخصية",
       "actor": "رابطة النساء السوريات ومنظمات وناشطون مدنيون",
       "summary": "سُرّبت مسودة قانون جديد رأت المنظمات أنه يخالف الدستور ويتراجع عن حقوق المرأة والطفل. اعتمدت الحملة على فيسبوك والإعلام البديل، وانتهت بسحب المسودة رسميًا.",
       "sources": [
-        { "title": "ناديا مهنا: قضايا تتعلق بالأحوال الشخصية", "url": "https://nmuhanna.wordpress.com/tag/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A/" },
-        { "title": "Freedom House 2010 (Refworld)", "url": "https://www.refworld.org/node/71621" },
-        { "title": "Human Rights Watch: رسالة إلى الرئيس السوري 2009", "url": "https://www.hrw.org/news/2009/07/28/letter-syrias-president-bashar-al-assad" }
-      ]
+        {
+          "title": "ناديا مهنا: قضايا تتعلق بالأحوال الشخصية",
+          "url": "https://nmuhanna.wordpress.com/tag/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A/"
+        },
+        {
+          "title": "Freedom House 2010 (Refworld)",
+          "url": "https://www.refworld.org/node/71621"
+        },
+        {
+          "title": "Human Rights Watch: رسالة إلى الرئيس السوري 2009",
+          "url": "https://www.hrw.org/news/2009/07/28/letter-syrias-president-bashar-al-assad"
+        }
+      ],
+      "actorType": "تحالف مدني غير مرخّص",
+      "orientation": "تيارات متعددة، أبرزها رابطة النساء السوريات: منظمة نسائية أسستها عام 1948 ناشطات في الحزب الشيوعي السوري وشخصيات مستقلة",
+      "basis": "مصدر يصف الجهة",
+      "stance": "general",
+      "orientationSource": {
+        "title": "مجلة نساء سورية: بيان اللجنة الوطنية لرابطة النساء السوريات 2007",
+        "url": "https://www.nesasy.org/index_php/editorial/4144-3333/"
+      }
     },
     {
-      "phase": "p1", "date": "2013", "type": "body", "tracks": ["family"], "verify": true,
+      "phase": "p1",
+      "date": "2013",
+      "type": "body",
+      "tracks": [
+        "family"
+      ],
+      "verify": true,
       "title": "منظمة «لأنك إنسان»",
       "actor": "لأنك إنسان للدعم النفسي الاجتماعي (إسطنبول)",
       "summary": "منظمة دعم نفسي اجتماعي عملت مع النساء السوريات في المخيمات منذ 2013. لم نعثر بعد على مصدر منشور عن مساهمتها في ملف قانون الأحوال الشخصية تحديدًا، ونرحّب بمصدر يوثّقها.",
       "sources": [
-        { "title": "رصيف22: «نحنا لبعض»", "url": "https://raseef22.net/article/1085570-%D9%86%D8%AD%D9%86%D8%A7-%D9%84%D8%A8%D8%B9%D8%B6-%D8%A8%D8%A7%D9%84%D9%82%D9%88%D9%84-%D9%88%D8%A7%D9%84%D9%81%D8%B9%D9%84-%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9-%D8%B9%D9%84%D9%89-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D9%84%D8%A7%D8%AC%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%AA" }
-      ]
+        {
+          "title": "رصيف22: «نحنا لبعض»",
+          "url": "https://raseef22.net/article/1085570-%D9%86%D8%AD%D9%86%D8%A7-%D9%84%D8%A8%D8%B9%D8%B6-%D8%A8%D8%A7%D9%84%D9%82%D9%88%D9%84-%D9%88%D8%A7%D9%84%D9%81%D8%B9%D9%84-%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9-%D8%B9%D9%84%D9%89-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D9%84%D8%A7%D8%AC%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%AA"
+        }
+      ],
+      "actorType": "منظمة خدمية (دعم نفسي اجتماعي)",
+      "orientation": "مرجعية إسلامية: تعرّف عملها بأنه دعم نفسي اجتماعي «وإيماني» يناسب ثقافة غالبية المجتمع",
+      "basis": "تعريف ذاتي",
+      "stance": "none",
+      "orientationSource": {
+        "title": "دليل إستازل: تعريف منظمة لأنك إنسان",
+        "url": "https://istazell.com/companies/%D9%85%D9%86%D8%B8%D9%85%D8%A9-%D9%84%D8%A3%D9%86%D9%83-%D8%A5%D9%86%D8%B3%D8%A7%D9%86-%D9%84%D9%84%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A"
+      }
     },
     {
-      "phase": "p1", "date": "يوليو 2014", "type": "intl", "tracks": ["family", "violence"],
+      "phase": "p1",
+      "date": "يوليو 2014",
+      "type": "intl",
+      "tracks": [
+        "family",
+        "violence"
+      ],
       "title": "تقرير الظل إلى لجنة سيداو",
       "actor": "منظمات نسائية سورية بدعم من WILPF",
       "summary": "تقرير ظل شامل أُعدّ بالتشاور مع منظمات وناشطات سوريات، وحضر وفد منهن الحوار مع اللجنة في جنيف خلال مراجعة تقرير سوريا الثاني.",
       "sources": [
-        { "title": "WILPF: CEDAW Review on Syria", "url": "https://www.wilpf.org/?p=11339" },
-        { "title": "تقرير الظل (PeaceWomen)", "url": "https://www.peacewomen.org/assets/file/Resources/NGO/seeking_accountability_and_demanding_change-__a_report_on_womens_human_rights_violations__in_syria_before_and_during_the_conflict.pdf" }
-      ]
+        {
+          "title": "WILPF: CEDAW Review on Syria",
+          "url": "https://www.wilpf.org/?p=11339"
+        },
+        {
+          "title": "تقرير الظل (PeaceWomen)",
+          "url": "https://www.peacewomen.org/assets/file/Resources/NGO/seeking_accountability_and_demanding_change-__a_report_on_womens_human_rights_violations__in_syria_before_and_during_the_conflict.pdf"
+        }
+      ],
+      "actorType": "تحالف منظمات نسائية بدعم منظمة دولية",
+      "orientation": "حقوقي نسوي بمرجعية اتفاقية سيداو؛ والداعم WILPF منظمة نسوية دولية للسلام",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "general",
+      "orientationSource": {
+        "title": "WILPF",
+        "url": "https://www.wilpf.org/?p=11339"
+      }
     },
     {
-      "phase": "p1", "date": "أكتوبر 2014", "type": "official", "tracks": ["family", "custody", "violence"],
+      "phase": "p1",
+      "date": "أكتوبر 2014",
+      "type": "official",
+      "tracks": [
+        "family",
+        "custody",
+        "violence"
+      ],
       "title": "«قانون المرأة» في شمال وشرق سوريا",
       "actor": "هيئة المرأة والمجلس التشريعي في الإدارة الذاتية",
       "summary": "أقرّ مبادئ تمنع تعدد الزوجات وزواج القاصرات وتساوي في الإرث والشهادة. صار اسمه «قانون الأسرة» في حزيران 2021، ثم توقف تطبيقه بعد اتفاق يناير 2026.",
       "sources": [
-        { "title": "نص المبادئ 2014 (Rojava Information Center)", "url": "https://rojavainformationcenter.org/storage/2021/08/2014-Womens-Law-Basic-Principles-and-General-Principles-for-Women.pdf" },
-        { "title": "عنب بلدي: العنف ضد النساء شرقي سوريا", "url": "https://www.enabbaladi.net/691076/" }
-      ]
+        {
+          "title": "نص المبادئ 2014 (Rojava Information Center)",
+          "url": "https://rojavainformationcenter.org/storage/2021/08/2014-Womens-Law-Basic-Principles-and-General-Principles-for-Women.pdf"
+        },
+        {
+          "title": "عنب بلدي: العنف ضد النساء شرقي سوريا",
+          "url": "https://www.enabbaladi.net/691076/"
+        }
+      ],
+      "actorType": "سلطة أمر واقع محلية (الإدارة الذاتية)",
+      "orientation": "الكونفدرالية الديمقراطية وفكر عبد الله أوجلان في تحرير المرأة",
+      "basis": "مصدر يصف الجهة",
+      "stance": "separate",
+      "orientationSource": {
+        "title": "الشرق الأوسط: قانون المرأة ورؤية أوجلان",
+        "url": "https://aawsat.com/node/226766"
+      }
     },
     {
-      "phase": "p1", "date": "فبراير 2016", "type": "intl", "tracks": ["family"],
+      "phase": "p1",
+      "date": "فبراير 2016",
+      "type": "intl",
+      "tracks": [
+        "family"
+      ],
       "title": "المجلس الاستشاري النسائي",
       "actor": "12 ممثلة مستقلة من المجتمع المدني إلى جانب المبعوث الأممي",
       "summary": "أسسه المبعوث دي ميستورا لنقل مطالب السوريات إلى مفاوضات جنيف. لاقى ترحيبًا، كما لاقى انتقادًا من ناشطين رأوا أنه لا يمثّل أغلب النساء.",
       "sources": [
-        { "title": "The New Humanitarian (News Deeply)", "url": "https://newsdeeply.thenewhumanitarian.org/syria/articles/2016/4/20/womens-advisory-board-in-geneva-sparks-controversy" },
-        { "title": "CFR: Syria Case Study", "url": "https://www.cfr.org/womens-participation-in-peace-processes/explore-the-data/syria.html" }
-      ]
+        {
+          "title": "The New Humanitarian (News Deeply)",
+          "url": "https://newsdeeply.thenewhumanitarian.org/syria/articles/2016/4/20/womens-advisory-board-in-geneva-sparks-controversy"
+        },
+        {
+          "title": "CFR: Syria Case Study",
+          "url": "https://www.cfr.org/womens-participation-in-peace-processes/explore-the-data/syria.html"
+        }
+      ],
+      "actorType": "هيئة استشارية أنشأها مبعوث أممي",
+      "orientation": "عضوات مستقلات من خلفيات سياسية متعددة، يعملن عبر الانقسامات السياسية",
+      "basis": "مصدر يصف الجهة",
+      "stance": "general",
+      "orientationSource": {
+        "title": "CFR: Syria Case Study",
+        "url": "https://www.cfr.org/womens-participation-in-peace-processes/explore-the-data/syria.html"
+      }
     },
     {
-      "phase": "p1", "date": "2016", "type": "research", "tracks": ["family", "violence"],
+      "phase": "p1",
+      "date": "2016",
+      "type": "research",
+      "tracks": [
+        "family",
+        "violence"
+      ],
       "title": "تقرير ائتلافي عن العنف ضد النساء يطالب بقانون أسرة مدني",
       "actor": "دولتي، مساواة، رابطة الصحفيات السوريات، الرابطة السورية للمواطنة، نساء الآن، وغيرها (بدعم WILPF)",
       "summary": "رأى التقرير أن قوانين الأحوال الشخصية الطائفية الستة تشرعن العنف، وطالب بقانون أسرة مدني يضمن المساواة ويحمي النساء.",
       "sources": [
-        { "title": "WILPF / PeaceWomen 2016", "url": "https://peacewomen.org/sites/default/files/WILPF_VAW_HC-2016_WEB-ONEPAGE.pdf" }
-      ]
+        {
+          "title": "WILPF / PeaceWomen 2016",
+          "url": "https://peacewomen.org/sites/default/files/WILPF_VAW_HC-2016_WEB-ONEPAGE.pdf"
+        }
+      ],
+      "actorType": "تحالف منظمات مدنية بدعم منظمة دولية",
+      "orientation": "مدني ديمقراطي حقوقي (منظمات تعلن هدف مجتمع ديمقراطي حرّ وعادل)",
+      "basis": "تعريف ذاتي",
+      "stance": "civil",
+      "orientationSource": {
+        "title": "ReliefWeb: Women Now for Development",
+        "url": "https://reliefweb.int/organization/wnd"
+      }
     },
     {
-      "phase": "p1", "date": "2017", "type": "body", "tracks": ["custody"], "verify": true,
+      "phase": "p1",
+      "date": "2017",
+      "type": "body",
+      "tracks": [
+        "custody"
+      ],
+      "verify": true,
       "title": "منظمة «ناجيات سوريات»",
       "actor": "ناجيات من معتقلات النظام (شانلي أورفا)",
       "summary": "منظمة أسستها ناجيات من الاعتقال للمطالبة بالعدالة والمحاسبة. شاركت عام 2022 في ورقة سياسات نسوية مع WILPF ودولتي. لم نعثر بعد على مقترح منشور لها يخص قانون الأحوال الشخصية تحديدًا.",
       "sources": [
-        { "title": "حرية برس: ناجيات من سجون الأسد", "url": "https://horrya.net/archives/127230" },
-        { "title": "WILPF: استعادة المساحات العامة (2022)", "url": "https://www.wilpf.org/wp-content/uploads/2022/02/Reclaiming-Public-Spaces-Syria-3rd-Policy-brief_web.pdf" }
-      ]
+        {
+          "title": "حرية برس: ناجيات من سجون الأسد",
+          "url": "https://horrya.net/archives/127230"
+        },
+        {
+          "title": "WILPF: استعادة المساحات العامة (2022)",
+          "url": "https://www.wilpf.org/wp-content/uploads/2022/02/Reclaiming-Public-Spaces-Syria-3rd-Policy-brief_web.pdf"
+        }
+      ],
+      "actorType": "منظمة ضحايا وناجيات",
+      "orientation": "لا تيار فكري معلن؛ تعرّف نفسها جسمًا للناجيات من الاعتقال يسعى إلى العدالة ومحاسبة الجناة",
+      "basis": "تعريف ذاتي",
+      "stance": "none",
+      "orientationSource": {
+        "title": "حرية برس: ناجيات من سجون الأسد",
+        "url": "https://horrya.net/archives/127230"
+      }
     },
     {
-      "phase": "p1", "date": "2017", "type": "body", "tracks": ["family"],
+      "phase": "p1",
+      "date": "2017",
+      "type": "body",
+      "tracks": [
+        "family"
+      ],
       "title": "مجلس النساء السوريات",
       "actor": "ناشطات نسويات وقيادات مدنية من مناطق مختلفة",
       "summary": "تأسس عام 2017، وتوسّع بعد سقوط النظام إلى دمشق واللاذقية والسويداء وحمص.",
       "sources": [
-        { "title": "Truthdig", "url": "https://www.truthdig.com/articles/syrias-gender-divide-intensifies-equality-in-the-north-patriarchal-pushback-in-the-south/" }
-      ]
+        {
+          "title": "Truthdig",
+          "url": "https://www.truthdig.com/articles/syrias-gender-divide-intensifies-equality-in-the-north-patriarchal-pushback-in-the-south/"
+        }
+      ],
+      "actorType": "شبكة نسوية",
+      "orientation": "نسوي؛ يجمع ناشطات نسويات وقيادات مدنية ومنظمات قاعدية، ولم نجد له وثيقة فكرية منشورة",
+      "basis": "مصدر يصف الجهة",
+      "stance": "general",
+      "orientationSource": {
+        "title": "Truthdig",
+        "url": "https://www.truthdig.com/articles/syrias-gender-divide-intensifies-equality-in-the-north-patriarchal-pushback-in-the-south/"
+      }
     },
     {
-      "phase": "p1", "date": "2017", "type": "campaign", "tracks": ["nationality"],
+      "phase": "p1",
+      "date": "2017",
+      "type": "campaign",
+      "tracks": [
+        "nationality"
+      ],
       "title": "حملة «جنسيتي من حقّن»",
       "actor": "تحالف منظمات وناشطات",
       "summary": "تطالب بتعديل المرسوم 276 لعام 1969 ليكون للأم حق نقل جنسيتها لأبنائها كما للأب، وبحلول فورية بأثر رجعي للمتضررين.",
       "sources": [
-        { "title": "تلفزيون سوريا", "url": "https://www.syria.tv/%D8%AC%D9%86%D8%B3%D9%8A%D8%AA%D9%8A-%D9%85%D9%86-%D8%AD%D9%82%D9%86-%D9%85%D8%B7%D9%84%D8%A8-%D9%82%D8%AF%D9%8A%D9%85-%D9%84%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%AA-%D9%87%D9%84-%D8%AA%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D9%84%D9%87-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A7%D8%9F" }
-      ]
+        {
+          "title": "تلفزيون سوريا",
+          "url": "https://www.syria.tv/%D8%AC%D9%86%D8%B3%D9%8A%D8%AA%D9%8A-%D9%85%D9%86-%D8%AD%D9%82%D9%86-%D9%85%D8%B7%D9%84%D8%A8-%D9%82%D8%AF%D9%8A%D9%85-%D9%84%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%AA-%D9%87%D9%84-%D8%AA%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D9%84%D9%87-%D8%A8%D8%A7%D8%A8%D8%A7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A7%D8%9F"
+        }
+      ],
+      "actorType": "تحالف حملة مناصرة",
+      "orientation": "حقوقي مساواتي، يركّز على المساواة في الجنسية",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "reform"
     },
     {
-      "phase": "p1", "date": "غير مؤرخ", "type": "document", "tracks": ["family"], "verify": true,
+      "phase": "p1",
+      "date": "غير مؤرخ",
+      "type": "document",
+      "tracks": [
+        "family"
+      ],
+      "verify": true,
       "title": "مقترح تعديل القانون مادةً مادة",
       "actor": "شبكة المرأة السورية",
       "summary": "مقترح يعدّل مواد الزواج وغيرها لتنسجم مع الدستور والمادة 16 من سيداو، منها أن ينعقد الزواج بقبول الطرفين معًا. تاريخ نشره يحتاج تحقق.",
       "sources": [
-        { "title": "شبكة المرأة السورية", "url": "https://swnsyria.org/archives/672" }
-      ]
+        {
+          "title": "شبكة المرأة السورية",
+          "url": "https://swnsyria.org/archives/672"
+        }
+      ],
+      "actorType": "شبكة منظمات وشخصيات نسوية",
+      "orientation": "ديمقراطي مدني: تعلن هدف دولة مدنية ديمقراطية ومواطنة متساوية دون تمييز في الجنس أو الدين",
+      "basis": "تعريف ذاتي",
+      "stance": "reform",
+      "orientationSource": {
+        "title": "شبكة المرأة السورية: من نحن",
+        "url": "https://swnsyria.org/?p=5190"
+      }
     },
     {
-      "phase": "p1", "date": "ديسمبر 2018", "type": "research", "tracks": ["family"],
+      "phase": "p1",
+      "date": "ديسمبر 2018",
+      "type": "research",
+      "tracks": [
+        "family"
+      ],
       "title": "ورقة «قوانين الأحوال الشخصية السورية»",
       "actor": "المحامية دعد موسى — مؤسسة فريدريش إيبرت",
       "summary": "قراءة نقدية لتعدد قوانين الأحوال الشخصية وأثرها على النساء، وتوثيق لحركة المطالبة بقانون مدني ومنع تعدد الزوجات.",
       "sources": [
-        { "title": "FES", "url": "https://collections.fes.de/publikationen/id/454193" }
-      ]
+        {
+          "title": "FES",
+          "url": "https://collections.fes.de/publikationen/id/454193"
+        }
+      ],
+      "actorType": "فرد: محامية وباحثة، بنشر مؤسسة ألمانية",
+      "orientation": "حقوقية نسوية، تنطلق من اتفاقيات حقوق الإنسان",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "general"
     },
     {
-      "phase": "p2", "date": "فبراير 2019", "type": "campaign", "tracks": ["family", "custody"],
+      "phase": "p2",
+      "date": "فبراير 2019",
+      "type": "campaign",
+      "tracks": [
+        "family",
+        "custody"
+      ],
       "title": "الرد المدني على القانون 4 لعام 2019",
       "actor": "محاميات ومحامون وناشطات",
       "summary": "انتقدوا إقرار التعديل خلال ثلاثة أيام دون نقاش مجتمعي، وطالبوا بتعديلات حقيقية، منها إلغاء الطلاق بالإرادة المنفردة وتحسين شروط الحضانة.",
       "sources": [
-        { "title": "تجمّع سوريات من أجل الديمقراطية: خطوة غير مكتملة", "url": "http://cswdsy.org/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A-%D8%AE%D8%B7%D9%88%D8%A9-%D8%BA%D9%8A%D8%B1/" },
-        { "title": "بين النص والتطبيق", "url": "https://cswdsy.org/%D8%A7%D9%84%D9%85%D8%B1%D8%A3%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84/" },
-        { "title": "عنب بلدي", "url": "https://www.enabbaladi.net/283556/" }
-      ]
+        {
+          "title": "تجمّع سوريات من أجل الديمقراطية: خطوة غير مكتملة",
+          "url": "http://cswdsy.org/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A-%D8%AE%D8%B7%D9%88%D8%A9-%D8%BA%D9%8A%D8%B1/"
+        },
+        {
+          "title": "بين النص والتطبيق",
+          "url": "https://cswdsy.org/%D8%A7%D9%84%D9%85%D8%B1%D8%A3%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84/"
+        },
+        {
+          "title": "عنب بلدي",
+          "url": "https://www.enabbaladi.net/283556/"
+        }
+      ],
+      "actorType": "محامون وناشطات أفراد",
+      "orientation": "متعدد؛ لا يجمعهم تيار واحد",
+      "basis": "لم نجد مصدرًا",
+      "stance": "reform"
     },
     {
-      "phase": "p3", "date": "أغسطس 2021", "type": "document", "tracks": ["family"],
+      "phase": "p3",
+      "date": "أغسطس 2021",
+      "type": "document",
+      "tracks": [
+        "family"
+      ],
       "title": "وثيقة إعلان مبادئ",
       "actor": "منظمات نسوية ومدنية بتنسيق اللوبي النسوي السوري",
       "summary": "تدعو إلى منظومة دستورية وقانونية حساسة للنوع الاجتماعي على أساس المساواة الكاملة.",
       "sources": [
-        { "title": "اللوبي النسوي السوري", "url": "https://syrianfeministlobby.org/2021/10/23/%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D9%85%D8%A8%D8%A7%D8%AF%D8%A6-%D8%B5%D8%A7%D8%AF%D8%B1%D8%A9-%D8%B9%D9%86-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D9%85%D9%86-%D9%85%D9%86/" }
-      ]
+        {
+          "title": "اللوبي النسوي السوري",
+          "url": "https://syrianfeministlobby.org/2021/10/23/%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D9%85%D8%A8%D8%A7%D8%AF%D8%A6-%D8%B5%D8%A7%D8%AF%D8%B1%D8%A9-%D8%B9%D9%86-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D9%85%D9%86-%D9%85%D9%86/"
+        }
+      ],
+      "actorType": "تحالف منظمات بتنسيق لوبي سياسي",
+      "orientation": "نسوي مدني ديمقراطي: منظومة دستورية حساسة للنوع الاجتماعي تصون الحريات الفردية وحرية الاعتقاد",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "general"
     },
     {
-      "phase": "p3", "date": "2021", "type": "research", "tracks": ["nationality"],
+      "phase": "p3",
+      "date": "2021",
+      "type": "research",
+      "tracks": [
+        "nationality"
+      ],
       "title": "بحث «بشر بلا حقوق»",
       "actor": "المبادرة السورية للقضاء على انعدام الجنسية — فريق ورشة",
       "summary": "بحث في حرمان المرأة السورية من منح جنسيتها لأطفالها وفي انعدام الجنسية.",
       "sources": [
-        { "title": "مؤسسة هينرش بول", "url": "https://lb.boell.org/sites/default/files/2021-11/%D8%A8%D8%B4%D8%B1%20%D8%A8%D9%84%D8%A7%20%D8%AD%D9%82%D9%88%D9%82.pdf" }
-      ]
+        {
+          "title": "مؤسسة هينرش بول",
+          "url": "https://lb.boell.org/sites/default/files/2021-11/%D8%A8%D8%B4%D8%B1%20%D8%A8%D9%84%D8%A7%20%D8%AD%D9%82%D9%88%D9%82.pdf"
+        }
+      ],
+      "actorType": "فريق بحث ومناصرة",
+      "orientation": "حقوقي، يركّز على حق الجنسية وانعدامها",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "reform"
     },
     {
-      "phase": "p3", "date": "نوفمبر – ديسمبر 2022", "type": "document", "tracks": ["family", "custody", "violence"], "highlight": true,
+      "phase": "p3",
+      "date": "نوفمبر – ديسمبر 2022",
+      "type": "document",
+      "tracks": [
+        "family",
+        "custody",
+        "violence"
+      ],
+      "highlight": true,
       "title": "«مبادئ قانون الأسرة الذي نطمح به»",
       "actor": "اللوبي النسوي السوري، بدعم من المبادرة النسوية الأورومتوسطية",
       "summary": "خرجت الوثيقة من ثلاث ورشات، قدّمت فيها رولا بغدادي ورهادة عبدوش عرضًا عن المواد التمييزية. تقترح قانونًا مدنيًا موحدًا، وسن زواج 18 سنة دون استثناء، ومنع تعدد الزوجات، وولاية مشتركة للزوجين، والمساواة في الطلاق والإرث، واقتسام الأموال المكتسبة أثناء الزواج.",
       "sources": [
-        { "title": "نص المبادئ (منظمة مساواة)", "url": "https://musawasyr.org/%D9%85%D8%A8%D8%A7%D8%AF%D9%8A-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A7%D8%B3%D8%B1%D8%A9-%D8%A7%D9%84%D9%84%D9%88%D8%A8%D9%8A-%D8%A7%D9%84%D9%86%D8%B3%D9%88%D9%8A-pdf" },
-        { "title": "اللوبي النسوي السوري", "url": "https://syrianfeministlobby.org/en/2024/03/05/principles-of-family-law-that-we-aspire-to-in-syria-from-a-civil-feminist-perspective-2/" }
-      ]
+        {
+          "title": "نص المبادئ (منظمة مساواة)",
+          "url": "https://musawasyr.org/%D9%85%D8%A8%D8%A7%D8%AF%D9%8A-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A7%D8%B3%D8%B1%D8%A9-%D8%A7%D9%84%D9%84%D9%88%D8%A8%D9%8A-%D8%A7%D9%84%D9%86%D8%B3%D9%88%D9%8A-pdf"
+        },
+        {
+          "title": "اللوبي النسوي السوري",
+          "url": "https://syrianfeministlobby.org/en/2024/03/05/principles-of-family-law-that-we-aspire-to-in-syria-from-a-civil-feminist-perspective-2/"
+        }
+      ],
+      "actorType": "لوبي سياسي نسوي",
+      "orientation": "نسوي مدني: لوبي سياسي مستقل غير حزبي، وتصف الوثيقة منظورها بأنه «مدني نسوي»",
+      "basis": "تعريف ذاتي",
+      "stance": "civil",
+      "orientationSource": {
+        "title": "الائتلاف: تعريف اللوبي النسوي السوري",
+        "url": "https://www.etilaf.org/?p=6502"
+      }
     },
     {
-      "phase": "p3", "date": "2023", "type": "research", "tracks": ["violence"],
+      "phase": "p3",
+      "date": "2023",
+      "type": "research",
+      "tracks": [
+        "violence"
+      ],
       "title": "ورقة سياسات: الحاجة إلى إطار قانوني لمناهضة العنف",
       "actor": "المبادرة النسوية الأورومتوسطية ومركز المواطنة المتساوية",
       "summary": "تطالب بإلغاء المواد التمييزية في قوانين الأحوال الشخصية والعقوبات والجنسية، وبإطار شامل للحماية من العنف.",
       "sources": [
-        { "title": "EFI / ECC 2023", "url": "https://south.euneighbours.eu/wp-content/uploads/2024/01/the-urgent-need-for-a-comprehensive-legal-framework-to-combat-violence-against-women-and-girls-in-syria.pdf" }
-      ]
+        {
+          "title": "EFI / ECC 2023",
+          "url": "https://south.euneighbours.eu/wp-content/uploads/2024/01/the-urgent-need-for-a-comprehensive-legal-framework-to-combat-violence-against-women-and-girls-in-syria.pdf"
+        }
+      ],
+      "actorType": "منظمات حقوقية نسوية",
+      "orientation": "حقوقي نسوي، يركّز على المواطنة المتساوية",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "reform"
     },
     {
-      "phase": "p4", "date": "ديسمبر 2024 – فبراير 2025", "type": "body", "tracks": ["family"],
+      "phase": "p4",
+      "date": "ديسمبر 2024 – فبراير 2025",
+      "type": "body",
+      "tracks": [
+        "family"
+      ],
       "title": "مجلس النساء السوريات في دمشق",
       "actor": "مجلس النساء السوريات وناشطات من شمال وشرق سوريا",
       "summary": "افتتح المجلس مكتبًا في دمشق، ثم عقد ورشة عن الحقوق القانونية للنساء. وأعدّت الحركة النسائية مقترحًا دستوريًا يشمل إصلاح قانون الأحوال الشخصية.",
       "sources": [
-        { "title": "Truthdig", "url": "https://www.truthdig.com/articles/syrias-gender-divide-intensifies-equality-in-the-north-patriarchal-pushback-in-the-south/" }
-      ]
+        {
+          "title": "Truthdig",
+          "url": "https://www.truthdig.com/articles/syrias-gender-divide-intensifies-equality-in-the-north-patriarchal-pushback-in-the-south/"
+        }
+      ],
+      "actorType": "شبكة نسوية",
+      "orientation": "نسوي؛ يجمع ناشطات نسويات وقيادات مدنية ومنظمات قاعدية",
+      "basis": "مصدر يصف الجهة",
+      "stance": "general",
+      "orientationSource": {
+        "title": "Truthdig",
+        "url": "https://www.truthdig.com/articles/syrias-gender-divide-intensifies-equality-in-the-north-patriarchal-pushback-in-the-south/"
+      }
     },
     {
-      "phase": "p4", "date": "أبريل 2025", "type": "document", "tracks": ["family"],
+      "phase": "p4",
+      "date": "أبريل 2025",
+      "type": "document",
+      "tracks": [
+        "family"
+      ],
       "title": "بيان عن الإعلان الدستوري",
       "actor": "الحركة السياسية النسوية السورية",
       "summary": "موقف من الإعلان الدستوري والتشكيل الوزاري الانتقالي، ومن موقع حقوق النساء فيهما.",
       "sources": [
-        { "title": "الحركة السياسية النسوية السورية", "url": "https://syrianwomenpm.org/?p=8833" }
-      ]
+        {
+          "title": "الحركة السياسية النسوية السورية",
+          "url": "https://syrianwomenpm.org/?p=8833"
+        }
+      ],
+      "actorType": "حركة سياسية نسوية",
+      "orientation": "نسوي سياسي: أُسّست 2017 من سياسيات وسياسيين من تشكيلات معارضة ومستقلين، من خلفيات فكرية متنوعة، وتدعو إلى دولة ديمقراطية تعددية",
+      "basis": "تعريف ذاتي",
+      "stance": "general",
+      "orientationSource": {
+        "title": "عنب بلدي: حوار مع لينا وفائي 2020",
+        "url": "https://www.enabbaladi.net/369242/"
+      }
     },
     {
-      "phase": "p4", "date": "مايو – نوفمبر 2025", "type": "campaign", "tracks": ["nationality"],
+      "phase": "p4",
+      "date": "مايو – نوفمبر 2025",
+      "type": "campaign",
+      "tracks": [
+        "nationality"
+      ],
       "title": "«جنسيتي من حقّن» تعود إلى دمشق",
       "actor": "منظمة بهار، منظمة مساواة، وشركاء الحملة",
       "summary": "نقاش مفتوح في مكتب «بهار» بدمشق في 2 أيار 2025، ثم ثلاث ورشات لـ«مساواة» في دمشق والقامشلي وعبر الإنترنت بمشاركة نحو 63 ناشطة وناشطًا.",
       "sources": [
-        { "title": "الجمهورية: أبناء السوريات وبلد أمهاتهم", "url": "https://aljumhuriya.net/ar/2026/11/10/%D8%A3%D8%A8%D9%86%D8%A7%D8%A1%D9%8F-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%AA-%D9%88%D8%A8%D9%84%D8%AF%D9%8F-%D8%A3%D9%85%D9%91%D9%87%D8%A7%D8%AA%D9%87%D9%85/" }
-      ]
+        {
+          "title": "الجمهورية: أبناء السوريات وبلد أمهاتهم",
+          "url": "https://aljumhuriya.net/ar/2026/11/10/%D8%A3%D8%A8%D9%86%D8%A7%D8%A1%D9%8F-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%AA-%D9%88%D8%A8%D9%84%D8%AF%D9%8F-%D8%A3%D9%85%D9%91%D9%87%D8%A7%D8%AA%D9%87%D9%85/"
+        }
+      ],
+      "actorType": "تحالف حملة مناصرة",
+      "orientation": "حقوقي مساواتي، يركّز على المساواة في الجنسية",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "reform"
     },
     {
-      "phase": "p4", "date": "نوفمبر – ديسمبر 2025", "type": "official", "tracks": ["custody"],
+      "phase": "p4",
+      "date": "نوفمبر – ديسمبر 2025",
+      "type": "official",
+      "tracks": [
+        "custody"
+      ],
       "title": "التعميم 17 والاعتراض عليه",
       "actor": "وزارة العدل، والقضاء الشرعي، وحقوقيون",
       "summary": "أعاد التعميم ترتيب الولاية وفق العصبة الذكورية دون الأم، فأثار اعتراضًا واسعًا وطالب حقوقيون بإلغائه. ثم نفى القاضي الشرعي الأول بدمشق إلغاء وصاية الأم.",
       "sources": [
-        { "title": "نون بوست", "url": "https://www.noonpost.com/349203/" },
-        { "title": "القدس العربي", "url": "https://www.alquds.co.uk/%D8%AA%D8%B9%D9%85%D9%8A%D9%85-%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%AF%D9%84-%D9%8A%D8%AD%D8%B1%D9%85-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%AA-%D9%85%D9%86-%D8%A7%D9%84/" },
-        { "title": "سانا", "url": "https://sana.sy/locals/2357817/" }
-      ]
+        {
+          "title": "نون بوست",
+          "url": "https://www.noonpost.com/349203/"
+        },
+        {
+          "title": "القدس العربي",
+          "url": "https://www.alquds.co.uk/%D8%AA%D8%B9%D9%85%D9%8A%D9%85-%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%AF%D9%84-%D9%8A%D8%AD%D8%B1%D9%85-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%AA-%D9%85%D9%86-%D8%A7%D9%84/"
+        },
+        {
+          "title": "سانا",
+          "url": "https://sana.sy/locals/2357817/"
+        }
+      ],
+      "actorType": "جهة رسمية (وزارة العدل في الحكومة الانتقالية)",
+      "orientation": "المرجعية الفقهية: يطبّق ترتيب الولاية الشرعي القائم، والحكومة الانتقالية تعتمد الفقه الإسلامي مصدرًا رئيسيًا للشرعية",
+      "basis": "مصدر يصف الجهة",
+      "stance": "existing",
+      "orientationSource": {
+        "title": "Truthdig",
+        "url": "https://www.truthdig.com/articles/syrias-gender-divide-intensifies-equality-in-the-north-patriarchal-pushback-in-the-south/"
+      }
     },
     {
-      "phase": "p4", "date": "ديسمبر 2025", "type": "intl", "tracks": ["family", "nationality"],
+      "phase": "p4",
+      "date": "ديسمبر 2025",
+      "type": "intl",
+      "tracks": [
+        "family",
+        "nationality"
+      ],
       "title": "إحاطة مريم جلبي أمام مجلس الأمن",
       "actor": "مريم جلبي — مجموعة عمل المنظمات غير الحكومية للمرأة والسلام والأمن",
       "summary": "طالبت بالتزام بإصلاح قوانين الأحوال الشخصية والجنسية التمييزية وعدم إقرار قوانين تمييزية جديدة، وبقانون وطني شامل لمناهضة العنف القائم على النوع الاجتماعي.",
       "sources": [
-        { "title": "NGOWG on WPS", "url": "https://www.womenpeacesecurity.org/resource/un-security-council-briefing-syria-mariam-jalabi/" }
-      ]
+        {
+          "title": "NGOWG on WPS",
+          "url": "https://www.womenpeacesecurity.org/resource/un-security-council-briefing-syria-mariam-jalabi/"
+        }
+      ],
+      "actorType": "فرد: ناشطة سياسية ومن مؤسسات الحركة السياسية النسوية",
+      "orientation": "نسوي سياسي، يدعو إلى دولة ديمقراطية تعددية",
+      "basis": "تعريف ذاتي",
+      "stance": "general",
+      "orientationSource": {
+        "title": "الحركة السياسية النسوية السورية: من نحن",
+        "url": "https://syrianwomenpm.org/abous-us/"
+      }
     },
     {
-      "phase": "p4", "date": "2026", "type": "campaign", "tracks": ["custody"], "highlight": true,
+      "phase": "p4",
+      "date": "2026",
+      "type": "campaign",
+      "tracks": [
+        "custody"
+      ],
+      "highlight": true,
       "title": "مبادرة «أولادي من حقي»",
       "actor": "الناشطة يافا نواف (حلب) وآلاف الأمهات وزوجات المفقودين",
       "summary": "انطلقت على وسائل التواصل بعد التعميم 17، وانضمت إليها آلاف النساء من مختلف المناطق. تطالب مجلس الشعب بتعديل جذري لقانون الأحوال الشخصية في الحضانة والوصاية، ضمن مسار الدستور الجديد.",
       "sources": [
-        { "title": "تلفزيون سوريا (عن DW)", "url": "https://www.syria.tv/%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%AA%D8%B9%D9%85%D9%8A%D9%85-%D8%B1%D9%82%D9%85-17-%D8%B2%D9%88%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D9%82%D9%88%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D9%8A%D9%86-%D9%8A%D8%B7%D8%A7%D9%84%D8%A8%D9%86-%D8%A8%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9-%D8%B9%D8%A7%D8%AC%D9%84%D8%A9" },
-        { "title": "عنب بلدي (شراكة مع DW)", "url": "https://www.enabbaladi.net/803153/" }
-      ]
+        {
+          "title": "تلفزيون سوريا (عن DW)",
+          "url": "https://www.syria.tv/%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%AA%D8%B9%D9%85%D9%8A%D9%85-%D8%B1%D9%82%D9%85-17-%D8%B2%D9%88%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D9%82%D9%88%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D9%8A%D9%86-%D9%8A%D8%B7%D8%A7%D9%84%D8%A8%D9%86-%D8%A8%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9-%D8%B9%D8%A7%D8%AC%D9%84%D8%A9"
+        },
+        {
+          "title": "عنب بلدي (شراكة مع DW)",
+          "url": "https://www.enabbaladi.net/803153/"
+        }
+      ],
+      "actorType": "مبادرة قاعدية على وسائل التواصل",
+      "orientation": "مطلبية غير مؤدلجة بحسب ما نُشر؛ تركّز على حقوق الأمهات وزوجات المفقودين",
+      "basis": "مصدر يصف الجهة",
+      "stance": "reform"
     },
     {
-      "phase": "p4", "date": "2026", "type": "campaign", "tracks": ["family"],
+      "phase": "p4",
+      "date": "2026",
+      "type": "campaign",
+      "tracks": [
+        "family"
+      ],
       "title": "حملة للضمانات الدستورية لحقوق النساء",
       "actor": "التنظيمات النسائية في شمال وشرق سوريا (26 مؤسسة)",
       "summary": "تحرك شارك فيه أكثر من 300 امرأة للمطالبة بدستور يضمن الشراكة المتساوية ويثبّت مكتسبات النساء.",
       "sources": [
-        { "title": "وكالة جن", "url": "https://jinhaagency.com/ar/alywm/hmlt-dwlyt-lnql-qdyt-almrat-mn-atar-almtalb-alhqwqyt-aly-aldmanat-aldstwryt-54412" }
-      ]
+        {
+          "title": "وكالة جن",
+          "url": "https://jinhaagency.com/ar/alywm/hmlt-dwlyt-lnql-qdyt-almrat-mn-atar-almtalb-alhqwqyt-aly-aldmanat-aldstwryt-54412"
+        }
+      ],
+      "actorType": "تحالف تنظيمات نسائية محلية",
+      "orientation": "تنظيمات نسائية في مناطق الإدارة الذاتية، حيث تقوم الحركة النسائية على الكونفدرالية الديمقراطية",
+      "basis": "مصدر يصف الجهة",
+      "stance": "general",
+      "orientationSource": {
+        "title": "Wikipedia: Kongra Star",
+        "url": "https://en.wikipedia.org/wiki/Kongra_Star"
+      }
     },
     {
-      "phase": "p4", "date": "مارس 2026", "type": "research", "tracks": ["nationality"],
+      "phase": "p4",
+      "date": "مارس 2026",
+      "type": "research",
+      "tracks": [
+        "nationality"
+      ],
       "title": "مؤتمر «ثغرات قانون الجنسية» في جامعة دمشق",
       "actor": "شركاء الاستعراض الدوري الشامل",
       "summary": "مؤتمر عن ثغرات قانون الجنسية، أُدرج ملفه ضمن أجندة العدالة الانتقالية.",
       "sources": [
-        { "title": "Institute on Statelessness and Inclusion — UPR", "url": "https://files.institutesi.org/UPR_54_Syria.pdf" }
-      ]
+        {
+          "title": "Institute on Statelessness and Inclusion — UPR",
+          "url": "https://files.institutesi.org/UPR_54_Syria.pdf"
+        }
+      ],
+      "actorType": "مؤتمر أكاديمي وحقوقي",
+      "orientation": "حقوقي",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "reform"
     },
     {
-      "phase": "p4", "date": "13 أبريل 2026", "type": "body", "tracks": ["family"],
+      "phase": "p4",
+      "date": "13 أبريل 2026",
+      "type": "body",
+      "tracks": [
+        "family"
+      ],
       "title": "منصة «المنظمات التي تقودها النساء»",
       "actor": "منظمات سورية بحضور جهات حكومية ووكالات أممية",
       "summary": "أُطلقت في دمشق بعد ورش حوارية في المحافظات.",
       "sources": [
-        { "title": "صحيفة الثورة", "url": "https://thawra.sy/local/%D8%A8%D9%8A%D9%86-%D8%AE%D8%A8%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D9%88%D8%A8%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%81%D9%8A-%D9%85%D9%86%D8%B5%D8%A9-%D9%86%D8%B3%D8%A7%D8%A6/" }
-      ]
+        {
+          "title": "صحيفة الثورة",
+          "url": "https://thawra.sy/local/%D8%A8%D9%8A%D9%86-%D8%AE%D8%A8%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D9%88%D8%A8%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%81%D9%8A-%D9%85%D9%86%D8%B5%D8%A9-%D9%86%D8%B3%D8%A7%D8%A6/"
+        }
+      ],
+      "actorType": "منصة منظمات بحضور حكومي وأممي",
+      "orientation": "متعدد؛ إطار تنظيمي لا فكري",
+      "basis": "لم نجد مصدرًا",
+      "stance": "none"
     },
     {
-      "phase": "p4", "date": "7 أغسطس 2026", "type": "official", "tracks": ["violence"],
+      "phase": "p4",
+      "date": "7 أغسطس 2026",
+      "type": "official",
+      "tracks": [
+        "violence"
+      ],
       "title": "مسودة قانون العنف الأسري بمشاركة المنظمات",
       "actor": "لجنة من وزارات الشؤون الاجتماعية والداخلية والعدل والأوقاف ومنظمات غير حكومية",
       "summary": "بدأ العمل في أكتوبر 2025، وأُعلن إنجاز المسودة تمهيدًا لإحالتها إلى مجلس الشعب. هي أول تجربة شراكة تشريعية فعلية مع المنظمات.",
       "sources": [
-        { "title": "العربي الجديد", "url": "https://www.alaraby.co.uk/society/%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D8%A5%D9%86%D8%AC%D8%A7%D8%B2-%D9%85%D8%B3%D9%88%D8%AF%D8%A9-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B9%D9%86%D9%81-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D9%8A" }
-      ]
+        {
+          "title": "العربي الجديد",
+          "url": "https://www.alaraby.co.uk/society/%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D8%A5%D9%86%D8%AC%D8%A7%D8%B2-%D9%85%D8%B3%D9%88%D8%AF%D8%A9-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B9%D9%86%D9%81-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D9%8A"
+        }
+      ],
+      "actorType": "جهة رسمية بمشاركة منظمات",
+      "orientation": "ضمن القوانين القائمة مع «مراعاة خصوصية المجتمع السوري» بحسب الوزارة",
+      "basis": "مصدر يصف الجهة",
+      "stance": "existing",
+      "orientationSource": {
+        "title": "العربي الجديد: مسودة قانون العنف الأسري",
+        "url": "https://www.alaraby.co.uk/society/%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D8%A5%D9%86%D8%AC%D8%A7%D8%B2-%D9%85%D8%B3%D9%88%D8%AF%D8%A9-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B9%D9%86%D9%81-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D9%8A"
+      }
     },
     {
-      "phase": "p4", "date": "أغسطس 2026", "type": "intl", "tracks": ["family", "nationality", "violence"],
+      "phase": "p4",
+      "date": "أغسطس 2026",
+      "type": "intl",
+      "tracks": [
+        "family",
+        "nationality",
+        "violence"
+      ],
       "title": "إحاطة رولا ركبي أمام مجلس الأمن",
       "actor": "رولا ركبي",
       "summary": "دعت إلى إصلاح قانوني الجنسية والأحوال الشخصية، وحماية أقوى من العنف، ورفع تحفظات سوريا على سيداو.",
       "sources": [
-        { "title": "نص الإحاطة", "url": "https://www.womenpeacesecurity.org/wp-content/uploads/UNSC_Briefing_Syria_Roukbi_08-2026_EN.pdf" },
-        { "title": "Security Council Report", "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-10/syria-96.php" }
-      ]
+        {
+          "title": "نص الإحاطة",
+          "url": "https://www.womenpeacesecurity.org/wp-content/uploads/UNSC_Briefing_Syria_Roukbi_08-2026_EN.pdf"
+        },
+        {
+          "title": "Security Council Report",
+          "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-10/syria-96.php"
+        }
+      ],
+      "actorType": "فرد: ناشطة حقوقية",
+      "orientation": "حقوقي نسوي بمرجعية سيداو",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "general"
     },
     {
-      "phase": "p4", "date": "أغسطس 2026", "type": "document", "tracks": ["family", "violence"],
+      "phase": "p4",
+      "date": "أغسطس 2026",
+      "type": "document",
+      "tracks": [
+        "family",
+        "violence"
+      ],
       "title": "ورقة موقف عن أوضاع النساء",
       "actor": "اللوبي النسوي السوري",
       "summary": "تطالب برفع التحفظات على سيداو، وتشريع للحماية من العنف الأسري، وتبنّي قانون أسرة مدني حديث.",
       "sources": [
-        { "title": "اللوبي النسوي السوري (PDF)", "url": "https://syrianfeministlobby.org/wp-content/uploads/2026/08/Position-Paper.pdf" }
-      ]
+        {
+          "title": "اللوبي النسوي السوري (PDF)",
+          "url": "https://syrianfeministlobby.org/wp-content/uploads/2026/08/Position-Paper.pdf"
+        }
+      ],
+      "actorType": "لوبي سياسي نسوي",
+      "orientation": "نسوي مدني، لوبي سياسي مستقل غير حزبي",
+      "basis": "تعريف ذاتي",
+      "stance": "civil",
+      "orientationSource": {
+        "title": "الائتلاف: تعريف اللوبي النسوي السوري",
+        "url": "https://www.etilaf.org/?p=6502"
+      }
     },
     {
-      "phase": "p4", "date": "2026", "type": "intl", "tracks": ["family", "nationality"],
+      "phase": "p4",
+      "date": "2026",
+      "type": "intl",
+      "tracks": [
+        "family",
+        "nationality"
+      ],
       "title": "تقارير مشتركة إلى الاستعراض الدوري الشامل",
       "actor": "تحالفات منظمات سورية وإقليمية",
       "summary": "توصي بإلغاء المواد التمييزية في قوانين الأحوال الشخصية والجنسية والعقوبات.",
       "sources": [
-        { "title": "ANND", "url": "https://annd.org/en/publications/details/syria-upr-joint-civil-society-submission" },
-        { "title": "ISI", "url": "https://files.institutesi.org/UPR_54_Syria.pdf" }
-      ]
+        {
+          "title": "ANND",
+          "url": "https://annd.org/en/publications/details/syria-upr-joint-civil-society-submission"
+        },
+        {
+          "title": "ISI",
+          "url": "https://files.institutesi.org/UPR_54_Syria.pdf"
+        }
+      ],
+      "actorType": "تحالفات منظمات حقوقية",
+      "orientation": "حقوقي بمرجعية القانون الدولي لحقوق الإنسان",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "reform"
     },
     {
-      "phase": "p4", "date": "سبتمبر 2026", "type": "document", "tracks": ["nationality"],
+      "phase": "p4",
+      "date": "سبتمبر 2026",
+      "type": "document",
+      "tracks": [
+        "nationality"
+      ],
       "title": "بيان «تعديل مرسوم الجنسية مصلحة وطنية واستحقاق دستوري»",
       "actor": "حملة «جنسيتي من حقّن»",
       "summary": "يطالب بتعديل المرسوم 276 لعام 1969 بما يضمن المساواة الكاملة في نقل الجنسية.",
       "sources": [
-        { "title": "سوريون من أجل الحقيقة والعدالة", "url": "https://stj-sy.org/wp-content/uploads/2026/09/تعديل-مرسوم-الجنسية-السورية.-مصلحة-وطنية-واستحقاق-دستوري.pdf" }
-      ]
+        {
+          "title": "سوريون من أجل الحقيقة والعدالة",
+          "url": "https://stj-sy.org/wp-content/uploads/2026/09/تعديل-مرسوم-الجنسية-السورية.-مصلحة-وطنية-واستحقاق-دستوري.pdf"
+        }
+      ],
+      "actorType": "تحالف حملة مناصرة",
+      "orientation": "حقوقي مساواتي، يركّز على المساواة في الجنسية",
+      "basis": "من عمل الجهة نفسه",
+      "stance": "reform"
     },
     {
-      "phase": "p4", "date": "4 – 7 نوفمبر 2026", "type": "official", "tracks": ["nationality"], "highlight": true,
+      "phase": "p4",
+      "date": "4 – 7 نوفمبر 2026",
+      "type": "official",
+      "tracks": [
+        "nationality"
+      ],
+      "highlight": true,
       "title": "إعلان هند قبوات عن مقترح جنسية أبناء السوريات",
       "actor": "وزارة الشؤون الاجتماعية والعمل",
       "summary": "أعلنت الوزيرة في جنيف أن المقترح وصل إلى مرحلة الإقرار، بعد دراسته في لجنة شُكّلت بالقرار 556 في 29 نيسان 2026. شروطه: زواج رسمي مسجّل، وأم سورية بالأصل لا بالتجنّس. بعد ثلاثة أيام قال النائب نوار نجمة إن المجلس لم يتسلّم أي مشروع. ورأت ناشطات أن الشروط مقيّدة، وأن التعديل يحتاج أثرًا رجعيًا وإصلاحًا موازيًا لقانون الأحوال الشخصية.",
       "sources": [
-        { "title": "عنب بلدي", "url": "https://english.enabbaladi.net/archives/2026/11/syrian-minister-proposal-would-let-mothers-pass-on-citizenship/" },
-        { "title": "الجزيرة نت", "url": "https://www.aljazeera.net/politics/2026/11/11/%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%A3%D9%85-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D8%B3%D8%AC%D8%A7%D9%84" },
-        { "title": "شريكة ولكن", "url": "https://www.sharikawalaken.media/2026/11/05/%D8%A5%D8%B5%D9%84%D8%A7%D8%AD-%D9%85%D8%B1%D8%AA%D9%82%D8%A8-%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%88%D8%B1/" },
-        { "title": "رصيف22", "url": "https://raseef22.net/article/1102674-%D9%84%D8%A7-%D9%86%D8%AD%D8%AA%D8%A7%D8%AC-%D8%A5%D9%84%D9%89-%D8%AD%D8%B1%D8%A8-%D9%84%D9%8A%D8%AD%D8%B5%D9%84-%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D8%AC%D9%86%D8%B3%D9%8A%D8%A9-%D8%A3%D9%85%D9%87%D8%A7%D8%AA%D9%87%D9%85" }
-      ]
+        {
+          "title": "عنب بلدي",
+          "url": "https://english.enabbaladi.net/archives/2026/11/syrian-minister-proposal-would-let-mothers-pass-on-citizenship/"
+        },
+        {
+          "title": "الجزيرة نت",
+          "url": "https://www.aljazeera.net/politics/2026/11/11/%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%A3%D9%85-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D8%B3%D8%AC%D8%A7%D9%84"
+        },
+        {
+          "title": "شريكة ولكن",
+          "url": "https://www.sharikawalaken.media/2026/11/05/%D8%A5%D8%B5%D9%84%D8%A7%D8%AD-%D9%85%D8%B1%D8%AA%D9%82%D8%A8-%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D8%A9-%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%88%D8%B1/"
+        },
+        {
+          "title": "رصيف22",
+          "url": "https://raseef22.net/article/1102674-%D9%84%D8%A7-%D9%86%D8%AD%D8%AA%D8%A7%D8%AC-%D8%A5%D9%84%D9%89-%D8%AD%D8%B1%D8%A8-%D9%84%D9%8A%D8%AD%D8%B5%D9%84-%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D8%AC%D9%86%D8%B3%D9%8A%D8%A9-%D8%A3%D9%85%D9%87%D8%A7%D8%AA%D9%87%D9%85"
+        }
+      ],
+      "actorType": "جهة رسمية (وزارة الشؤون الاجتماعية والعمل)",
+      "orientation": "حكومة انتقالية؛ يأتي المقترح بشروط مقيّدة بعد دراسته في لجنة رسمية ضمّت وزارة الأوقاف",
+      "basis": "مصدر يصف الجهة",
+      "stance": "existing"
     }
   ],
   "takeaways": [
-    { "title": "مساران في الخطاب", "text": "مسار يطالب بقانون أسرة مدني موحّد، كما في مبادئ اللوبي النسوي 2022. ومسار يطالب بإصلاح تدريجي داخل الإطار القائم، كما في مقترح شبكة المرأة السورية مادةً مادة. ولم يتفقا بعد على مسودة مشتركة." },
-    { "title": "الفجوة الأوضح", "text": "لم نعثر حتى اليوم على مشروع قانون أحوال شخصية قدّمه المجتمع المدني رسميًا إلى مجلس الشعب الانتقالي. المبادئ مكتوبة، لكنها لم تتحول إلى نص تشريعي." },
-    { "title": "ما الأقرب إلى نتيجة", "text": "ملفان مجاوران: الجنسية، التي وصل مقترحها الحكومي إلى مرحلة الإقرار ولم يصل إلى المجلس بعد. والعنف الأسري، الذي شاركت المنظمات في صياغة مسودته." },
-    { "title": "الولاية تحرّك الشارع", "text": "أطلق التعميم 17 تحركًا قاعديًا واسعًا، أبرزه مبادرة «أولادي من حقي»، وكانت زوجات المفقودين في قلبه." }
-  ]
+    {
+      "title": "مساران في الخطاب",
+      "text": "مسار يطالب بقانون أسرة مدني موحّد، كما في مبادئ اللوبي النسوي 2022. ومسار يطالب بإصلاح تدريجي داخل الإطار القائم، كما في مقترح شبكة المرأة السورية مادةً مادة. ولم يتفقا بعد على مسودة مشتركة."
+    },
+    {
+      "title": "الفجوة الأوضح",
+      "text": "لم نعثر حتى اليوم على مشروع قانون أحوال شخصية قدّمه المجتمع المدني رسميًا إلى مجلس الشعب الانتقالي. المبادئ مكتوبة، لكنها لم تتحول إلى نص تشريعي."
+    },
+    {
+      "title": "ما الأقرب إلى نتيجة",
+      "text": "ملفان مجاوران: الجنسية، التي وصل مقترحها الحكومي إلى مرحلة الإقرار ولم يصل إلى المجلس بعد. والعنف الأسري، الذي شاركت المنظمات في صياغة مسودته."
+    },
+    {
+      "title": "الولاية تحرّك الشارع",
+      "text": "أطلق التعميم 17 تحركًا قاعديًا واسعًا، أبرزه مبادرة «أولادي من حقي»، وكانت زوجات المفقودين في قلبه."
+    }
+  ],
+  "stances": {
+    "civil": {
+      "label": "قانون أسرة مدني موحّد",
+      "desc": "استبدال قوانين الطوائف بقانون مدني واحد للجميع"
+    },
+    "reform": {
+      "label": "تعديل مواد محددة",
+      "desc": "تعديل مواد تمييزية بعينها في القانون القائم أو في قانون الجنسية"
+    },
+    "general": {
+      "label": "مطالبة عامة بالإصلاح",
+      "desc": "مطالبة بإصلاح القانون أو بالمساواة دون مقترح نصّي منشور"
+    },
+    "separate": {
+      "label": "قانون محلي مستقل",
+      "desc": "تطبيق قانون أسرة خاص بمنطقة خارج القانون العام"
+    },
+    "existing": {
+      "label": "ضمن الإطار القائم",
+      "desc": "إجراء رسمي داخل الإطار التشريعي القائم ومرجعيته الفقهية"
+    },
+    "none": {
+      "label": "لا موقف معلن",
+      "desc": "لم نجد للجهة موقفًا منشورًا من قانون الأسرة"
+    }
+  },
+  "method": "نصف كل جهة بثلاثة أمور. أولها تصنيفها: منظمة، أو تحالف، أو جهة رسمية، أو فرد، أو مبادرة قاعدية. وثانيها تيارها أو مرجعيتها، ونعتمد فيه أولًا تعريف الجهة لنفسها، ثم مصدرًا موثوقًا يصفها، ونذكر في كل بطاقة على أيّهما اعتمدنا. وثالثها موقفها المعلن من قانون الأسرة. وحيث لم نجد مصدرًا كتبنا «غير معلن» ولم نخمّن. ووصف التيار هنا وصف لا حكم، وتستطيع كل جهة تصحيحه عبر النموذج في أسفل الصفحة."
 }
