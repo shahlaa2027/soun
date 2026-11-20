@@ -3,7 +3,7 @@
 // type "subscribe" = mailing list sign-up: one row per address (no duplicates), exported from
 // /api/admin/subscribers until a mailing service is chosen.
 
-const TYPES = new Set(['contact', 'review', 'registration', 'subscribe']);
+const TYPES = new Set(['contact', 'review', 'registration', 'subscribe', 'initiative']);
 const MAX_FIELD = 5000;      // chars per field
 const MAX_BODY = 20000;      // bytes per request
 const RATE_PER_HOUR = 10;    // submissions per IP per hour
@@ -21,7 +21,7 @@ async function sha256(s) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function submit(request, env) {
+async function submit(request, env, ctx) {
   if (request.method !== 'POST') return json({ message: 'Method not allowed' }, 405);
 
   const origin = request.headers.get('origin');
@@ -83,6 +83,14 @@ async function submit(request, env) {
     .bind(type, pagePath, name, email, JSON.stringify(data), ipHash, country)
     .run();
 
+  // Contributions to the civic-initiatives page are also emailed to the campaign inbox.
+  if (type === 'initiative') {
+    const isCi = pagePath === '/ci' && name === 'CI smoke test';
+    if (!isCi) ctx.waitUntil(notifyInitiative(env, request, { id: res.meta.last_row_id, name, email, data, country }));
+    else await env.DB.prepare('DELETE FROM submissions WHERE id = ?').bind(res.meta.last_row_id).run();
+    return json({ ok: true, message: 'وصلت مساهمتك إلى فريق صون. سنراجعها ونضيفها إلى الصفحة بعد التحقق منها. شكرًا لك.' });
+  }
+
   // Session registration can also opt in to the mailing list.
   if (type === 'registration' && data.newsletter && email) {
     await addSubscriber(env, { email, name, page: pagePath, source: 'registration', ipHash, country });
@@ -97,6 +105,41 @@ async function submit(request, env) {
 }
 
 /** Adds an address to the mailing list. Returns the new row id, or 0 if it was already there. */
+// ---------------------------------------------------------------------------
+// Email for "initiative" submissions. The campaign mailbox is on Google Workspace (MX → Google),
+// so the Worker cannot send mail itself without moving MX to Cloudflare Email Routing. Instead it
+// posts to a Google Apps Script web app owned by the campaign account (scripts/mailer.gs), which
+// sends the message with MailApp. Off until the MAIL_WEBHOOK_URL and MAIL_WEBHOOK_SECRET secrets
+// are set; the submission is stored in D1 either way (see /api/admin/initiatives).
+// ---------------------------------------------------------------------------
+async function notifyInitiative(env, request, { id, name, email, data, country }) {
+  if (!env.MAIL_WEBHOOK_URL || !env.MAIL_WEBHOOK_SECRET) { console.log('initiative', id, 'saved; mail webhook not configured'); return; }
+  const host = new URL(request.url).host;
+  const L = { kind: 'نوع المساهمة', title: 'المبادرة', actor: 'الجهة', date: 'التاريخ', track: 'المحور', itemType: 'النوع', description: 'الوصف أو التصحيح', source: 'رابط المصدر' };
+  const lines = [
+    `مساهمة جديدة لصفحة المبادرات المدنية (#${id})`,
+    `البيئة: ${host}`,
+    '',
+    ...Object.entries(L).filter(([k]) => data[k]).map(([k, label]) => `${label}: ${data[k]}`),
+    '',
+    `المرسل: ${name || '—'} <${email || '—'}>`,
+    `البلد: ${country || '—'}`,
+  ];
+  try {
+    const r = await fetch(env.MAIL_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        secret: env.MAIL_WEBHOOK_SECRET,
+        subject: `[صون] مساهمة: ${String(data.title || '').slice(0, 120)}`,
+        text: lines.join('\n'),
+        replyTo: email || '',
+      }),
+    });
+    if (!r.ok) console.error('mail webhook', r.status, await r.text());
+  } catch (e) { console.error('mail webhook', e); }
+}
+
 async function addSubscriber(env, { email, name, page, source, ipHash, country }) {
   const addr = email.toLowerCase();
   const seen = await env.DB.prepare("SELECT id FROM submissions WHERE type = 'subscribe' AND email = ? LIMIT 1").bind(addr).first();
@@ -203,7 +246,7 @@ async function review(request, env) {
 
 // ---------------------------------------------------------------------------
 // Team-only view of report reviews: /api/admin/reviews?token=…  and
-// /api/admin/file/<submission id>?token=…  and /api/admin/registrations?token=…  and /api/admin/subscribers?token=… . Off unless the ADMIN_TOKEN secret is set.
+// /api/admin/file/<submission id>?token=…  and /api/admin/registrations?token=…  and /api/admin/initiatives?token=…  and /api/admin/subscribers?token=… . Off unless the ADMIN_TOKEN secret is set.
 // ---------------------------------------------------------------------------
 function tokenOk(url, env) {
   const t = url.searchParams.get('token') || '';
@@ -238,6 +281,16 @@ async function admin(url, env) {
       return `<tr><td>${r.id}</td><td>${escH(r.created_at)}</td><td>${escH(r.name)}<br><small>${escH(r.email)}</small></td><td>${escH(d.org)}<br><small>${escH(d.role)}</small></td><td dir="ltr">${escH(d.phone)}<br>${escH(d.telegram)}</td><td>${escH(d.kind)} ${escH(d.section)}</td><td style="white-space:pre-wrap;max-width:32rem">${escH(d.comment || d.text)}</td><td>${f}</td></tr>`;
     }).join('');
     const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>مراجعات التقرير — صون</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:24px;color:#1C1D3F}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:start}th{background:#2E3191;color:#fff}small{color:#666}</style><h1>مراجعات التقرير الأول (${rows.results.length})</h1><table><tr><th>#</th><th>التاريخ</th><th>الاسم والبريد</th><th>الجهة والصفة</th><th>الجوال وتيليجرام</th><th>النوع والقسم</th><th>التعليق</th><th>الملف</th></tr>${tr}</table></html>`;
+    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  }
+  if (url.pathname === '/api/admin/initiatives') {
+    const rows = await env.DB.prepare("SELECT id, created_at, name, email, data, country FROM submissions WHERE type = 'initiative' ORDER BY id DESC LIMIT 1000").all();
+    const tr = rows.results.map((r) => {
+      let d = {}; try { d = JSON.parse(r.data); } catch {}
+      const src = d.source && /^https?:\/\//i.test(d.source) ? `<a href="${escH(d.source)}" rel="noopener noreferrer" target="_blank" dir="ltr">${escH(d.source)}</a>` : escH(d.source);
+      return `<tr><td>${r.id}</td><td>${escH(r.created_at)}</td><td>${escH(d.kind)}</td><td><b>${escH(d.title)}</b><br><small>${escH(d.actor)} · ${escH(d.date)}</small></td><td>${escH(d.track)}<br><small>${escH(d.itemType)}</small></td><td style="white-space:pre-wrap;max-width:32rem">${escH(d.description)}</td><td>${src}</td><td>${escH(r.name)}<br><small>${escH(r.email)}</small></td></tr>`;
+    }).join('');
+    const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>مساهمات صفحة المبادرات — صون</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:24px;color:#1C1D3F}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:start}th{background:#2E3191;color:#fff}small{color:#666}a{color:#2E3191;word-break:break-all}</style><h1>مساهمات صفحة المبادرات المدنية (${rows.results.length})</h1><table><tr><th>#</th><th>التاريخ</th><th>النوع</th><th>المبادرة</th><th>المحور</th><th>الوصف</th><th>المصدر</th><th>المرسل</th></tr>${tr}</table></html>`;
     return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   }
   if (url.pathname === '/api/admin/subscribers') {
@@ -280,10 +333,10 @@ async function admin(url, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/submit') {
-      try { return await submit(request, env); }
+      try { return await submit(request, env, ctx); }
       catch (e) { console.error(e); return json({ message: 'تعذّر الإرسال. حاول مجددًا بعد قليل.' }, 500); }
     }
     if (url.pathname === '/api/review') {

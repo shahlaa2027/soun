@@ -1,0 +1,87 @@
+/* صفحة المبادرات المدنية — تُحمّل بعد main.css */
+
+.ci-hero .wrap{grid-template-columns:1fr}
+.ci-hero p{max-width:68ch}
+.ci-stats{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;list-style:none;padding:0;margin:2rem 0 1.25rem}
+.ci-stats li{display:grid}
+.ci-stats b{font-family:var(--f-head);font-size:clamp(2.2rem,1.6rem + 2vw,3.2rem);font-weight:800;line-height:1.1;color:#fff}
+.ci-stats span{font-size:.95rem;color:rgba(255,255,255,.78)}
+.ci-hero .ci-updated{font-size:.92rem;color:rgba(255,255,255,.7)}
+.ci-updated a{color:#fff}
+
+/* الشريط الزمني المكثف */
+.ci-overview{padding-block:clamp(3rem,2rem + 3vw,5rem)}
+.ci-strip{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:.25rem;align-items:end;border-bottom:2px solid var(--line);padding-bottom:.5rem}
+.ci-strip__col{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-decoration:none;color:var(--ink);border-radius:var(--r-sm);padding:.4rem 0;transition:background-color .15s}
+.ci-strip__col:not(.is-empty):hover{background:var(--blue-08)}
+.ci-strip__col.is-empty{pointer-events:none;opacity:.45}
+.ci-strip__dots{display:flex;flex-direction:column-reverse;gap:4px;align-items:center;min-height:calc(var(--h) * 18px)}
+.ci-strip__dots i{display:block;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.ci-strip__y{font-size:.78rem;font-weight:500;color:var(--ink-soft);writing-mode:vertical-rl;transform:rotate(180deg)}
+.ci-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;padding:0;margin:1.25rem 0 0;font-size:.95rem}
+.ci-legend li{display:flex;align-items:center;gap:.45rem}
+.ci-legend i{width:12px;height:12px;border-radius:50%}
+.ci-legend small{color:var(--ink-soft)}
+
+/* شريط التصفية */
+.ci-filters{position:sticky;top:84px;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.ci-filters .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;padding-block:.8rem}
+.ci-filters__group{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.ci-filters__label{font-size:.88rem;font-weight:500;color:var(--ink-soft);margin-inline-end:.25rem}
+.ci-chip{--c:var(--blue);display:inline-flex;align-items:center;gap:.45em;font:500 .92rem/1 var(--f-body);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.55em 1em;cursor:pointer;transition:all .15s}
+.ci-chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ci-chip:hover{border-color:var(--c)}
+.ci-chip.is-on{background:var(--c);border-color:var(--c);color:#fff}
+.ci-chip.is-on i{background:#fff}
+.ci-chip:focus-visible,#ci-type:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+#ci-type{font:inherit;font-size:.92rem;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.45em 1em}
+.ci-count{font-size:.88rem;color:var(--ink-soft)}
+
+/* المراحل والبطاقات */
+.ci-phase{padding-block:clamp(3rem,2rem + 3vw,5rem) 0}
+.ci-phase:last-of-type{padding-bottom:clamp(3rem,2rem + 3vw,5rem)}
+.ci-phase__head{display:grid;grid-template-columns:auto 1fr;gap:1rem 1.75rem;align-items:center;margin-bottom:2rem}
+.ci-phase__years{font-family:var(--f-head);font-weight:800;font-size:clamp(1.15rem,.9rem + 1vw,1.6rem);color:#fff;background:var(--grad);border-radius:999px;padding:.55em 1.2em;white-space:nowrap}
+.ci-phase__head h2{font-size:var(--t-2);margin:0 0 .2em}
+.ci-phase__head p{margin:0;color:var(--ink-soft);max-width:65ch}
+.ci-list{list-style:none;margin:0;padding:0 1.75rem 0 0;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.ci-list::before{content:"";position:absolute;inset-block:0;inset-inline-start:.45rem;width:3px;border-radius:3px;background:linear-gradient(var(--blue-20),var(--blue-08))}
+.ci-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:1.25rem 1.35rem 1rem;display:flex;flex-direction:column;gap:.5rem;scroll-margin-top:170px;transition:box-shadow .2s,border-color .2s}
+.ci-card:hover{border-color:var(--blue-20);box-shadow:0 14px 34px -22px rgba(46,49,145,.5)}
+.ci-card.is-highlight{border-color:var(--pink);box-shadow:inset 4px 0 0 var(--pink)}
+.ci-card.is-verify{background:repeating-linear-gradient(135deg,#fff 0 14px,#FBFBFE 14px 28px)}
+.ci-card__meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.ci-card time{font-weight:500;color:var(--blue);font-size:.95rem}
+.ci-type{font-size:.8rem;color:var(--ink-soft);background:var(--blue-08);border-radius:999px;padding:.25em .8em}
+.ci-card h3{font-size:1.2rem;line-height:1.5;margin:0}
+.ci-card__actor{margin:0;font-size:.9rem;color:var(--purple);font-weight:500}
+.ci-card p{margin:0;line-height:1.85}
+.ci-card__foot{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.4rem}
+.ci-tags{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:0;padding:0}
+.ci-tags li{--c:var(--blue);font-size:.78rem;font-weight:500;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:.2em .75em}
+.ci-flag{font-size:.78rem;font-weight:500;color:#8A5A00;background:#FFF4D6;border-radius:999px;padding:.25em .8em}
+.ci-src{border-top:1px dashed var(--line);padding-top:.5rem;font-size:.9rem}
+.ci-src summary{cursor:pointer;color:var(--blue);font-weight:500}
+.ci-src ul{margin:.5rem 0 0;padding-inline-start:1.1rem;display:grid;gap:.3rem}
+.ci-src a{color:var(--ink)}
+.ci-src small{color:var(--ink-soft)}
+.ci-empty{padding-block:3rem;text-align:center;color:var(--ink-soft)}
+
+/* القراءة */
+.ci-takes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.ci-take{background:#fff;border-radius:var(--r-md);padding:1.5rem;border:1px solid var(--line);position:relative}
+.ci-take__n{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--blue);color:#fff;font-weight:500;margin-bottom:.75rem}
+.ci-take h3{margin:0 0 .4em}
+.ci-take p{margin:0;line-height:1.85;color:var(--ink-soft)}
+
+/* النموذج */
+.ci-howto{padding-inline-start:1.1rem;display:grid;gap:.5rem;color:var(--ink-soft)}
+
+@media (max-width:860px){
+  .ci-list,.ci-takes{grid-template-columns:1fr}
+  .ci-strip{grid-template-columns:repeat(9,minmax(0,1fr));row-gap:1rem}
+  .ci-phase__head{grid-template-columns:1fr}
+  .ci-phase__years{justify-self:start}
+  .ci-filters{position:static}
+}
+@media print{.ci-filters,#ci-add{display:none}.ci-src{display:block}}

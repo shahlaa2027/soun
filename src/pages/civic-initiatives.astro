@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/initiatives.json';
+
+type Item = (typeof data.items)[number] & { verify?: boolean; highlight?: boolean };
+const items = data.items as Item[];
+const tracks = data.tracks as Record<string, { label: string; color: string }>;
+const types = data.types as Record<string, string>;
+
+// Year of each item (first 4-digit number in its date); undated items stay off the overview strip.
+const yearOf = (d: string) => { const m = d.match(/\d{4}/); return m ? +m[0] : null; };
+const years: number[] = [];
+for (let y = 2009; y <= 2026; y++) years.push(y);
+const perYear = years.map((y) => ({ y, list: items.filter((i) => yearOf(i.date) === y) }));
+const maxN = Math.max(...perYear.map((p) => p.list.length));
+const actors = new Set(items.map((i) => i.actor)).size;
+const trackCount = (k: string) => items.filter((i) => i.tracks.includes(k)).length;
+const MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'];
+const [uy, um, ud] = data.updated.split('-').map(Number);
+const updated = `${ud} ${MONTHS[um - 1]} ${uy}`;
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+---
+<Base title="المبادرات المدنية لتغيير قانون الأسرة السوري منذ 2011 — صون" description="رصد موثّق لحملات ووثائق ومؤسسات ومبادرات سورية لتعديل قانون الأحوال الشخصية والجنسية والحماية من العنف منذ 2011، مع نموذج لإضافة المزيد.">
+<link slot="head" rel="stylesheet" href="/assets/css/initiatives.css?v=20261120a">
+<meta slot="head" name="robots" content="noindex">
+
+<section class="page-hero ci-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="/">الرئيسية</a> / المبادرات المدنية</p>
+      <h1 id="page-title">{data.title}</h1>
+      <p>{data.lead}</p>
+      <ul class="ci-stats" aria-label="أرقام الصفحة">
+        <li><b>{items.length}</b><span>مبادرة ومحطة</span></li>
+        <li><b>{actors}</b><span>جهة وفاعل</span></li>
+        <li><b>{years[years.length - 1] - years[0] + 1}</b><span>عامًا من الرصد</span></li>
+      </ul>
+      <p class="ci-updated">آخر تحديث: {updated} · <a href="#ci-add">أضف مبادرة أو صحّح معلومة</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section ci-overview" aria-labelledby="ci-ov-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="ci-ov-h">نظرة سريعة</h2>
+      <p>كل نقطة مبادرة أو محطة، ولونها يدل على المحور. اضغط على أي سنة للانتقال إليها.</p>
+    </div>
+    <div class="ci-strip" role="list">
+      {perYear.map(({ y, list }) => (
+        <a class:list={['ci-strip__col', { 'is-empty': !list.length }]} href={list.length ? `#y-${y}` : undefined} role="listitem" aria-label={`${y}: ${list.length} مبادرة`}>
+          <span class="ci-strip__dots" style={`--h:${maxN}`}>
+            {list.map((i) => <i style={`background:${tracks[i.tracks[0]].color}`} title={i.title}></i>)}
+          </span>
+          <span class="ci-strip__y">{y}</span>
+        </a>
+      ))}
+    </div>
+    <ul class="ci-legend">
+      {Object.entries(tracks).map(([k, t]) => (
+        <li><i style={`background:${t.color}`}></i>{t.label} <small>({trackCount(k)})</small></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<div class="ci-filters" id="ci-filters">
+  <div class="wrap">
+    <div class="ci-filters__group" role="group" aria-label="تصفية حسب المحور">
+      <span class="ci-filters__label">المحور</span>
+      <button type="button" class="ci-chip is-on" data-track="">الكل</button>
+      {Object.entries(tracks).map(([k, t]) => (
+        <button type="button" class="ci-chip" data-track={k} style={`--c:${t.color}`}><i></i>{t.label}</button>
+      ))}
+    </div>
+    <div class="ci-filters__group">
+      <label class="ci-filters__label" for="ci-type">النوع</label>
+      <select id="ci-type">
+        <option value="">كل الأنواع</option>
+        {Object.entries(types).map(([k, v]) => <option value={k}>{v}</option>)}
+      </select>
+      <span class="ci-count" id="ci-count" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<div class="ci-body">
+  {data.phases.map((ph) => {
+    const list = items.filter((i) => i.phase === ph.id);
+    let lastYear: number | null = null;
+    return (
+      <section class="ci-phase" id={ph.id} aria-labelledby={`${ph.id}-h`}>
+        <div class="wrap">
+          <header class="ci-phase__head">
+            <span class="ci-phase__years">{ph.years}</span>
+            <div>
+              <h2 id={`${ph.id}-h`}>{ph.title}</h2>
+              <p>{ph.intro}</p>
+            </div>
+          </header>
+          <ol class="ci-list">
+            {list.map((i) => {
+              const y = yearOf(i.date);
+              const anchor = y && y !== lastYear ? `y-${y}` : undefined;
+              if (y) lastYear = y;
+              return (
+                <li class:list={['ci-card', { 'is-highlight': i.highlight, 'is-verify': i.verify }]} id={anchor} data-tracks={i.tracks.join(' ')} data-type={i.type}>
+                  <div class="ci-card__meta">
+                    <time>{i.date}</time>
+                    <span class="ci-type">{types[i.type]}</span>
+                  </div>
+                  <h3>{i.title}</h3>
+                  <p class="ci-card__actor">{i.actor}</p>
+                  <p>{i.summary}</p>
+                  <div class="ci-card__foot">
+                    <ul class="ci-tags">
+                      {i.tracks.map((k) => <li style={`--c:${tracks[k].color}`}>{tracks[k].label}</li>)}
+                    </ul>
+                    {i.verify && <span class="ci-flag">يحتاج مصدرًا أدق</span>}
+                  </div>
+                  <details class="ci-src">
+                    <summary>المصادر ({i.sources.length})</summary>
+                    <ul>
+                      {i.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a> <small dir="ltr">{host(s.url)}</small></li>)}
+                    </ul>
+                  </details>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    );
+  })}
+  <p class="wrap ci-empty" id="ci-empty" hidden>لا توجد مبادرات بهذه التصفية.</p>
+</div>
+
+<section class="section section--tint" aria-labelledby="ci-take-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="ci-take-h">ماذا تقول الصورة كاملة؟</h2>
+      <p>قراءة أولية من فريق صون، تتغير كلما أضفتم مبادرات جديدة.</p>
+    </div>
+    <div class="ci-takes">
+      {data.takeaways.map((t, n) => (
+        <article class="ci-take"><span class="ci-take__n">{n + 1}</span><h3>{t.title}</h3><p>{t.text}</p></article>
+      ))}
+    </div>
+    <p class="note">هذه الصفحة للمعرفة العامة. ذِكر مبادرة فيها توثيق لوجودها، ولا يعني تبنّي صون لمطالبها.</p>
+  </div>
+</section>
+
+<section class="section" id="ci-add" aria-labelledby="ci-add-h">
+  <div class="wrap form-wrap form-wrap--light">
+    <div>
+      <h2 id="ci-add-h">أضف مبادرة أو صحّح معلومة</h2>
+      <p>هل تعرف مبادرة أو حملة أو وثيقة غائبة عن هذه الصفحة؟ أو معلومة تحتاج تصحيحًا أو مصدرًا؟ أرسلها هنا، وتصل إلى فريق الحملة لمراجعتها قبل إضافتها.</p>
+      <ul class="ci-howto">
+        <li>أرفق رابط مصدر منشور كلما أمكن، لأننا لا نضيف إلا ما نستطيع توثيقه.</li>
+        <li>اذكر الجهة والتاريخ ولو تقريبيًا.</li>
+        <li>بياناتك للتواصل بشأن مساهمتك فقط، ولا تُنشر.</li>
+      </ul>
+    </div>
+    <form class="form card-form" data-form="initiative" novalidate>
+      <fieldset class="field">
+        <legend>نوع المساهمة</legend>
+        <div class="chips">
+          <label><input type="radio" name="kind" value="إضافة مبادرة جديدة" checked required><span>مبادرة جديدة</span></label>
+          <label><input type="radio" name="kind" value="تصحيح معلومة"><span>تصحيح معلومة</span></label>
+          <label><input type="radio" name="kind" value="مصدر لمبادرة موجودة"><span>مصدر لمبادرة موجودة</span></label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="i-title">اسم المبادرة أو الحملة أو الوثيقة</label><input id="i-title" name="title" required maxlength="300"></div>
+      <div class="field-row">
+        <div class="field"><label for="i-actor">الجهة أو الأشخاص <span class="opt">(اختياري)</span></label><input id="i-actor" name="actor" maxlength="300"></div>
+        <div class="field"><label for="i-date">التاريخ <span class="opt">(ولو تقريبيًا)</span></label><input id="i-date" name="date" maxlength="100" placeholder="مثال: آذار 2025"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="i-track">المحور</label>
+          <select id="i-track" name="track"><option value="">اختر</option>{Object.values(tracks).map((t) => <option>{t.label}</option>)}<option>غير ذلك</option></select></div>
+        <div class="field"><label for="i-itype">النوع</label>
+          <select id="i-itype" name="itemType"><option value="">اختر</option>{Object.values(types).map((t) => <option>{t}</option>)}</select></div>
+      </div>
+      <div class="field"><label for="i-desc">الوصف أو التصحيح</label><textarea id="i-desc" name="description" rows="5" required maxlength="4000" placeholder="ماذا فعلت المبادرة؟ ما مطالبها؟ وما الذي تحقق منها؟"></textarea></div>
+      <div class="field"><label for="i-url">رابط المصدر <span class="opt">(موصى به)</span></label><input id="i-url" name="source" type="url" dir="ltr" maxlength="1000" placeholder="https://"></div>
+      <div class="field-row">
+        <div class="field"><label for="i-name">اسمك</label><input id="i-name" name="name" required autocomplete="name" maxlength="200"></div>
+        <div class="field"><label for="i-email">بريدك الإلكتروني</label><input id="i-email" name="email" type="email" required autocomplete="email" dir="ltr" maxlength="200"></div>
+      </div>
+      <label class="consent"><input type="checkbox" name="consent" required> أوافق على استخدام بياناتي للتواصل بشأن مساهمتي وفق <a href="/privacy.html">سياسة الخصوصية</a>.</label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn--primary" type="submit">أرسل المساهمة</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script slot="scripts" is:inline>
+(function () {
+  var chips = [].slice.call(document.querySelectorAll('.ci-chip'));
+  var sel = document.getElementById('ci-type');
+  var cards = [].slice.call(document.querySelectorAll('.ci-card'));
+  var phases = [].slice.call(document.querySelectorAll('.ci-phase'));
+  var count = document.getElementById('ci-count');
+  var empty = document.getElementById('ci-empty');
+  var track = '';
+  function apply() {
+    var type = sel.value, n = 0;
+    cards.forEach(function (c) {
+      var ok = (!track || (' ' + c.dataset.tracks + ' ').indexOf(' ' + track + ' ') > -1) && (!type || c.dataset.type === type);
+      c.hidden = !ok; if (ok) n++;
+    });
+    phases.forEach(function (p) { p.hidden = !p.querySelector('.ci-card:not([hidden])'); });
+    count.textContent = (track || type) ? 'يظهر ' + n + ' من ' + cards.length : '';
+    empty.hidden = n > 0;
+  }
+  chips.forEach(function (b) {
+    b.setAttribute('aria-pressed', b.classList.contains('is-on') ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      track = b.dataset.track;
+      chips.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  sel.addEventListener('change', apply);
+})();
+</script>
+</Base>

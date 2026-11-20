@@ -5,7 +5,7 @@ import json, sys, urllib.request, urllib.error
 base = sys.argv[1].rstrip("/")
 post = "--no-post" not in sys.argv
 PAGES = ["/", "/about.html", "/timeline.html", "/articles.html", "/report.html", "/sessions.html", "/kick-off-session.html",
-         "/contribute.html", "/faq.html", "/contact.html", "/media.html", "/privacy.html",
+         "/contribute.html", "/civic-initiatives.html", "/faq.html", "/contact.html", "/media.html", "/privacy.html",
          "/assets/css/main.css", "/assets/js/main.js", "/robots.txt", "/sitemap.xml"]
 fail = 0
 
@@ -37,6 +37,11 @@ if post:
     code, body, _ = req("/api/submit", json.dumps(sub).encode())
     ok = code == 200 and json.loads(body).get("ok") is True
     print(("ok  " if ok else "FAIL"), code, "POST /api/submit subscribe", body[:200]); fail += not ok
+    ini = {"type": "initiative", "name": "CI smoke test", "email": "ci@soun4sy.online", "kind": "test", "title": "smoke test",
+           "description": "automated smoke test, safe to delete", "consent": "on", "website": "", "page": "/ci"}
+    code, body, _ = req("/api/submit", json.dumps(ini).encode())
+    ok = code == 200 and json.loads(body).get("ok") is True
+    print(("ok  " if ok else "FAIL"), code, "POST /api/submit initiative", body[:200]); fail += not ok
     code, body, _ = req("/api/submit", json.dumps({"type": "bogus"}).encode())
     print(("ok  " if code == 400 else "FAIL"), code, "POST /api/submit bad type (expect 400)"); fail += code != 400
     code, body, _ = req("/api/review")
