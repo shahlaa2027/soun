@@ -23,7 +23,7 @@ const updated = `${ud} ${MONTHS[um - 1]} ${uy}`;
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 ---
 <Base title="المبادرات المدنية لتغيير قانون الأسرة السوري منذ 2011 — صون" description="رصد موثّق لحملات ووثائق ومؤسسات ومبادرات سورية لتعديل قانون الأحوال الشخصية والجنسية والحماية من العنف منذ 2011، مع نموذج لإضافة المزيد.">
-<link slot="head" rel="stylesheet" href="/assets/css/initiatives.css?v=20261120a">
+<link slot="head" rel="stylesheet" href="/assets/css/initiatives.css?v=20261120b">
 <meta slot="head" name="robots" content="noindex">
 
 <section class="page-hero ci-hero" aria-labelledby="page-title">
@@ -70,15 +70,16 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
   <div class="wrap">
     <div class="sec-head">
       <h2 id="ci-map-h">خريطة المواقف والتيارات</h2>
-      <p>أين تقف كل جهة من قانون الأسرة؟ مرتبة من المطالبة بقانون مدني موحّد إلى العمل ضمن الإطار القائم. اضغط على أي عمود لعرض مبادراته فقط.</p>
+      <p>أين تقف كل جهة من قانون الأسرة؟ مرتبة من المطالبة بقانون مدني موحّد إلى العمل ضمن الإطار القائم. وتحت كل عمود زر يعرض مبادراته وحدها في الخط الزمني.</p>
     </div>
     <div class="ci-spectrum">
       {byStance.map(({ k, s: st, list }) => (
-        <button type="button" class="ci-col" data-stance-pick={k} aria-label={`${st.label}: ${list.length}`}>
-          <span class="ci-col__head"><b>{list.length}</b>{st.label}</span>
-          <span class="ci-col__desc">{st.desc}</span>
-          <ul>{list.map((i) => <li>{i.title}<small>{i.orientation.split(/[:؛،]/)[0]}</small></li>)}</ul>
-        </button>
+        <article class="ci-col" data-col={k}>
+          <header class="ci-col__head"><b>{list.length}</b><h3>{st.label}</h3></header>
+          <p class="ci-col__desc">{st.desc}</p>
+          <ul>{list.map((i) => <li><span>{i.title}</span><small>{i.orientation.split(/[:؛،(]/)[0].trim()}</small></li>)}</ul>
+          {list.length > 0 && <button type="button" class="ci-col__btn" data-stance-pick={k}>اعرض هذه المبادرات</button>}
+        </article>
       ))}
     </div>
     <details class="ci-method"><summary>كيف صنّفنا الجهات؟</summary><p>{data.method}</p></details>
