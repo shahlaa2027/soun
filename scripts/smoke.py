@@ -41,22 +41,6 @@ if post:
     print(("ok  " if code == 400 else "FAIL"), code, "POST /api/submit bad type (expect 400)"); fail += code != 400
     code, body, _ = req("/api/review")
     print(("ok  " if code == 405 else "FAIL"), code, "GET /api/review (expect 405)"); fail += code != 405
-    # Report review published as a public comment (the worker removes its own CI rows).
-    bnd = "----soun-smoke"
-    fields = {"name": "CI smoke test", "email": "ci@soun4sy.online", "comment": "automated smoke test, safe to delete",
-              "publish": "1", "page": "/ci", "website": ""}
-    mp = "".join(f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in fields.items()) + f"--{bnd}--\r\n"
-    r = urllib.request.Request(base + "/api/review", data=mp.encode(), method="POST",
-                               headers={"content-type": f"multipart/form-data; boundary={bnd}", "user-agent": "soun-smoke"})
-    try:
-        with urllib.request.urlopen(r, timeout=20) as res: code, body = res.status, res.read().decode()
-    except urllib.error.HTTPError as e: code, body = e.code, e.read().decode()
-    ok = code == 200 and json.loads(body).get("published") is True
-    print(("ok  " if ok else "FAIL"), code, "POST /api/review publish", body[:200]); fail += not ok
-
-code, body, _ = req("/api/comments")
-ok = code == 200 and json.loads(body).get("ok") is True and not any(c.get("name") == "CI smoke test" for c in json.loads(body).get("comments", []))
-print(("ok  " if ok else "FAIL"), code, "GET /api/comments"); fail += not ok
 
 print(f"\n{fail} failure(s)")
 sys.exit(1 if fail else 0)

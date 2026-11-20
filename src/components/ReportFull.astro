@@ -8,6 +8,12 @@ const DOCX = '/downloads/soun-report-1-draft-v1.docx';
 import { cats, total, dims, REPORT } from '../lib/report';
 import report from '../data/report.json';
 const UNTIL = report.reviewUntil, UNTIL_TXT = report.reviewUntilText;
+// آراء القرّاء: يضيفها فريق صون يدويًا في src/data/report-comments.json (الأحدث أولًا).
+// الحقول: name، role (اختياري)، body (النص كما كتبه صاحبه)، source (فيسبوك، إنستغرام…)، url (رابط التعليق الأصلي، اختياري)، date (اختياري، مثل 2026-11-20).
+import readerComments from '../data/report-comments.json';
+type RC = { name: string; role?: string; body: string; source?: string; url?: string; date?: string };
+const RCS = readerComments as RC[];
+const rcDate = (d?: string) => d ? new Date(d + 'T12:00:00+03:00').toLocaleDateString('ar-SY', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
 const values = [
   ['المسؤولية', 'فالإصلاح الاجتماعي والتعديل الإجرائي للمنظومة القانونية مسؤولية مجتمعية ومعرفية واعية، وأداء كل فرد لمسؤوليته واجب.', '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>'],
@@ -258,7 +264,7 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
       <h2 id="review-h" class="rp-h2 rp-rv">هذه نسخة أولى… وملاحظتك جزء من صياغتها</h2>
       <p class="rp-lead rp-rv">أرسل تعليقك أو نقدك أو مراجعتك على التقرير، مكتوبًا هنا أو في ملف مرفق (مثل نسخة Word عليها تعليقاتك). اذكر رمز المشكلة (مثل 002ب) أو رقم الصفحة ليسهل الرجوع إليه. يراجع فريق صون الملاحظات وتنعكس في النسخة النهائية.</p>
       <p class="rp-deadline rp-rv" data-until={UNTIL}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>المراجعة العامة مفتوحة حتى <b>{UNTIL_TXT}</b><small id="rp-left"></small></span></p>
-      <ul class="rp-revsteps rp-rv"><li>حمّل التقرير بصيغة Word وأضف تعليقاتك عليه</li><li>أو اكتب ملاحظتك مباشرة في النموذج</li><li>أرسلها مع اسمك وبريدك لنتواصل معك عند الحاجة</li><li>وإن شئت، انشر تعليقك باسمك ليقرأه الزوار في «آراء القرّاء»</li></ul>
+      <ul class="rp-revsteps rp-rv"><li>حمّل التقرير بصيغة Word وأضف تعليقاتك عليه</li><li>أو اكتب ملاحظتك مباشرة في النموذج</li><li>أرسلها مع اسمك وبريدك لنتواصل معك عند الحاجة</li></ul>
     </div>
     <div class="rp-closed" id="rp-closed" hidden><b>انتهت فترة المراجعة العامة.</b> أُغلق استقبال الملاحظات على النسخة الأولى في {UNTIL_TXT}. شكرًا لكل من شارك؛ يمكنك قراءة آراء القرّاء أدناه، أو مراسلتنا عبر <a href="/contact.html">صفحة التواصل</a>.</div>
     <form class="form rp-form" id="rp-review-form" action="/api/review" method="post" enctype="multipart/form-data" novalidate>
@@ -286,8 +292,7 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
         </label>
       </div>
       <div class="field"><label for="rv-comment">تعليقك <span class="opt">(اختياري)</span></label><textarea id="rv-comment" name="comment" rows="5" maxlength="5000" placeholder="ملاحظتك، أو نقدك، أو اقتراحك على التقرير…"></textarea></div>
-      <label class="consent rp-pub"><input type="checkbox" name="publish" value="1" id="rv-pub"> <span><b>انشر تعليقي على هذه الصفحة باسمي</b><small>يظهر في «آراء القرّاء»: اسمك، وصفتك وجهتك إن كتبتهما، والقسم، ونص التعليق. لا يظهر بريدك ولا رقمك ولا حسابك ولا الملف المرفق.</small></span></label>
-      <p class="rp-form__hint">أرفق ملفًا أو اكتب تعليقًا (واحد منهما على الأقل). لا ننشر بياناتك إلا ما تختار نشره أعلاه، ونستخدمها للتواصل بشأن ملاحظتك فقط.</p>
+      <p class="rp-form__hint">أرفق ملفًا أو اكتب تعليقًا (واحد منهما على الأقل). لا ننشر بياناتك، ونستخدمها للتواصل بشأن ملاحظتك فقط.</p>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="rp-progress" id="rp-prog" hidden><span></span></div>
       <button class="btn btn--primary" type="submit">أرسل المراجعة</button>
@@ -296,27 +301,38 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
   </div>
 </section>
 
-<!-- ========== آراء القرّاء (تعليقات عامة منشورة بإذن أصحابها) ========== -->
+<!-- ========== آراء القرّاء (يختارها فريق صون: src/data/report-comments.json) ========== -->
+{RCS.length > 0 && (
 <section class="rp-sec rp-sec--tint" id="comments" aria-labelledby="comments-h">
   <div class="wrap">
-    <div class="rp-cmhead">
-      <div>
-        <p class="rp-eyebrow">آراء القرّاء</p>
-        <h2 id="comments-h" class="rp-h2">ماذا يقول القرّاء عن التقرير؟</h2>
-        <p class="rp-lead">تعليقات نشرها أصحابها بأسمائهم. تعبّر عن آراء كاتبيها، ولا تعني موافقة صون عليها.</p>
-      </div>
-      <div class="rp-cmcount" aria-live="polite"><b id="rp-cmn">—</b><span>تعليقًا منشورًا</span></div>
-    </div>
-    <div class="rp-cmbar">
-      <a class="rp-btn rp-btn--grad" href="#review" id="rp-cmadd">اكتب تعليقك</a>
-      <label class="rp-cmsort">ترتيب: <select id="rp-cmsort"><option value="new">الأحدث أولًا</option><option value="old">الأقدم أولًا</option></select></label>
-    </div>
-    <ol class="rp-cmlist" id="rp-cmlist" aria-busy="true"></ol>
-    <p class="rp-cmempty" id="rp-cmempty" hidden>لا تعليقات منشورة بعد. <a href="#review">كن أول من يعلّق على التقرير</a>.</p>
-    <p class="rp-cmempty" id="rp-cmerr" hidden>تعذّر تحميل التعليقات الآن. حدّث الصفحة بعد قليل.</p>
-    <button type="button" class="rp-btn rp-btn--line rp-cmmore" id="rp-cmmore" hidden>اعرض تعليقات أكثر</button>
+    <p class="rp-eyebrow rp-rv">آراء القرّاء</p>
+    <h2 id="comments-h" class="rp-h2 rp-rv">ماذا يقول القرّاء عن التقرير؟</h2>
+    <p class="rp-lead rp-rv">تعليقات كتبها قرّاء التقرير، ننقلها بنصها كما وردت. تعبّر عن آراء كاتبيها.</p>
+    <ul class="rp-cmlist">
+      {RCS.map((c) => (
+        <li class="rp-cm rp-rv">
+          <svg class="rp-cm__q" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M10 11H6.2c.3-2.2 1.6-3.6 3.8-4.2V4.5C6.3 5.2 4 7.9 4 12v7h6zm10 0h-3.8c.3-2.2 1.6-3.6 3.8-4.2V4.5c-3.7.7-6 3.4-6 7.5v7h6z"/></svg>
+          <blockquote class="rp-cm__body" cite={c.url}>{c.body}</blockquote>
+          <div class="rp-cm__who">
+            <span class="rp-av" aria-hidden="true">{c.name.trim()[0]}</span>
+            <div>
+              <b>{c.name}</b>
+              {c.role && <small>{c.role}</small>}
+            </div>
+          </div>
+          {(c.source || c.date) && (
+            <p class="rp-cm__src">
+              {c.url ? <a href={c.url} target="_blank" rel="noopener nofollow">{c.source ? `تعليق على ${c.source}` : 'المصدر'} ↗</a> : c.source && <span>{`تعليق على ${c.source}`}</span>}
+              {c.date && <time datetime={c.date}>{rcDate(c.date)}</time>}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+    <p class="rp-cmcta rp-rv">قرأت التقرير؟ <a href="#review">أرسل ملاحظتك إلى فريق صون</a></p>
   </div>
 </section>
+)}
 
 <!-- ========== لوحة تفاصيل المشكلة ========== -->
 <div class="rp-scrim" id="rp-scrim" hidden></div>
@@ -596,43 +612,26 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
 .rp-revsteps li::before{content:"";position:absolute;inset-inline-start:0;top:.35em;width:1.1rem;height:1.1rem;background:var(--crescent) center/contain no-repeat}
 .rp-form.is-sent .field,.rp-form.is-sent .field-row,.rp-form.is-sent .rp-form__hint,.rp-form.is-sent button,.rp-form.is-sent .rp-form__req{display:none}
 
-/* موعد المراجعة والنشر */
+/* موعد المراجعة */
+.rp [hidden]{display:none!important}
 .rp-deadline{display:flex;gap:.8rem;align-items:center;margin:1.4rem 0 0;padding:.9rem 1.1rem;border-radius:18px 18px 18px 4px;background:linear-gradient(120deg,#FCEBF1,#F3EEF8);color:#92278E}
 .rp-deadline svg{flex:none}
 .rp-deadline span{color:var(--rp-ink)}
 .rp-deadline small{display:block;color:var(--rp-muted);font-size:.85rem}
-.rp-pub{margin:.2rem 0 .9rem;padding:.9rem 1rem;border:1.5px solid var(--rp-line);border-radius:16px 16px 16px 4px;background:var(--rp-tint);cursor:pointer}
-.rp-pub b{display:block;color:var(--rp-ink)}
-.rp-pub small{display:block;margin-top:.2rem;font-size:.84rem;line-height:1.7}
-.rp-pub:has(input:checked){border-color:#92278E;background:#F8F1F8}
-.rp-form.is-sent .rp-pub{display:none}
 .rp-closed{background:#fff;border:1px solid var(--rp-line);border-radius:26px 26px 26px 6px;padding:1.6rem;line-height:1.9}
 
 /* آراء القرّاء */
-.rp [hidden]{display:none!important}
-#rp-cmadd{margin-top:0}
-.rp-cmhead{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
-.rp-cmhead .rp-lead{max-width:44rem}
-.rp-cmcount{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:8.5rem;padding:1rem 1.2rem;border-radius:22px 22px 22px 6px;background:var(--grad);color:#fff}
-.rp-cmcount b{font-family:var(--f-head);font-size:2.4rem;line-height:1}
-.rp-cmcount span{font-size:.85rem;opacity:.9}
-.rp-cmbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.6rem 0 1.2rem}
-.rp-cmsort{font-size:.92rem;color:var(--rp-muted)}
-.rp-cmsort select{font:inherit;color:var(--rp-ink);border:1.5px solid var(--rp-line);border-radius:10px;padding:.35rem .6rem;background:#fff}
-.rp-cmlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:1rem}
-.rp-cm{background:#fff;border:1px solid var(--rp-line);border-radius:22px 22px 22px 6px;padding:1.2rem 1.25rem;display:flex;flex-direction:column;gap:.7rem}
-.rp-cm.is-new{border-color:#92278E;box-shadow:0 0 0 3px rgba(146,39,142,.15)}
-.rp-cm__who{display:flex;gap:.75rem;align-items:center}
-.rp-av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.15rem;background:var(--grad)}
+.rp-cmlist{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1.2rem}
+.rp-cm{position:relative;background:#fff;border:1px solid var(--rp-line);border-radius:24px 24px 24px 6px;padding:1.5rem 1.4rem 1.2rem;display:flex;flex-direction:column;gap:1rem;box-shadow:0 20px 50px -36px rgba(46,49,145,.45)}
+.rp-cm__q{color:#D3145A;opacity:.85}
+.rp-cm__body{margin:0;font-size:1.08rem;line-height:1.95;color:var(--rp-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.rp-cm__who{display:flex;gap:.75rem;align-items:center;margin-top:auto;padding-top:1rem;border-top:1px solid var(--rp-line)}
+.rp-av{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.15rem;background:var(--grad)}
 .rp-cm__who b{display:block;line-height:1.4}
-.rp-cm__who small{display:block;color:var(--rp-muted);font-size:.84rem;line-height:1.5}
-.rp-cm__sec{align-self:flex-start;font-size:.8rem;font-weight:700;color:#2E3191;background:#EEEEF8;border-radius:999px;padding:.2rem .7rem}
-.rp-cm__body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
-.rp-cm__body.is-clamped{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
-.rp-cm__more{align-self:flex-start;border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:.9rem;color:#92278E;cursor:pointer}
-.rp-cm__date{margin-top:auto;font-size:.8rem;color:var(--rp-muted)}
-.rp-cmempty{text-align:center;padding:2rem 1rem;background:#fff;border:1px dashed #C9C9E0;border-radius:22px 22px 22px 6px}
-.rp-cmmore{display:flex;margin:1.4rem auto 0}
+.rp-cm__who small{display:block;color:var(--rp-muted);font-size:.86rem}
+.rp-cm__src{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin:0;font-size:.84rem;color:var(--rp-muted)}
+.rp-cm__src a{font-weight:700;color:#2E3191}
+.rp-cmcta{margin:1.6rem 0 0;font-weight:500}
 
 @media (prefers-reduced-motion:reduce){.rp *,.rp *::before,.rp *::after{animation:none!important;transition:none!important}.rp.js .rp-rv,.rp.js .rp-col .rp-item{opacity:1;transform:none}}
 </style>
@@ -782,9 +781,6 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
         if (f.size > MAX) return err('حجم الملف أكبر من 10 ميغابايت.', fileIn);
       }
       if (!f && !cm.value.trim()) return err('أرفق ملفًا أو اكتب تعليقًا.', cm);
-      var pub = form.elements.publish;
-      if (pub && pub.checked && !cm.value.trim()) return err('اكتب تعليقك في خانة «تعليقك» حتى يُنشر على الصفحة.', cm);
-      if (pub && pub.checked && cm.value.trim().length > 3000) return err('التعليق المنشور حتى 3000 حرف. اختصره، أو أرسل نصًا أطول دون نشر أو في ملف مرفق.', cm);
       var fd = new FormData(form); fd.append('page', location.pathname);
       if (!f) fd.delete('file');
       var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
@@ -797,8 +793,7 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
         btn.disabled = false; prog.hidden = true;
         if (xhr.status >= 200 && xhr.status < 300 && j.ok) {
           form.classList.add('is-sent'); msg.className = 'form-msg is-ok';
-          msg.textContent = 'وصلت مراجعتك' + (f ? ' والملف المرفق' : '') + '. شكرًا لك، سيراجعها فريق صون وتنعكس في النسخة النهائية.' + (j.published ? ' ونُشر تعليقك في «آراء القرّاء».' : '');
-          if (j.published && window.rpLoadComments) window.rpLoadComments(true);
+          msg.textContent = 'وصلت مراجعتك' + (f ? ' والملف المرفق' : '') + '. شكرًا لك، سيراجعها فريق صون وتنعكس في النسخة النهائية.';
         } else err(j.message || 'تعذّر الإرسال. حاول مجددًا بعد قليل.');
       };
       xhr.onerror = function () { btn.disabled = false; prog.hidden = true; err('تعذّر الإرسال. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.'); };
@@ -815,66 +810,10 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
       lf.textContent = 'انتهت فترة المراجعة.';
       if (form) form.hidden = true;
       document.getElementById('rp-closed').hidden = false;
-      var add = document.getElementById('rp-cmadd'); if (add) add.hidden = true;
     } else if (left > 0) {
       lf.textContent = left === 1 ? 'اليوم الأخير للمراجعة' : left === 2 ? 'بقي يومان' : 'بقي ' + left + (left <= 10 ? ' أيام' : ' يومًا');
     }
   }
-
-  /* آراء القرّاء */
-  (function () {
-    var list = document.getElementById('rp-cmlist');
-    if (!list) return;
-    var more = document.getElementById('rp-cmmore'), sortSel = document.getElementById('rp-cmsort');
-    var STEP = 6, shown = STEP, data = [], newest = 0;
-    var fmt = function (iso) { try { return new Date(iso).toLocaleDateString('ar-SY', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (x) { return iso.slice(0, 10); } };
-    var el = function (tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
-    var render = function () {
-      var rows = data.slice();
-      if (sortSel.value === 'old') rows.reverse();
-      list.textContent = '';
-      rows.slice(0, shown).forEach(function (c) {
-        var li = el('li', 'rp-cm' + (c.id === newest ? ' is-new' : ''));
-        var who = el('div', 'rp-cm__who');
-        who.appendChild(el('span', 'rp-av', (c.name.trim()[0] || '؟')));
-        var w = el('div'); w.appendChild(el('b', null, c.name));
-        var sub = [c.role, c.org].filter(Boolean).join(' · ');
-        if (sub) w.appendChild(el('small', null, sub));
-        who.appendChild(w); li.appendChild(who);
-        if (c.section) li.appendChild(el('span', 'rp-cm__sec', c.section));
-        var body = el('p', 'rp-cm__body', c.body); li.appendChild(body);
-        if (c.body.length > 380 || c.body.split('\n').length > 6) {
-          body.classList.add('is-clamped');
-          var b = el('button', 'rp-cm__more', 'اقرأ المزيد'); b.type = 'button';
-          b.addEventListener('click', function () { var on = body.classList.toggle('is-clamped'); b.textContent = on ? 'اقرأ المزيد' : 'أخفِ'; });
-          li.appendChild(b);
-        }
-        var t = el('time', 'rp-cm__date', fmt(c.created_at)); t.dateTime = c.created_at; li.appendChild(t);
-        list.appendChild(li);
-      });
-      more.hidden = rows.length <= shown;
-      document.getElementById('rp-cmempty').hidden = rows.length > 0;
-      document.getElementById('rp-cmn').textContent = rows.length;
-    };
-    var load = function (justPosted) {
-      var x = new XMLHttpRequest();
-      x.open('GET', '/api/comments' + (justPosted ? '?t=' + Date.now() : ''));
-      x.onload = function () {
-        list.removeAttribute('aria-busy');
-        var j = {}; try { j = JSON.parse(x.responseText); } catch (e) {}
-        if (!j.ok) { document.getElementById('rp-cmerr').hidden = false; return; }
-        data = j.comments || [];
-        if (justPosted && data.length) { newest = data[0].id; sortSel.value = 'new'; }
-        render();
-      };
-      x.onerror = function () { list.removeAttribute('aria-busy'); document.getElementById('rp-cmerr').hidden = false; };
-      x.send();
-    };
-    window.rpLoadComments = load;
-    more.addEventListener('click', function () { shown += STEP; render(); });
-    sortSel.addEventListener('change', function () { shown = STEP; render(); });
-    load(false);
-  })();
 
   /* أقواس الواجهة: أهلّة مستدقة الطرفين على غرار أقواس الشعار */
   var cv = $('.rp-arcs'); if (!cv || !cv.getContext) return;
