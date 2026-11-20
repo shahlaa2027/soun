@@ -484,12 +484,12 @@ const segs = cats.map((c, i) => { const len = c.items.length / total * DC; const
 .rp-colhead b{display:block;font-family:var(--f-head);font-size:1.2rem}
 .rp-colhead span{font-size:.82rem;opacity:.92}
 .rp-colhead .rp-cnt{position:absolute;top:-10px;inset-inline-start:-10px;width:30px;height:30px;border-radius:50%;background:linear-gradient(#fff,#fff) padding-box,var(--cbg) border-box;border:2px solid transparent;color:var(--c);font-weight:800;display:grid;place-items:center;font-size:.9rem;opacity:1}
-.rp-items{list-style:none;margin:1rem 0 0;padding:0 0 0 0;padding-inline-end:22px;position:relative}
-.rp-items::before{content:"";position:absolute;inset-inline-end:8px;top:-16px;width:2px;height:calc(100% - 20px);border-radius:2px;background:var(--cbg)}
+.rp-items{list-style:none;margin:1rem 0 0;padding:0 0 0 0;padding-inline-start:22px;position:relative}
+.rp-items::before{content:"";position:absolute;inset-inline-start:8px;top:-16px;width:2px;height:calc(100% - 20px);border-radius:2px;background:var(--cbg)}
 .rp-item{position:relative;display:flex;align-items:center;gap:.7rem;width:100%;text-align:start;font:inherit;color:var(--rp-ink);background:var(--cl);border:1px solid var(--rp-line);border-radius:18px 18px 18px 4px;padding:.6rem .7rem;margin-bottom:.7rem;cursor:pointer;transition:opacity .5s,transform .5s,box-shadow .25s}
-.rp-item::before{content:"";position:absolute;inset-inline-end:-15px;top:50%;width:14px;height:2px;background:var(--cbg)}
+.rp-item::before{content:"";position:absolute;inset-inline-start:-15px;top:50%;width:14px;height:2px;background:var(--cbg)}
 .rp-item:hover,.rp-item:focus-visible{box-shadow:0 14px 30px -18px var(--c);background:linear-gradient(#fff,#fff) padding-box,var(--cbg) border-box;border-color:transparent}
-.rp.js .rp-col .rp-item{opacity:0;transform:translateX(-20px)}
+.rp.js .rp-col .rp-item{opacity:0;transform:translateX(20px)}
 .rp.js .rp-col.in .rp-item{opacity:1;transform:none}
 .rp-code{flex:none;background:var(--cbg);color:#fff;font-weight:800;font-size:.85rem;border-radius:14px 14px 14px 3px;padding:.45rem .6rem;min-width:58px;text-align:center}
 .rp-tt{font-size:.88rem;font-weight:700;line-height:1.55}
