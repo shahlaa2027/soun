@@ -83,5 +83,7 @@
   .ci-phase__head{grid-template-columns:1fr}
   .ci-phase__years{justify-self:start}
   .ci-filters{position:static}
+  .ci-strip__dots{min-height:0}
+  .ci-strip__dots i{width:11px;height:11px}
 }
 @media print{.ci-filters,#ci-add{display:none}.ci-src{display:block}}

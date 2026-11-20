@@ -13,7 +13,6 @@ const years: number[] = [];
 for (let y = 2009; y <= 2026; y++) years.push(y);
 const perYear = years.map((y) => ({ y, list: items.filter((i) => yearOf(i.date) === y) }));
 const maxN = Math.max(...perYear.map((p) => p.list.length));
-const actors = new Set(items.map((i) => i.actor)).size;
 const trackCount = (k: string) => items.filter((i) => i.tracks.includes(k)).length;
 const MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'];
 const [uy, um, ud] = data.updated.split('-').map(Number);
@@ -32,7 +31,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
       <p>{data.lead}</p>
       <ul class="ci-stats" aria-label="أرقام الصفحة">
         <li><b>{items.length}</b><span>مبادرة ومحطة</span></li>
-        <li><b>{actors}</b><span>جهة وفاعل</span></li>
+        <li><b>{Object.keys(tracks).length}</b><span>محاور: الأسرة والولاية والجنسية والعنف</span></li>
         <li><b>{years[years.length - 1] - years[0] + 1}</b><span>عامًا من الرصد</span></li>
       </ul>
       <p class="ci-updated">آخر تحديث: {updated} · <a href="#ci-add">أضف مبادرة أو صحّح معلومة</a></p>
