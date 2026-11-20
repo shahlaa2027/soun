@@ -23,7 +23,7 @@ const updated = `${ud} ${MONTHS[um - 1]} ${uy}`;
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 ---
 <Base title="المبادرات المدنية لتغيير قانون الأسرة السوري منذ 2011 — صون" description="رصد موثّق لحملات ووثائق ومؤسسات ومبادرات سورية لتعديل قانون الأحوال الشخصية والجنسية والحماية من العنف منذ 2011، مع نموذج لإضافة المزيد.">
-<link slot="head" rel="stylesheet" href="/assets/css/initiatives.css?v=20261120b">
+<link slot="head" rel="stylesheet" href="/assets/css/initiatives.css?v=20261120c">
 <meta slot="head" name="robots" content="noindex">
 
 <section class="page-hero ci-hero" aria-labelledby="page-title">
@@ -37,6 +37,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
         <li><b>{Object.keys(tracks).length}</b><span>محاور: الأسرة والولاية والجنسية والعنف</span></li>
         <li><b>{years[years.length - 1] - years[0] + 1}</b><span>عامًا من الرصد</span></li>
       </ul>
+      <p class="ci-note">{data.stance_note}</p>
       <p class="ci-updated">آخر تحديث: {updated} · <a href="#ci-add">أضف مبادرة أو صحّح معلومة</a></p>
     </div>
   </div>
