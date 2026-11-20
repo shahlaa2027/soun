@@ -23,7 +23,7 @@ const updated = `${ud} ${MONTHS[um - 1]} ${uy}`;
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 ---
 <Base title="المبادرات المدنية لتغيير قانون الأسرة السوري منذ 2011 — صون" description="رصد موثّق لحملات ووثائق ومؤسسات ومبادرات سورية لتعديل قانون الأحوال الشخصية والجنسية والحماية من العنف منذ 2011، مع نموذج لإضافة المزيد.">
-<link slot="head" rel="stylesheet" href="/assets/css/initiatives.css?v=20261120d">
+<link slot="head" rel="stylesheet" href="/assets/css/initiatives.css?v=20261120e">
 <meta slot="head" name="robots" content="noindex">
 
 <section class="page-hero ci-hero" aria-labelledby="page-title">
@@ -37,7 +37,10 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
         <li><b>{Object.keys(tracks).length}</b><span>محاور: الأسرة والولاية والجنسية والعنف</span></li>
         <li><b>{years[years.length - 1] - years[0] + 1}</b><span>عامًا من الرصد</span></li>
       </ul>
-      <p class="ci-note">{data.stance_note}</p>
+      <aside class="ci-note" aria-labelledby="ci-about-h">
+        <h2 id="ci-about-h">{data.about.title}</h2>
+        {data.about.paragraphs.map((t) => <p>{t}</p>)}
+      </aside>
       <p class="ci-updated">آخر تحديث: {updated} · <a href="#ci-add">أضف مبادرة أو صحّح معلومة</a></p>
     </div>
   </div>
@@ -126,6 +129,13 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
               <p>{ph.intro}</p>
             </div>
           </header>
+          {data.glossary.filter((g) => g.phase === ph.id).map((g) => (
+            <aside class="ci-term">
+              <h3>{g.term}</h3>
+              <p>{g.def}</p>
+              <p class="ci-term__src">المصادر: {g.sources.map((x, n) => <>{n > 0 && ' · '}<a href={x.url} rel="noopener" target="_blank">{x.title}</a></>)}</p>
+            </aside>
+          ))}
           <ol class="ci-list">
             {list.map((i) => {
               const y = yearOf(i.date);

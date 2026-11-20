@@ -123,7 +123,10 @@
 #ci-stance:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 @media (max-width:1080px){.ci-spectrum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.ci-spectrum{grid-template-columns:1fr}.ci-id div{grid-template-columns:1fr;gap:.1rem}}
-.ci-hero .ci-note{margin:1.5rem 0 1.25rem;padding:1rem 1.25rem;border-inline-start:4px solid var(--pink);background:rgba(255,255,255,.1);border-radius:0 var(--r-sm) var(--r-sm) 0;color:#fff;font-size:1rem;line-height:1.9;max-width:72ch}
+.ci-hero .ci-note{margin:1.75rem 0 1.5rem;padding:1.25rem 1.5rem;border-inline-start:4px solid var(--pink);background:rgba(255,255,255,.08);border-radius:0 var(--r-md) var(--r-md) 0;max-width:78ch}
+.page-hero.ci-hero .ci-note h2{font-family:var(--f-head);font-size:1.4rem!important;line-height:1.4;color:#fff;margin:0 0 .6rem}
+.ci-hero .ci-note p{color:rgba(255,255,255,.92);font-size:1rem;line-height:1.95;max-width:none;margin:0 0 .6rem}
+.ci-hero .ci-note p:last-child{margin-bottom:0}
 
 /* خلفية بنمط أقواس خفيف (من منحنيات الشعار) تُبرز البطاقات البيضاء */
 .ci-body,.ci-map{
@@ -135,3 +138,13 @@
 .ci-card.is-verify{background:repeating-linear-gradient(135deg,#fff 0 14px,#FBFBFE 14px 28px)}
 .ci-phase__head p{color:var(--ink)}
 .ci-list::before{background:linear-gradient(var(--blue-20),rgba(213,214,233,.4))}
+
+/* رأس الصفحة بلون مختلف عن أزرق رؤوس صفحات صون */
+.page-hero.ci-hero{background:#0B4A50;background-image:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.08) 0,transparent 60%)}
+.ci-hero .crumbs a,.ci-updated a{color:#fff}
+/* تعريف مصطلح داخل المرحلة */
+.ci-term{background:#fff;border:1px solid var(--line);border-inline-start:5px solid #D3145A;border-radius:var(--r-md);padding:1.1rem 1.35rem;margin:0 0 1.5rem;max-width:80ch;box-shadow:0 8px 24px -18px rgba(46,49,145,.35)}
+.ci-term h3{font-size:1.1rem;margin:0 0 .4rem;color:var(--pink)}
+.ci-term p{margin:0;line-height:1.9}
+.ci-term__src{margin-top:.5rem!important;font-size:.85rem;color:var(--ink-soft)}
+.ci-term__src a{color:var(--blue)}
