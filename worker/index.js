@@ -123,6 +123,27 @@ const FILE_TYPES = {
   jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png',
 };
 const REVIEW_FIELDS = { name: 200, email: 200, org: 300, role: 200, phone: 50, telegram: 100, section: 300, kind: 50, comment: MAX_FIELD };
+// The first report is open for review until the end of 12 December 2026 (Damascus time).
+// Keep in step with reviewUntil in src/data/report.json.
+const REVIEW_UNTIL = Date.parse('2026-12-12T23:59:59+03:00');
+const PUBLIC_MAX = 3000; // chars of a comment shown on the page
+
+async function ensureCommentsTable(env) {
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS public_comments (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')), submission_id INTEGER, name TEXT NOT NULL, role TEXT, org TEXT, section TEXT, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'visible')"),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_pc_status ON public_comments(status, id)'),
+  ]);
+}
+
+// GET /api/comments → the visible public comments, newest first.
+async function comments(request, env) {
+  if (request.method !== 'GET') return json({ message: 'Method not allowed' }, 405);
+  await ensureCommentsTable(env);
+  const rows = await env.DB.prepare("SELECT id, created_at, name, role, org, section, body FROM public_comments WHERE status = 'visible' ORDER BY id DESC LIMIT 300").all();
+  return new Response(JSON.stringify({ ok: true, open: Date.now() <= REVIEW_UNTIL, comments: rows.results }), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=30' },
+  });
+}
 
 async function ensureFilesTable(env) {
   await env.DB.batch([
@@ -141,6 +162,10 @@ async function review(request, env) {
   let form;
   try { form = await request.formData(); } catch { return json({ message: 'تعذّر قراءة النموذج.' }, 400); }
   if (form.get('website')) return json({ ok: true }); // honeypot
+  if (Date.now() > REVIEW_UNTIL && String(form.get('page') || '') !== '/ci') {
+    return json({ message: 'انتهت فترة المراجعة العامة للتقرير الأول في 12 كانون الأول (ديسمبر) 2026. شكرًا لاهتمامك؛ تواصل معنا عبر صفحة التواصل.' }, 410);
+  }
+  const publish = String(form.get('publish') || '') !== '';
 
   const data = {};
   for (const [k, max] of Object.entries(REVIEW_FIELDS)) {
@@ -160,6 +185,8 @@ async function review(request, env) {
     if (!FILE_TYPES[ext]) return json({ message: 'نوع الملف غير مدعوم. الأنواع المقبولة: PDF، Word، ODT، RTF، TXT، JPG، PNG.' }, 415);
   }
   if (!file && !data.comment) return json({ message: 'أرفق ملفًا أو اكتب تعليقًا.' }, 400);
+  if (publish && !data.comment) return json({ message: 'اكتب تعليقك في خانة «تعليقك» حتى يُنشر على الصفحة.' }, 400);
+  if (publish && data.comment.length > PUBLIC_MAX) return json({ message: `التعليق المنشور حتى ${PUBLIC_MAX} حرف. اختصره، أو أرسل نصًا أطول دون نشر أو في ملف مرفق.` }, 413);
 
   const ip = request.headers.get('cf-connecting-ip') || '';
   const ipHash = (await sha256(ip + (env.IP_SALT || 'soun'))).slice(0, 32);
@@ -171,6 +198,7 @@ async function review(request, env) {
   const page = String(form.get('page') || '/report.html').slice(0, 200);
   const { name, email } = data;
   if (file) data.file = { name: String(file.name).slice(0, 200), size: file.size, type: FILE_TYPES[ext] };
+  if (publish) data.publish = true;
   delete data.name; delete data.email;
   const res = await env.DB
     .prepare('INSERT INTO submissions (type, page, name, email, data, ip_hash, country) VALUES (?, ?, ?, ?, ?, ?, ?)')
@@ -194,11 +222,22 @@ async function review(request, env) {
     }
   }
 
+  let commentId = 0;
+  if (publish) {
+    await ensureCommentsTable(env);
+    const pc = await env.DB
+      .prepare('INSERT INTO public_comments (submission_id, name, role, org, section, body) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(sid, name, data.role || null, data.org || null, data.section || null, data.comment)
+      .run();
+    commentId = pc.meta.last_row_id;
+  }
+
   if (page === '/ci' && name === 'CI smoke test') {
     await env.DB.prepare('DELETE FROM review_files WHERE submission_id = ?').bind(sid).run().catch(() => {});
     await env.DB.prepare('DELETE FROM submissions WHERE id = ?').bind(sid).run();
+    if (commentId) await env.DB.prepare('DELETE FROM public_comments WHERE id = ?').bind(commentId).run();
   }
-  return json({ ok: true });
+  return json(publish ? { ok: true, published: true } : { ok: true });
 }
 
 // ---------------------------------------------------------------------------
@@ -235,9 +274,26 @@ async function admin(url, env) {
     const tr = rows.results.map((r) => {
       let d = {}; try { d = JSON.parse(r.data); } catch {}
       const f = d.file ? `<a href="/api/admin/file/${r.id}?token=${tok}">${escH(d.file.name)}</a> <small>(${Math.round(d.file.size / 1024)} KB)</small>` : '—';
-      return `<tr><td>${r.id}</td><td>${escH(r.created_at)}</td><td>${escH(r.name)}<br><small>${escH(r.email)}</small></td><td>${escH(d.org)}<br><small>${escH(d.role)}</small></td><td dir="ltr">${escH(d.phone)}<br>${escH(d.telegram)}</td><td>${escH(d.kind)} ${escH(d.section)}</td><td style="white-space:pre-wrap;max-width:32rem">${escH(d.comment || d.text)}</td><td>${f}</td></tr>`;
+      return `<tr><td>${r.id}</td><td>${escH(r.created_at)}</td><td>${escH(r.name)}<br><small>${escH(r.email)}</small></td><td>${escH(d.org)}<br><small>${escH(d.role)}</small></td><td dir="ltr">${escH(d.phone)}<br>${escH(d.telegram)}</td><td>${escH(d.kind)} ${escH(d.section)}${d.publish ? '<br><b>منشور على الصفحة</b>' : ''}</td><td style="white-space:pre-wrap;max-width:32rem">${escH(d.comment || d.text)}</td><td>${f}</td></tr>`;
     }).join('');
     const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>مراجعات التقرير — صون</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:24px;color:#1C1D3F}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:start}th{background:#2E3191;color:#fff}small{color:#666}</style><h1>مراجعات التقرير الأول (${rows.results.length})</h1><table><tr><th>#</th><th>التاريخ</th><th>الاسم والبريد</th><th>الجهة والصفة</th><th>الجوال وتيليجرام</th><th>النوع والقسم</th><th>التعليق</th><th>الملف</th></tr>${tr}</table></html>`;
+    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  }
+  const cm = url.pathname.match(/^\/api\/admin\/comments\/(\d+)\/(hide|show)$/);
+  if (url.pathname === '/api/admin/comments' || cm) {
+    // Public comments go live at once; the team can hide (or restore) any of them here.
+    await ensureCommentsTable(env);
+    if (cm) {
+      await env.DB.prepare('UPDATE public_comments SET status = ? WHERE id = ?').bind(cm[2] === 'hide' ? 'hidden' : 'visible', +cm[1]).run();
+      return Response.redirect(new URL(`/api/admin/comments?token=${tok}`, url).toString(), 303);
+    }
+    const rows = await env.DB.prepare('SELECT id, created_at, submission_id, name, role, org, section, body, status FROM public_comments ORDER BY id DESC LIMIT 1000').all();
+    const tr = rows.results.map((r) => {
+      const on = r.status === 'visible';
+      const act = `<a href="/api/admin/comments/${r.id}/${on ? 'hide' : 'show'}?token=${tok}">${on ? 'إخفاء' : 'إظهار'}</a>`;
+      return `<tr style="${on ? '' : 'opacity:.5'}"><td>${r.id}</td><td>${escH(r.created_at)}</td><td>${escH(r.name)}<br><small>${escH([r.role, r.org].filter(Boolean).join(' · '))}</small></td><td>${escH(r.section)}</td><td style="white-space:pre-wrap;max-width:36rem">${escH(r.body)}</td><td>${on ? 'ظاهر' : 'مخفي'}<br>${act}</td></tr>`;
+    }).join('');
+    const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>التعليقات العامة — صون</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:24px;color:#1C1D3F}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:start}th{background:#2E3191;color:#fff}small{color:#666}a{color:#D3145A;font-weight:700}</style><h1>التعليقات العامة على التقرير الأول (${rows.results.length})</h1><p>تظهر التعليقات على الصفحة فور إرسالها. «إخفاء» يزيلها من الصفحة دون حذفها، و«إظهار» يعيدها.</p><table><tr><th>#</th><th>التاريخ</th><th>الاسم والصفة</th><th>القسم</th><th>التعليق</th><th>الحالة</th></tr>${tr}</table></html>`;
     return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   }
   if (url.pathname === '/api/admin/subscribers') {
@@ -289,6 +345,10 @@ export default {
     if (url.pathname === '/api/review') {
       try { return await review(request, env); }
       catch (e) { console.error(e); return json({ message: 'تعذّر الإرسال. حاول مجددًا بعد قليل.' }, 500); }
+    }
+    if (url.pathname === '/api/comments') {
+      try { return await comments(request, env); }
+      catch (e) { console.error(e); return json({ message: 'تعذّر تحميل التعليقات.' }, 500); }
     }
     if (url.pathname.startsWith('/api/admin/')) {
       try { return await admin(url, env); }
