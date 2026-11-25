@@ -48,7 +48,15 @@
   var wide = matchMedia('(min-width:1081px)');
   $$('[data-dd]').forEach(function (dd) {
     var b = $('.nav-dd__btn', dd), t = 0;
-    var set = function (open) { dd.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    var menu = $('.nav-dd__menu', dd);
+    /* القائمة تفتح نحو الجهة التي تتسع لها، فلا تخرج عن حافة الشاشة */
+    var fit = function () {
+      dd.classList.remove('nav-dd--flip');
+      if (!wide.matches || !menu) return;
+      var r = menu.getBoundingClientRect();
+      if (r.left < 8 || r.right > document.documentElement.clientWidth - 8) dd.classList.add('nav-dd--flip');
+    };
+    var set = function (open) { dd.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) fit(); };
     b.addEventListener('click', function () { set(!dd.classList.contains('is-open')); });
     dd.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && wide.matches) { clearTimeout(t); set(true); } });
     dd.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && wide.matches) t = setTimeout(function () { set(false); }, 180); });
