@@ -314,7 +314,8 @@ html[dir=rtl] .split__img{border-radius:var(--r-lg) var(--r-lg) 200px var(--r-lg
 .person p{margin:.4rem 0 0;color:var(--ink-soft);font-size:.98rem;line-height:1.8}
 .person p a{color:var(--blue);text-underline-offset:.2em}
 .person__handle{display:inline-block;margin-inline-start:.5rem;font-family:var(--f-body);font-size:.85rem;font-weight:500;color:var(--ink-soft)}
-.person--lead{grid-column:1/-1;display:flex;align-items:center;gap:1.5rem}
+.person--lead,.person--media{display:flex;align-items:center;gap:1.5rem}
+.person--lead{grid-column:1/-1}
 .person__avatar{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
 
 .note{font-size:.92rem;color:var(--ink-soft);border-inline-start:3px solid var(--blue-20);padding-inline-start:1rem;margin-top:2rem}
@@ -340,7 +341,7 @@ html[dir=rtl] .split__img{border-radius:var(--r-lg) var(--r-lg) 200px var(--r-lg
 }
 @media (max-width:520px){
   .values{grid-template-columns:minmax(0,1fr)}
-  .person--lead{flex-direction:column;align-items:flex-start}
+  .person--lead,.person--media{flex-direction:column;align-items:flex-start}
   .process{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .footer-grid{grid-template-columns:minmax(0,1fr)}
   .date-card dl div{grid-template-columns:minmax(0,1fr);gap:0}
