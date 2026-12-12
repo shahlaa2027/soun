@@ -3,3 +3,10 @@ node_modules/
 .dev.vars
 dist/
 .astro/
+
+# Fonts are licensed to their owners and hosted separately (fonts.soun4sy.online); never commit them.
+public/assets/fonts/
+*.woff
+*.woff2
+*.ttf
+*.otf

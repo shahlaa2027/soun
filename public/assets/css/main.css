@@ -3,9 +3,9 @@
    ملف الأنماط الرئيسي (يتحول لاحقًا إلى style.css في قالب ووردبريس)
    ========================================================== */
 
-@font-face{font-family:"Zarid";src:url(../fonts/zarid-vf.woff) format("woff");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Lama";src:url(../fonts/lama-regular.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Lama";src:url(../fonts/lama-medium.woff) format("woff");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Zarid";src:url(https://fonts.soun4sy.online/zarid-vf.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lama";src:url(https://fonts.soun4sy.online/lama-regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Lama";src:url(https://fonts.soun4sy.online/lama-medium.woff) format("woff");font-weight:500 700;font-display:swap}
 
 :root{
   /* ألوان الهوية */
