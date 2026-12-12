@@ -316,6 +316,7 @@ html[dir=rtl] .split__img{border-radius:var(--r-lg) var(--r-lg) 200px var(--r-lg
 .person__handle{display:inline-block;margin-inline-start:.5rem;font-family:var(--f-body);font-size:.85rem;font-weight:500;color:var(--ink-soft)}
 .person--lead,.person--media{display:flex;align-items:center;gap:1.5rem}
 .person--lead{grid-column:1/-1}
+.person__avatar--soun{background:var(--grad)}
 .person__avatar{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
 
 .note{font-size:.92rem;color:var(--ink-soft);border-inline-start:3px solid var(--blue-20);padding-inline-start:1rem;margin-top:2rem}
