@@ -308,6 +308,19 @@ html[dir=rtl] .split__img{border-radius:var(--r-lg) var(--r-lg) 200px var(--r-lg
 .process h3{font-size:1.15rem;margin-bottom:.25rem}
 .process p{font-size:.95rem;color:var(--ink-soft);margin:0}
 
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:1.5rem 1.75rem}
+.person h3{font-size:1.25rem;margin:0}
+.person p{margin:.4rem 0 0;color:var(--ink-soft);font-size:.98rem;line-height:1.8}
+.person p a{color:var(--blue);text-underline-offset:.2em}
+.person .person__role{margin:.25rem 0 0;font-weight:700;color:var(--ink);font-size:1rem}
+.person .line{display:block}
+.person__handle{display:inline-block;margin-inline-start:.5rem;font-family:var(--f-body);font-size:.85rem;font-weight:500;color:var(--ink-soft)}
+.person--lead,.person--media{display:flex;align-items:center;gap:1.5rem}
+.person--lead{grid-column:1/-1}
+.person__avatar--soun{background:var(--grad)}
+.person__avatar{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+
 .note{font-size:.92rem;color:var(--ink-soft);border-inline-start:3px solid var(--blue-20);padding-inline-start:1rem;margin-top:2rem}
 
 /* ---------- استجابة الشاشات ---------- */
@@ -325,11 +338,13 @@ html[dir=rtl] .split__img{border-radius:var(--r-lg) var(--r-lg) 200px var(--r-lg
   .posts{grid-template-columns:minmax(0,1fr)}
   .goals,.demands,.principles{grid-template-columns:minmax(0,1fr)}
   .values{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people{grid-template-columns:minmax(0,1fr)}
   .report-cover{max-width:320px}
   .sec-head{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
   .values{grid-template-columns:minmax(0,1fr)}
+  .person--lead,.person--media{flex-direction:column;align-items:flex-start}
   .process{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .footer-grid{grid-template-columns:minmax(0,1fr)}
   .date-card dl div{grid-template-columns:minmax(0,1fr);gap:0}
