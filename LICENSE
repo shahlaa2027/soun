@@ -1,0 +1,65 @@
+Soun (صون) campaign website — license / ترخيص المستودع
+
+نصون الأسرة ونحمي المجتمع — www.soun4sy.online
+
+────────────────────────────────────────────
+العربية
+────────────────────────────────────────────
+
+حقوق النشر © 2026 حملة صون ومساهمو المستودع.
+
+ما لم يُذكر غير ذلك، تُتاح مواد هذا المستودع وكوده بترخيص
+المشاع الإبداعي نسب المصنف – غير تجاري 4.0 دولي (CC BY-NC 4.0):
+
+  https://creativecommons.org/licenses/by-nc/4.0/deed.ar
+  النص القانوني الكامل: https://creativecommons.org/licenses/by-nc/4.0/legalcode.ar
+
+يحق لك النسخ والتوزيع والتعديل والبناء على هذه المواد لأغراض غير تجارية،
+بشرط نسب العمل إلى صون وذكر الترخيص وبيان ما عُدّل. أما الاستخدام التجاري
+(المنتجات والخدمات والحملات التجارية أو أي استخدام غايته الأساسية الربح
+أو المقابل المالي) فيحتاج إذنًا مكتوبًا مسبقًا:
+
+  campaign@soun4sy.online
+
+المستثنى من هذا الترخيص (كل الحقوق محفوظة ما لم يُمنح إذن مكتوب):
+- شعار صون وهويتها البصرية.
+- الخطوط (ومنها خطا «زرد» و«لاما» ومجلد public/assets/fonts) فهي مرخّصة لأصحابها
+  وليست لإعادة التوزيع.
+- الصور والمقاطع والنصوص والبيانات المملوكة لغير صون، وهي خاضعة لتراخيص أصحابها.
+- مكتبات الطرف الثالث المثبّتة عبر npm، وهي خاضعة لتراخيصها.
+
+المواد التي نشرتها صون سابقًا صراحةً بترخيص CC BY 4.0 تبقى متاحة بذلك الترخيص
+لمن حصل عليها قبل هذا التاريخ، لأن تراخيص المشاع الإبداعي غير قابلة للسحب.
+
+المساهمات المرسلة إلى المستودع تُنشر بالترخيص نفسه.
+
+────────────────────────────────────────────
+English
+────────────────────────────────────────────
+
+Copyright (c) 2026 Soun campaign and repository contributors.
+
+Unless stated otherwise, the content and code in this repository are licensed
+under the Creative Commons Attribution-NonCommercial 4.0 International license
+(CC BY-NC 4.0):
+
+  https://creativecommons.org/licenses/by-nc/4.0/
+  Full legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+You may copy, redistribute, adapt and build upon the material for
+non-commercial purposes, with attribution to Soun, a link to the license, and
+an indication of changes. Commercial use requires prior written permission
+from campaign@soun4sy.online.
+
+Excluded (all rights reserved unless written permission is given):
+- The Soun logo and visual identity.
+- Fonts (including Zarid and Lama, and public/assets/fonts), which belong to
+  their owners and are not licensed for redistribution here.
+- Images, media, text and data owned by third parties, under their own licenses.
+- Third-party npm dependencies, under their own licenses.
+
+Material that Soun has previously published expressly under CC BY 4.0 remains
+available under that license to anyone who obtained it before this date,
+because Creative Commons licenses are irrevocable.
+
+Contributions submitted to this repository are published under the same license.

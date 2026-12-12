@@ -1,0 +1,39 @@
+name: خطأ في الموقع
+description: رابط مكسور، خلل في العرض، مشكلة في الإتاحة أو في أحد النماذج
+title: "[خلل] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **لا تضع بيانات شخصية** في هذا النموذج العلني. إن كان الخلل أمنيًا فاتبع [SECURITY.md](https://github.com/shahlaa2027/soun/blob/main/SECURITY.md).
+  - type: input
+    id: url
+    attributes:
+      label: الصفحة
+      placeholder: https://soun4sy.online/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: ماذا حدث؟ وماذا توقعت؟
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: خطوات إعادة الإنتاج
+      placeholder: |
+        1. افتح...
+        2. اضغط...
+  - type: input
+    id: env
+    attributes:
+      label: المتصفح والجهاز
+      placeholder: Safari على iPhone، Chrome على Windows...
+  - type: textarea
+    id: shots
+    attributes:
+      label: لقطات شاشة
+      description: اسحب الصورة إلى هنا. تأكد أنها لا تظهر بيانات شخصية.

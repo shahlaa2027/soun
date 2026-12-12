@@ -1,0 +1,76 @@
+name: مساهمة محتوى
+description: اقترح مقالًا أو مصدرًا أو تصحيحًا أو مادة تصميم، وارفع ملفاتك
+title: "[مساهمة] "
+labels: ["contribution"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكرًا لمساهمتك في صون.
+        **هذا النموذج علني.** لا تضع أسماء أطفال أو صورهم، ولا أسماء أطراف، ولا تفاصيل قضايا منظورة. التجارب الشخصية تُرسل بالبريد إلى campaign@soun4sy.online.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: نوع المساهمة
+      options:
+        - مقال أو نص توعوي
+        - مصدر أو مرجع (قانوني، شرعي، دراسة)
+        - حكم قضائي محذوف الأسماء
+        - تصحيح معلومة
+        - ترجمة أو تبسيط (بطاقات، أدلة)
+        - تصميم أو إنفوغرافيك أو فيديو
+        - أخرى
+    validations:
+      required: true
+  - type: dropdown
+    id: demand
+    attributes:
+      label: المطلب الذي تخدمه
+      options:
+        - النفقة والحضانة
+        - المنظومة العدلية
+        - هيئة النوازل
+        - الحراك العلمي التوعوي
+        - لا أعرف
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: وصف المساهمة
+      description: ما هي المادة، وما الذي تضيفه أو تصححه؟ إن كان تصحيحًا فاذكر الصفحة والنص الحالي والنص المقترح.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: المصادر
+      description: روابط أو مراجع يمكن التحقق منها (رقم عدد الجريدة الرسمية، اسم الدراسة، رابط الحكم...). المصدر ضروري للمعلومات القانونية والتاريخية.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: الملفات
+      description: اسحب الملفات إلى هنا (صور، PDF، DOCX، حتى 25 ميغابايت)، أو ضع روابطها. تأكد من حذف الأسماء والبيانات الشخصية منها.
+  - type: dropdown
+    id: license
+    attributes:
+      label: الحقوق والنسب
+      description: بأي صيغة تنشر مساهمتك؟
+      options:
+        - أنا صاحب المادة، وأوافق على نشرها بترخيص CC BY-NC 4.0 (غير تجاري) مع نسبتها إلى اسمي
+        - أنا صاحب المادة، وأوافق على نشرها بترخيص CC BY-NC 4.0 (غير تجاري) دون ذكر اسمي
+        - المادة لغيري، ولدي إذن بنشرها (وسأذكر التفاصيل أعلاه)
+        - مادة منشورة سابقًا (وسأذكر الرابط والترخيص أعلاه)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: قبل الإرسال
+      options:
+        - label: لا تحتوي المساهمة على أسماء أطفال أو صور لهم، ولا أسماء أطراف، ولا تفاصيل قضايا منظورة
+          required: true
+        - label: أفهم أن الإرسال لا يعني القبول التلقائي، وأن فريق التنسيق يراجع المساهمة قبل أي نشر
+          required: true
