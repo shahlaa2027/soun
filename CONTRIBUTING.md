@@ -69,9 +69,10 @@
 ## الحقوق والترخيص
 
 - بإرسال مساهمتك تؤكد أنك صاحبها أو لديك إذن بنشرها، وأنها لا تتضمن مواد محمية تخص غيرك دون إذن. اذكر مصدر أي صورة أو اقتباس.
-- المحتوى المنشور بترخيص مفتوح يخضع لـ [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ar) ونسبته إليك تُحفظ بالصيغة التي تحددها في المساهمة.
-- ترخيص الكود مذكور في ملف `LICENSE` في جذر المستودع.
-- الشعار والهوية البصرية لا يُعاد استخدامهما لتقديم عمل على أنه صادر عن صون دون موافقة الفريق.
+- **تُنشر المساهمات بالترخيص نفسه للمستودع:** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ar) (نسب المصنف، غير تجاري). أي أن الجميع يستطيع استخدامها وتعديلها لأغراض غير تجارية مع نسبتها، وأن الاستخدام التجاري يحتاج إذنًا. التفاصيل في [LICENSE](LICENSE).
+- يُحفظ نسب مساهمتك إليك بالصيغة التي تحددها في المساهمة (باسمك أو دون اسم).
+- لا ترفع خطوطًا أو صورًا أو مواد مملوكة لغيرك إلا إن كان ترخيصها يسمح بإعادة نشرها، واذكر ترخيصها.
+- الشعار والهوية البصرية خارج الترخيص، ولا يُستخدمان لتقديم عمل على أنه صادر عن صون دون موافقة الفريق.
 
 ## قواعد السلوك
 
@@ -85,4 +86,4 @@
 
 ## Contributing (English summary)
 
-Open a **content contribution** issue to suggest an article, a source or a correction (drag files into the attachment box), or fork the repo and open a pull request against `main` after running `npm run build`. Issues and PRs are public: never include children's names or photos, names of parties, or details of ongoing cases, and send personal testimonies by email to campaign@soun4sy.online. Contributions are reviewed by the coordination team before anything is merged or published.
+Open a **content contribution** issue to suggest an article, a source or a correction (drag files into the attachment box), or fork the repo and open a pull request against `main` after running `npm run build`. Issues and PRs are public: never include children's names or photos, names of parties, or details of ongoing cases, and send personal testimonies by email to campaign@soun4sy.online. Contributions are published under the repository license (CC BY-NC 4.0: free for non-commercial use with attribution). Contributions are reviewed by the coordination team before anything is merged or published.

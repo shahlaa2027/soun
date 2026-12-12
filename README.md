@@ -4,7 +4,7 @@
 
 هذا هو المستودع المفتوح لموقع حملة صون ([www.soun4sy.online](https://www.soun4sy.online)). صون حملة مجتمعية تشاركية تعمل بالأدلة والتوثيق على سدّ الفجوة بين مقاصد الشريعة في العدل والرحمة وإجراءات قانون الأحوال الشخصية في سوريا.
 
-المشروع مفتوح المصدر ومفتوح للمساهمة: المقالات والمصادر والقوالب والتصاميم والكود، وكل ما يساعد على أن تصل المعرفة الموثوقة إلى الناس.
+المشروع مفتوح للاطلاع والمساهمة، وللاستخدام والتعديل **غير التجاري**: المقالات والمصادر والقوالب والتصاميم والكود، وكل ما يساعد على أن تصل المعرفة الموثوقة إلى الناس.
 
 ## كيف تساهم؟
 
@@ -38,7 +38,13 @@ npm run build      # فحص Astro + البناء + فحص الروابط
 
 ## الترخيص
 
-المواد الموسومة صراحةً بترخيص [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ar) يمكن مشاركتها وتكييفها بشرط النسب. وتفاصيل الاستخدام في [سياسة الموقع](https://soun4sy.online/contribute.html#policy). الشعار والهوية البصرية لا يُستخدمان لتقديم عمل على أنه صادر عن صون دون موافقة فريق التنسيق.
+المستودع مفتوح للجميع ليطّلعوا عليه ويساهموا فيه ويستخدموه **لأغراض غير تجارية**، بترخيص [المشاع الإبداعي نسب المصنف – غير تجاري 4.0 (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.ar). التفاصيل في ملف [LICENSE](LICENSE).
+
+- **يمكنك:** النسخ والتعديل والمشاركة، والتعلّم من الكود، وتنظيم ورشة أو حملة توعوية غير ربحية بالاستناد إلى المواد، مع نسب العمل إلى صون.
+- **لا يمكنك دون إذن مكتوب:** استخدام المواد أو الكود في منتج أو خدمة أو حملة تجارية أو بهدف الربح.
+- **خارج الترخيص:** الشعار والهوية البصرية، والخطوط، والصور والمواد المملوكة لغير صون.
+
+لطلب إذن لاستخدام تجاري: [campaign@soun4sy.online](mailto:campaign@soun4sy.online)
 
 ## تابعنا
 
@@ -48,4 +54,4 @@ npm run build      # فحص Astro + البناء + فحص الروابط
 
 ## English summary
 
-Soun (صون) is a community-driven, evidence-based campaign working to close the gap between the Sharia's goals of justice and mercy and the procedures of Syria's personal status law. This repository holds the campaign website (Astro on Cloudflare Workers) and is open to contributions: articles, sources, corrections, designs and code. See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and pull requests are public, so never include children's names or photos, names of parties, or details of ongoing cases. Send personal testimonies by email to campaign@soun4sy.online.
+Soun (صون) is a community-driven, evidence-based campaign working to close the gap between the Sharia's goals of justice and mercy and the procedures of Syria's personal status law. This repository holds the campaign website (Astro on Cloudflare Workers) and is open to contributions and to non-commercial reuse under CC BY-NC 4.0 (see LICENSE): articles, sources, corrections, designs and code. Commercial use requires written permission. See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and pull requests are public, so never include children's names or photos, names of parties, or details of ongoing cases. Send personal testimonies by email to campaign@soun4sy.online.
