@@ -28,9 +28,6 @@ Soun (صون) campaign website — license / ترخيص المستودع
 - الصور والمقاطع والنصوص والبيانات المملوكة لغير صون، وهي خاضعة لتراخيص أصحابها.
 - مكتبات الطرف الثالث المثبّتة عبر npm، وهي خاضعة لتراخيصها.
 
-المواد التي نشرتها صون سابقًا صراحةً بترخيص CC BY 4.0 تبقى متاحة بذلك الترخيص
-لمن حصل عليها قبل هذا التاريخ، لأن تراخيص المشاع الإبداعي غير قابلة للسحب.
-
 المساهمات المرسلة إلى المستودع تُنشر بالترخيص نفسه.
 
 ────────────────────────────────────────────
@@ -57,9 +54,5 @@ Excluded (all rights reserved unless written permission is given):
   their owners and are not licensed for redistribution here.
 - Images, media, text and data owned by third parties, under their own licenses.
 - Third-party npm dependencies, under their own licenses.
-
-Material that Soun has previously published expressly under CC BY 4.0 remains
-available under that license to anyone who obtained it before this date,
-because Creative Commons licenses are irrevocable.
 
 Contributions submitted to this repository are published under the same license.

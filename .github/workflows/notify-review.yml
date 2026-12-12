@@ -1,0 +1,38 @@
+name: notify-review
+
+# When a contribution arrives (issue or pull request), label it and notify the maintainer
+# so it is read before anything is published. Nothing reaches the site without a merge to main.
+on:
+  issues:
+    types: [opened, reopened]
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      # Only GitHub API calls here. This job never checks out or runs code from a pull request.
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const label = 'needs-review';
+            try {
+              await github.rest.issues.getLabel({ ...context.repo, name: label });
+            } catch (e) {
+              await github.rest.issues.createLabel({
+                ...context.repo, name: label, color: 'D3145A',
+                description: 'مساهمة جديدة بانتظار مراجعة فريق التنسيق'
+              });
+            }
+            const number = context.payload.pull_request?.number ?? context.payload.issue.number;
+            const kind = context.payload.pull_request ? 'طلب دمج' : 'مساهمة';
+            await github.rest.issues.addLabels({ ...context.repo, issue_number: number, labels: [label] });
+            await github.rest.issues.createComment({
+              ...context.repo, issue_number: number,
+              body: `@shahlaa2027 وصل ${kind} جديد بانتظار المراجعة. لا يُنشر شيء على الموقع قبل قراءته واعتماده ودمجه.`
+            });
