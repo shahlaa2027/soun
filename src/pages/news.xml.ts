@@ -1,16 +1,17 @@
 import type { APIRoute } from 'astro';
 import news from '../data/news.json';
-import { NEWS_CATEGORIES } from '../lib/news';
+import { NEWS_CATEGORIES, newsHref, type NewsItem } from '../lib/news';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const GET: APIRoute = async ({ site }) => {
-  const list = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 50);
+  const list = [...(news as NewsItem[])].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 50);
   const items = list.map((n) => {
-    const desc = [('summary' in n && n.summary) || '', `المصدر: ${n.source}`].filter(Boolean).join(' — ');
+    const desc = [n.summary || '', `المصدر: ${n.source}`].filter(Boolean).join(' — ');
     return `  <item>
     <title>${esc(n.title)}</title>
-    <link>${esc(n.url)}</link>
+    <link>${esc(new URL(newsHref(n), site).href)}</link>
+    <source url="${esc(n.url)}">${esc(n.source)}</source>
     <guid isPermaLink="false">soun-news-${esc(n.id)}</guid>
     <pubDate>${new Date(`${n.date}T12:00:00Z`).toUTCString()}</pubDate>
     <category>${esc(NEWS_CATEGORIES[n.category] ?? n.category)}</category>

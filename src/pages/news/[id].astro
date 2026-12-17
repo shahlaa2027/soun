@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import news from '../../data/news.json';
+import site from '../../data/site.json';
+import { NEWS_CATEGORIES, hasItemPage, newsHref, newsDate, paragraphs, type NewsItem } from '../../lib/news';
+
+/* صفحة لكل خبر خارجي، بعنوان /news/<id>.html. أخبار نشاطات صون تشير إلى صفحاتها الأصلية ولا تُكرَّر هنا. */
+export function getStaticPaths() {
+  const list = (news as NewsItem[]).slice().sort((a, b) => b.date.localeCompare(a.date));
+  return list.filter(hasItemPage).map((n) => ({ params: { id: n.id }, props: { n, list } }));
+}
+
+const { n, list } = Astro.props as { n: NewsItem; list: NewsItem[] };
+const cat = NEWS_CATEGORIES[n.category] ?? '';
+const related = list.filter((x) => x.id !== n.id).sort((a, b) => Number(b.category === n.category) - Number(a.category === n.category)).slice(0, 3);
+
+const url = new URL(`/news/${n.id}.html`, site.url).href;
+const abs = (p: string) => new URL(p, site.url).href;
+const desc = n.summary || `${n.title} — المصدر: ${n.source}`;
+const org = { '@type': 'Organization', name: 'صون', alternateName: 'Soun', url: site.url, logo: { '@type': 'ImageObject', url: abs('/assets/img/symbol-192.webp') }, sameAs: site.sameAs };
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, description: desc, inLanguage: 'ar', url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url }, datePublished: `${n.date}T12:00:00Z`,
+    isBasedOn: n.url, articleSection: cat, author: org, publisher: org,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'أخبار الملف', item: abs('/news.html') },
+      { '@type': 'ListItem', position: 3, name: n.title, item: url },
+    ],
+  },
+];
+---
+<Base title={`${n.title} — أخبار الملف · صون`} description={desc} current="news" type="article"
+  article={{ published: new Date(`${n.date}T12:00:00Z`), section: cat }} jsonld={jsonld}>
+<link slot="head" rel="alternate" type="application/rss+xml" title="أخبار الملف — صون" href="/news.xml">
+
+<article class="single news-single" data-cat={n.category}>
+  <header class="single__head wrap">
+    <p class="crumbs crumbs--dark"><a href="/">الرئيسية</a> / <a href="/news.html">أخبار الملف</a> / {cat}</p>
+    <span class="news-single__tag">{cat}</span>
+    <h1>{n.title}</h1>
+    <p class="single__meta">
+      <span><time datetime={n.date}>{newsDate(n.date)}</time></span>
+      <span>المصدر: {n.source}</span>
+    </p>
+  </header>
+
+  <div class="wrap single__body">
+    <div class="prose">
+      {n.summary && <p class="lead news-single__sum">{n.summary}</p>}
+      {paragraphs(n.body).map((p) => <p>{p}</p>)}
+      <p class="news-single__note">ملخص بصياغة فريق صون. نقل الخبر لا يعني تبنّي ما ورد فيه، والتفاصيل الكاملة في المصدر الأصلي.</p>
+    </div>
+
+    <aside class="license-box news-src" aria-labelledby="src-h">
+      <h2 id="src-h">المصدر الأصلي</h2>
+      <p>{n.source}<br><span class="news-src__date">{newsDate(n.date)}</span></p>
+      <a class="btn btn--primary" href={n.url} target="_blank" rel="noopener">اقرأ في المصدر <span aria-hidden="true">↗</span></a>
+      <div class="share-mini"><a href="/news.html">كل الأخبار</a><a href="/news.xml">خلاصة RSS</a><a href="/contact.html">أرسل خبرًا فاتنا</a></div>
+    </aside>
+  </div>
+</article>
+
+{related.length > 0 && (
+<section class="section section--tint" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="rel-h">أخبار ذات صلة</h2><a class="link-more" href="/news.html">كل الأخبار</a></div>
+    <div class="news-list">
+      {related.map((r) => (
+        <article class="news-item news-item--compact" data-cat={r.category}>
+          <div class="news-item__file">
+            <span class="news-item__tab">{NEWS_CATEGORIES[r.category] ?? ''}</span>
+            <div class="news-item__card">
+              <h3><a href={newsHref(r)}>{r.title}</a></h3>
+              {r.summary && <p>{r.summary}</p>}
+              <div class="news-item__foot"><span class="post__meta"><time datetime={r.date}>{newsDate(r.date)}</time> · المصدر: {r.source}</span></div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+)}
+</Base>

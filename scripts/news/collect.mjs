@@ -13,6 +13,8 @@ const DAYS = Number(process.env.NEWS_DAYS || 10);
 const MAX = Number(process.env.NEWS_MAX || 40);
 const kw = JSON.parse(await readFile(path.join(here, 'keywords.json'), 'utf8'));
 const published = JSON.parse(await readFile(path.join(root, 'src/data/news.json'), 'utf8'));
+const { reviewers } = JSON.parse(await readFile(path.join(here, 'reviewers.json'), 'utf8'));
+const mention = reviewers.map((r) => `@${r}`).join(' ');
 
 /* ---------- أدوات النص ---------- */
 const AR_DIAC = /[\u064B-\u065F\u0670\u0640]/g;
@@ -128,13 +130,13 @@ const day = (d) => d.toISOString().slice(0, 10);
 const label = Object.fromEntries(kw.groups.map((g) => [g.category, g.label]));
 const today = day(new Date());
 const lines = [
-  `@shahlaa2027 مسودة أخبار الأسبوع جاهزة للمراجعة: ${ar(picked.length)} خبرًا جديدًا عن ملف الأحوال الشخصية في سوريا، من آخر ${ar(DAYS)} أيام.`,
+  `${mention} مسودة أخبار الأسبوع جاهزة للمراجعة: ${ar(picked.length)} خبرًا جديدًا عن ملف الأحوال الشخصية في سوريا، من آخر ${ar(DAYS)} أيام.`,
   '',
-  '**لا يُنشر أي خبر قبل موافقتك.** طريقة الاعتماد:',
+  '**لا يُنشر أي خبر قبل موافقة أحد المراجِعين، وموافقة واحد تكفي.** طريقة الاعتماد:',
   '1. افتحي الرابط وتأكدي من صحة الخبر وصلته بالملف.',
-  '2. ضعي علامة ✓ في مربع «نشر» للخبر المعتمد (يمكن الضغط على المربع مباشرة).',
-  '3. عدّلي إن شئتِ العنوان أو التصنيف، واكتبي في سطر «الملخص» سطرين بصياغة صون (لا تنسخي نص المقال).',
-  '4. حين تنتهين اكتبي تعليقًا فيه كلمة **نشر**، فيُفتح طلب دمج بالأخبار المعتمدة، ولا تظهر في الموقع إلا بعد دمجه.',
+  '2. ضع علامة ✓ في مربع «نشر» للخبر المعتمد (يمكن الضغط على المربع مباشرة).',
+  '3. عدّل إن شئت العنوان أو التصنيف، واكتب في سطر «الملخص» سطرين بصياغة صون (لا تنسخ نص المقال). ويمكن إضافة سطر «- **التفاصيل:** …» لنص أطول يظهر في صفحة الخبر.',
+  '4. حين تنتهي اكتب تعليقًا فيه كلمة **نشر**، فيُفتح طلب دمج بالأخبار المعتمدة، ولا تظهر في الموقع إلا بعد دمجه.',
   '',
   `التصنيفات المتاحة: ${[...kw.groups.map((g) => `\`${g.category}\` ${g.label}`), '`soun` نشاطات صون'].join('، ')}.`,
   '',
@@ -161,4 +163,5 @@ await mkdir(outDir, { recursive: true });
 await writeFile(path.join(outDir, 'issue.md'), lines.join('\n'));
 await writeFile(path.join(outDir, 'title.txt'), `مسودة أخبار الملف — ${today}`);
 await writeFile(path.join(outDir, 'count.txt'), String(picked.length));
+await writeFile(path.join(outDir, 'assignees.txt'), reviewers.join(','));
 console.log(`candidates: ${found.size}, relevant: ${items.length}, in draft: ${picked.length}`);

@@ -306,6 +306,21 @@ html[dir=rtl] .case{border-radius:var(--r-md) 0 var(--r-md) var(--r-md)}
 @media (max-width:860px){.news-hero__in{grid-template-columns:minmax(0,1fr)}.news-hero__side{width:min(100%,420px)}.news-filters{position:static}}
 @media (max-width:620px){.news-item{grid-template-columns:minmax(0,1fr);gap:.5rem}.news-item__date{flex-direction:row;padding:0}.news-item__date time{flex-direction:row;gap:.4rem;align-items:baseline}.news-item__date b{font-size:1.1rem;margin:0}.news-item__date::after{display:none}.news-item__card{padding:1.25rem}.news-item h2{font-size:1.25rem}.next-card{margin:-3rem .75rem 0}}
 
+/* ---------- صفحة الخبر ---------- */
+.news-single{--c:var(--blue)}
+.news-single[data-cat=custody]{--c:var(--purple)}
+.news-single__tag{display:inline-block;margin-bottom:.9rem;padding:.3rem .9rem .4rem;font-size:.82rem;font-weight:500;color:#fff;background:var(--c);border-radius:14px 14px 14px 4px}
+.news-single__sum{max-width:none;color:var(--ink);margin-bottom:1.5rem}
+.news-single__note{margin-top:2rem;padding-top:1rem;border-top:1px dashed var(--line);font-size:.93rem;color:var(--ink-soft)}
+.news-src p{margin:.5rem 0 1.25rem;font-weight:500}
+.news-src__date{font-weight:400;font-size:.9rem;color:var(--ink-soft)}
+.news-src .btn{width:100%;justify-content:center}
+.news-item--compact{grid-template-columns:minmax(0,1fr)}
+.news-item h3{font-size:1.25rem;line-height:1.5;margin:0}
+.news-item h3 a{color:var(--ink);text-decoration:none}
+.news-item h3 a:hover,.news-item h3 a:focus-visible{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:.3em}
+@media (max-width:860px){.news-single .single__body{grid-template-columns:minmax(0,1fr)}.news-src{position:static}}
+
 /* ---------- شريط المساهمة ---------- */
 .band{position:relative;background:var(--grad);color:#fff;border-radius:var(--r-lg);padding:clamp(2.25rem,1.5rem + 3vw,4rem);overflow:hidden;isolation:isolate}
 .band::after{ /* نمط الدوائر من الدليل */
