@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { allArticles, hasPage } from '../lib/articles';
 
-const PAGES = ['/', '/about.html', '/timeline.html', '/articles.html', '/report.html', '/sessions.html', '/kick-off-session.html', '/field-testimony-workshop.html',
+const PAGES = ['/', '/about.html', '/timeline.html', '/articles.html', '/news.html', '/report.html', '/sessions.html', '/kick-off-session.html', '/field-testimony-workshop.html',
   '/contribute.html', '/faq.html', '/contact.html', '/media.html', '/privacy.html'];
 
 export const GET: APIRoute = async ({ site }) => {

@@ -20,6 +20,11 @@
     "label": "المقالات"
   },
   {
+    "href": "/news.html",
+    "key": "news",
+    "label": "الأخبار"
+  },
+  {
     "href": "/report.html",
     "key": "report",
     "label": "التقرير الأول"

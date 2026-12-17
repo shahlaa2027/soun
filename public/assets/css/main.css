@@ -225,6 +225,17 @@ html[dir=rtl] .case{border-radius:var(--r-md) 0 var(--r-md) var(--r-md)}
 .post p{color:var(--ink-soft);font-size:.98rem;margin:0 0 .8rem}
 .post__meta{margin-top:auto;font-size:.85rem;color:var(--ink-soft)}
 
+/* ---------- أخبار الملف ---------- */
+.news-list{display:grid;max-width:900px}
+.news-item{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.5rem var(--gap);padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.news-item:first-child{border-top:1px solid var(--line)}
+.news-item__meta{display:flex;flex-direction:column;gap:.3rem;font-size:.88rem;color:var(--ink-soft)}
+.news-item h2{font-size:1.25rem;line-height:1.55;margin:0 0 .45rem}
+.news-item h2 a{color:inherit;text-decoration:none}
+.news-item h2 a:hover,.news-item h2 a:focus-visible{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:.3em}
+.news-item p{margin:0 0 .5rem}
+@media (max-width:620px){.news-item{grid-template-columns:minmax(0,1fr)}.news-item__meta{flex-direction:row;gap:.8rem}}
+
 /* ---------- شريط المساهمة ---------- */
 .band{position:relative;background:var(--grad);color:#fff;border-radius:var(--r-lg);padding:clamp(2.25rem,1.5rem + 3vw,4rem);overflow:hidden;isolation:isolate}
 .band::after{ /* نمط الدوائر من الدليل */

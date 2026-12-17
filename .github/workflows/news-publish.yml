@@ -1,0 +1,59 @@
+name: news-publish
+
+# حين تكتب صاحبة المستودع تعليقًا فيه كلمة «نشر» على مسودة أخبار (وسم news-draft)،
+# تُضاف الأخبار المعلَّمة «نشر» إلى src/data/news.json في طلب دمج. لا يظهر شيء في الموقع قبل دمجه.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  publish:
+    if: >-
+      github.event.issue.pull_request == null &&
+      contains(github.event.issue.labels.*.name, 'news-draft') &&
+      github.event.comment.user.login == github.repository_owner &&
+      (contains(github.event.comment.body, 'نشر') || contains(github.event.comment.body, '/publish'))
+    runs-on: ubuntu-latest
+    concurrency: { group: 'news-publish-${{ github.event.issue.number }}', cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Add the approved items
+        id: add
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          N: ${{ github.event.issue.number }}
+        run: |
+          gh issue view "$N" --json body -q .body > /tmp/issue.md
+          echo "count=$(node scripts/news/publish.mjs /tmp/issue.md "$N")" >> "$GITHUB_OUTPUT"
+      - name: Nothing approved
+        if: steps.add.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          N: ${{ github.event.issue.number }}
+        run: gh issue comment "$N" --body "لم أجد أخبارًا جديدة معلَّمة ✓ «نشر» في هذه المسودة. ضعي العلامة على الأخبار المعتمدة ثم اكتبي «نشر» مرة أخرى."
+      - name: Open the pull request
+        if: steps.add.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          N: ${{ github.event.issue.number }}
+          COUNT: ${{ steps.add.outputs.count }}
+        run: |
+          BR="news/issue-$N-$(date +%Y%m%d%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BR"
+          git add src/data/news.json
+          git commit -m "أخبار الملف: إضافة $COUNT من المسودة #$N"
+          git push -u origin "$BR"
+          URL=$(gh pr create --base main --head "$BR" \
+            --title "أخبار الملف: $COUNT خبرًا من المسودة #$N" \
+            --body "أخبار اعتمدتها صاحبة المستودع في المسودة #$N. راجعي المعاينة ثم ادمجي الطلب لتظهر في soun4sy.online/news.html. Closes #$N")
+          gh issue comment "$N" --body "فُتح طلب الدمج: $URL — تظهر الأخبار في الموقع بعد دمجه."
