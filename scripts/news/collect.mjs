@@ -1,4 +1,4 @@
-// تجميع أسبوعي لأخبار ملف الأحوال الشخصية في سوريا.
+// تجميع دوري (مرتين يوميًا) لأخبار ملف الأحوال الشخصية في سوريا.
 // يبحث في خلاصات Bing News وGoogle News بالكلمات المفتاحية في keywords.json، ويستبعد ما نُشر
 // أو عُرض في مسودة سابقة، ثم يكتب مسودة (Issue) بانتظار موافقة فريق صون. لا يكتب شيئًا في الموقع.
 // الاستعمال: node scripts/news/collect.mjs OUT_DIR   (يقرأ GITHUB_TOKEN وGITHUB_REPOSITORY إن وُجدا)
@@ -128,9 +128,12 @@ const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/\d/g, (d) => AR[+d]);
 const day = (d) => d.toISOString().slice(0, 10);
 const label = Object.fromEntries(kw.groups.map((g) => [g.category, g.label]));
-const today = day(new Date());
+const now = new Date();
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Damascus' }).format(now); // تاريخ دمشق
+const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Damascus', hour: '2-digit', hourCycle: 'h23' }).format(now));
+const slot = hour >= 6 && hour < 18 ? 'دفعة الظهر' : 'دفعة منتصف الليل';
 const lines = [
-  `${mention} مسودة أخبار الأسبوع جاهزة للمراجعة: ${ar(picked.length)} خبرًا جديدًا عن ملف الأحوال الشخصية في سوريا، من آخر ${ar(DAYS)} أيام.`,
+  `${mention} مسودة أخبار جديدة جاهزة للمراجعة: ${ar(picked.length)} خبرًا جديدًا عن ملف الأحوال الشخصية في سوريا، من آخر ${ar(DAYS)} أيام.`,
   '',
   '**لا يُنشر أي خبر قبل موافقة أحد المراجِعين، وموافقة واحد تكفي.** طريقة الاعتماد:',
   '1. افتحي الرابط وتأكدي من صحة الخبر وصلته بالملف.',
@@ -143,7 +146,7 @@ const lines = [
   '---',
   '',
 ];
-if (!picked.length) lines.push('لم يُعثر هذا الأسبوع على أخبار جديدة تطابق الكلمات المفتاحية.');
+if (!picked.length) lines.push('لم يُعثر في هذه الدفعة على أخبار جديدة تطابق الكلمات المفتاحية.');
 picked.forEach((it, i) => {
   const meta = { url: it.url, title: it.title, source: it.source || it.host, date: day(it.date) };
   lines.push(
@@ -161,7 +164,7 @@ picked.forEach((it, i) => {
 
 await mkdir(outDir, { recursive: true });
 await writeFile(path.join(outDir, 'issue.md'), lines.join('\n'));
-await writeFile(path.join(outDir, 'title.txt'), `مسودة أخبار الملف — ${today}`);
+await writeFile(path.join(outDir, 'title.txt'), `مسودة أخبار الملف — ${today} (${slot})`);
 await writeFile(path.join(outDir, 'count.txt'), String(picked.length));
 await writeFile(path.join(outDir, 'assignees.txt'), reviewers.join(','));
 console.log(`candidates: ${found.size}, relevant: ${items.length}, in draft: ${picked.length}`);

@@ -25,7 +25,7 @@ const evMonth = new Intl.DateTimeFormat('ar-SY', { month: 'long', timeZone: 'Asi
 const evHref = (e: (typeof events)[number]) => ('page' in e && e.page) ? e.page : `/sessions.html#e-${e.id}`;
 const evNote = (e: (typeof events)[number]) => e.status === 'past' ? 'انعقد' : (e.dateText ?? 'الموعد يُعلن قريبًا');
 ---
-<Base title="أخبار الملف — صون" description="متابعة أسبوعية لأخبار ملف الأحوال الشخصية في سوريا: التشريع والمحاكم، والزواج والطلاق والنفقة، والحضانة والولاية، وأوضاع السوريين في الخارج." current="news">
+<Base title="أخبار الملف — صون" description="متابعة يومية لأخبار ملف الأحوال الشخصية في سوريا: التشريع والمحاكم، والزواج والطلاق والنفقة، والحضانة والولاية، وأوضاع السوريين في الخارج." current="news">
 <link slot="head" rel="alternate" type="application/rss+xml" title="أخبار الملف — صون" href="/news.xml">
 
 <section class="news-hero" aria-labelledby="page-title">

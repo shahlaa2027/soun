@@ -1,10 +1,11 @@
 name: news-collect
 
-# كل أسبوع: يبحث عن أخبار ملف الأحوال الشخصية في سوريا بالكلمات المفتاحية في scripts/news/keywords.json،
+# مرتين يوميًا (12 ظهرًا و12 منتصف الليل بتوقيت دمشق): يبحث عن أخبار ملف الأحوال الشخصية في سوريا بالكلمات المفتاحية في scripts/news/keywords.json،
 # ويفتح مسودة (Issue) بانتظار موافقة أحد مراجِعي صون (scripts/news/reviewers.json). لا يغيّر الموقع ولا ينشر شيئًا.
 on:
   schedule:
-    - cron: '17 5 * * 0'   # الأحد 8:17 صباحًا بتوقيت دمشق
+    - cron: '0 9 * * *'    # 12:00 ظهرًا بتوقيت دمشق (09:00 UTC)
+    - cron: '0 21 * * *'   # 12:00 منتصف الليل بتوقيت دمشق (21:00 UTC)
   workflow_dispatch:
     inputs:
       days: { description: 'عدد الأيام التي يُبحث فيها', required: false, default: '10' }
@@ -31,6 +32,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh label create news-draft --color 92278E --description 'مسودة أخبار أسبوعية بانتظار الموافقة' --force
-          if [ "$(cat news-draft/count.txt)" = "0" ]; then echo "No new items this week"; exit 0; fi
+          gh label create news-draft --color 92278E --description 'مسودة أخبار بانتظار الموافقة' --force
+          if [ "$(cat news-draft/count.txt)" = "0" ]; then echo "No new items in this run"; exit 0; fi
           gh issue create --title "$(cat news-draft/title.txt)" --body-file news-draft/issue.md --label news-draft --assignee "$(cat news-draft/assignees.txt)"
