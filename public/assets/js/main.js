@@ -340,6 +340,8 @@
         p.hidden = !ok; if (ok) shown++;
       });
       if (empty) empty.hidden = shown > 0;
+      var cnt = $('[data-count]');
+      if (cnt) cnt.textContent = shown === 1 ? 'خبر واحد' : shown === 2 ? 'خبران' : (shown >= 3 && shown <= 10 ? shown + ' أخبار' : shown + ' خبرًا');
     };
     $$('.chips--filter button').forEach(function (b) {
       b.addEventListener('click', function () {

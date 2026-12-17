@@ -1,60 +1,133 @@
 ---
 import Base from '../layouts/Base.astro';
 import news from '../data/news.json';
-import { arDate } from '../lib/articles';
+import events from '../data/events.json';
+import ev from '../data/field-testimony.json';
 import { NEWS_CATEGORIES } from '../lib/news';
 
 const list = [...news].sort((a, b) => b.date.localeCompare(a.date));
 const used = Object.entries(NEWS_CATEGORIES).filter(([k]) => list.some((n) => n.category === k));
+const count = (k: string) => list.filter((n) => n.category === k).length;
 const isSoun = (u: string) => u.startsWith('https://soun4sy.online/');
 const href = (u: string) => (isSoun(u) ? u.replace('https://soun4sy.online', '') : u);
+const ext = (u: string) => (isSoun(u) ? {} : { target: '_blank', rel: 'noopener' });
+
+/* التاريخ مقسّمًا: اليوم، الشهر، السنة */
+const dateParts = (iso: string) => {
+  const d = new Date(`${iso}T12:00:00Z`);
+  const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('ar-SY', { timeZone: 'UTC', ...o }).format(d);
+  return { day: f({ day: 'numeric' }), month: f({ month: 'long' }), year: f({ year: 'numeric' }) };
+};
+const countLabel = (n: number) => (n === 1 ? 'خبر واحد' : n === 2 ? 'خبران' : n >= 3 && n <= 10 ? `${n} أخبار` : `${n} خبرًا`);
+
+/* الورشة القادمة تظهر في رأس الصفحة حتى موعد انتهائها */
+const upcoming = new Date(ev.end).getTime() > Date.now();
+const evDay = new Intl.DateTimeFormat('ar-SY', { day: 'numeric', timeZone: 'Asia/Damascus' }).format(new Date(ev.start));
+const evMonth = new Intl.DateTimeFormat('ar-SY', { month: 'long', timeZone: 'Asia/Damascus' }).format(new Date(ev.start));
+
+const evHref = (e: (typeof events)[number]) => ('page' in e && e.page) ? e.page : `/sessions.html#e-${e.id}`;
+const evNote = (e: (typeof events)[number]) => e.status === 'past' ? 'انعقد' : (e.dateText ?? 'الموعد يُعلن قريبًا');
 ---
 <Base title="أخبار الملف — صون" description="متابعة أسبوعية لأخبار ملف الأحوال الشخصية في سوريا: التشريع والمحاكم، والزواج والطلاق والنفقة، والحضانة والولاية، وأوضاع السوريين في الخارج." current="news">
 <link slot="head" rel="alternate" type="application/rss+xml" title="أخبار الملف — صون" href="/news.xml">
-<section class="page-hero" aria-labelledby="page-title">
-  <div class="wrap">
+
+<section class="news-hero" aria-labelledby="page-title">
+  <svg class="news-hero__arc" viewBox="0 0 760 760" aria-hidden="true"><defs><linearGradient id="news-arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E3191"/><stop offset=".55" stop-color="#92278E"/><stop offset="1" stop-color="#D3145A"/></linearGradient></defs><path d="M680 380a300 300 0 1 1-120-240" fill="none" stroke="url(#news-arc)" stroke-width="56" stroke-linecap="round"/></svg>
+  <div class="wrap news-hero__in">
     <div>
-      <p class="crumbs"><a href="/">الرئيسية</a> / أخبار الملف</p>
+      <p class="crumbs crumbs--dark"><a href="/">الرئيسية</a> / أخبار الملف</p>
+      <p class="news-hero__eyebrow">تحديثات مستمرة · تُراجَع قبل النشر</p>
       <h1 id="page-title">أخبار الملف</h1>
-      <p>ما يُستجد في ملف الأحوال الشخصية في سوريا، أولًا بأول: تعديلات وقرارات، وما يجري في المحاكم، وتحقيقات وشهادات. يراجع فريق صون كل خبر قبل نشره، ويلخّصه بصياغته مع رابط المصدر الأصلي.</p>
+      <p class="news-hero__lead">ما يُستجد في ملف الأحوال الشخصية في سوريا، أولًا بأول: تعديلات وقرارات، وما يجري في المحاكم، وتحقيقات وشهادات. يراجع فريق صون كل خبر قبل نشره، ويلخّصه بصياغته مع رابط المصدر الأصلي.</p>
+      <div class="btn-row" style="margin-top:1.75rem">
+        <a class="btn btn--primary" href="#news-feed">تصفّح الأخبار</a>
+        <a class="btn btn--ghost" href="/news.xml">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="3.5" cy="12.5" r="1.2"/><path d="M2.5 7.5a6 6 0 0 1 6 6M2.5 2.5a11 11 0 0 1 11 11"/></svg>
+          اشترك عبر RSS</a>
+      </div>
     </div>
-    <div class="page-hero__arc" aria-hidden="true">
-      <img src="/assets/img/child-school-480.webp" width="480" height="596" alt="">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="soun-grad-n" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D3145A"/><stop offset=".5" stop-color="#92278E"/><stop offset="1" stop-color="#5A5EC8"/></linearGradient></defs><path fill="url(#soun-grad-n)" d="M95.94 52.41 A46.00 46.00 0 1 1 47.59 4.06 A42.14 42.14 0 1 0 95.94 52.41Z"/><path fill="#fff" opacity=".85" d="M86.23 18.51 A48.00 48.00 0 0 1 65.63 95.38 A53.67 53.67 0 0 0 86.23 18.51Z"/></svg>
-    </div>
+    <aside class="news-hero__side" aria-label={upcoming ? 'اللقاء القادم' : undefined}>
+      <div class="news-hero__img"><img src="/assets/img/child-school-900.webp" alt="" width="900" height="1117" loading="eager"></div>
+      {upcoming && (
+        <div class="next-card">
+          <div class="next-card__top">
+            <div class="next-card__date" aria-hidden="true"><b>{evDay}</b><span>{evMonth}</span></div>
+            <div>
+              <p class="next-card__kicker">اللقاء القادم · عبر الإنترنت</p>
+              <h2><a href="/field-testimony-workshop.html">{ev.title}</a></h2>
+              <p class="next-card__when">{ev.dateShort} · {ev.timeText} بتوقيت دمشق</p>
+            </div>
+          </div>
+          <a class="btn btn--pink next-card__btn" href={ev.registerUrl} target="_blank" rel="noopener">سجّل في الورشة</a>
+        </div>
+      )}
+    </aside>
   </div>
 </section>
 
-<section class="section" aria-label="قائمة الأخبار" style="padding-top:3rem">
-  <div class="wrap">
-    <div class="filters">
-      <div class="chips chips--filter" role="group" aria-label="التصنيفات">
-        <button type="button" class="is-on" data-filter="all" aria-pressed="true">الكل</button>
-        {used.map(([k, v]) => <button type="button" data-filter={k} aria-pressed="false">{v}</button>)}
+<div class="news-filters" id="news-feed">
+  <div class="wrap news-filters__in">
+    <div class="chips chips--filter" role="group" aria-label="التصنيفات">
+      <button type="button" class="is-on" data-filter="all" aria-pressed="true"><i class="dot dot--all" aria-hidden="true"></i>الكل <span class="chip-n">({list.length})</span></button>
+      {used.map(([k, v]) => <button type="button" data-filter={k} aria-pressed="false"><i class={`dot dot--${k}`} aria-hidden="true"></i>{v} <span class="chip-n">({count(k)})</span></button>)}
+    </div>
+    <div class="search search--inline">
+      <label for="as" class="sr-only">ابحث في الأخبار</label>
+      <input id="as" type="search" placeholder="ابحث بكلمة أو جهة أو مصدر…" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<section class="news-body" aria-label="قائمة الأخبار">
+  <div class="wrap news-layout">
+    <div class="news-main">
+      <p class="news-count" aria-live="polite"><span data-count>{countLabel(list.length)}</span> · الأحدث أولًا</p>
+      <div class="news-list" id="post-list">
+        {list.map((n, i) => {
+          const p = dateParts(n.date);
+          return (
+            <article class="post news-item" data-cat={n.category}>
+              <div class="news-item__date">
+                <time datetime={n.date}><b>{p.day}</b><span>{p.month}</span><span>{p.year}</span></time>
+              </div>
+              <div class="news-item__file">
+                <span class="news-item__tab">{NEWS_CATEGORIES[n.category] ?? ''}</span>
+                <div class="news-item__card">
+                  {i === 0 && <span class="news-item__new">الأحدث</span>}
+                  <h2><a href={href(n.url)} {...ext(n.url)}>{n.title}</a></h2>
+                  {'summary' in n && n.summary && <p>{n.summary}</p>}
+                  <div class="news-item__foot">
+                    <span class="post__meta">المصدر: {n.source}</span>
+                    <a class="news-item__more" href={href(n.url)} {...ext(n.url)} aria-hidden="true" tabindex="-1">{isSoun(n.url) ? 'التفاصيل' : 'اقرأ في المصدر'}
+                      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
-      <div class="search search--inline">
-        <label for="as" class="sr-only">ابحث في الأخبار</label>
-        <input id="as" type="search" placeholder="ابحث في الأخبار" autocomplete="off">
-      </div>
+      <p class="empty news-empty" hidden>لا توجد أخبار تطابق بحثك. جرّب كلمة أخرى أو اختر «الكل».</p>
     </div>
 
-    <div class="news-list" id="post-list">
-      {list.map((n) => (
-        <article class="post news-item" data-cat={n.category}>
-          <div class="news-item__meta">
-            <time datetime={n.date}>{arDate(new Date(`${n.date}T12:00:00Z`))}</time>
-            <span class="post__cat">{NEWS_CATEGORIES[n.category] ?? ''}</span>
-          </div>
-          <div>
-            <h2><a href={href(n.url)} {...(isSoun(n.url) ? {} : { target: '_blank', rel: 'noopener' })}>{n.title}</a></h2>
-            {'summary' in n && n.summary && <p>{n.summary}</p>}
-            <span class="post__meta">المصدر: {n.source}</span>
-          </div>
-        </article>
-      ))}
-    </div>
-    <p class="empty" hidden>لا توجد أخبار تطابق بحثك. جرّب كلمة أخرى أو اختر «الكل».</p>
-    <p class="note">نقل الخبر لا يعني تبنّي ما ورد فيه. تابعوا الأخبار عبر <a href="/news.xml">خلاصة RSS</a>، أو أرسلوا خبرًا فاتنا عبر <a href="/contact.html">التواصل</a>.</p>
+    <aside class="news-side" aria-label="روابط جانبية">
+      <section class="side-box">
+        <h2>لقاءات صون</h2>
+        <ul class="side-events">
+          {events.map((e) => (
+            <li><a href={evHref(e)}>
+              <span class="side-events__title">{e.title}</span>
+              <span class:list={['side-events__note', { 'is-past': e.status === 'past', 'is-next': e.status !== 'past' && e.dateText }]}>{evNote(e)}</span>
+            </a></li>
+          ))}
+        </ul>
+        <a class="side-box__all" href="/sessions.html">كل اللقاءات والتسجيل</a>
+      </section>
+      <section class="side-box side-box--soft">
+        <h2>عن أخبار الملف</h2>
+        <p>نقل الخبر لا يعني تبنّي ما ورد فيه. تابعوا الأخبار عبر <a href="/news.xml">خلاصة RSS</a>، أو أرسلوا خبرًا فاتنا عبر <a href="/contact.html">التواصل</a>.</p>
+      </section>
+    </aside>
   </div>
 </section>
 </Base>
