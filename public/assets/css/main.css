@@ -255,7 +255,7 @@ html[dir=rtl] .case{border-radius:var(--r-md) 0 var(--r-md) var(--r-md)}
 .news-filters .chips--filter button:hover{border-color:var(--blue)}
 .news-filters .chips--filter button.is-on{background:var(--blue);border-color:var(--blue);color:#fff}
 .news-filters .chips--filter button.is-on .dot{background:#fff}
-.chip-n{font-size:.82em;opacity:.8}
+.news-filters .chips .chip-n{display:inline;padding:0;border:0;border-radius:0;background:none;color:inherit;font-size:.82em;opacity:.8}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
 .dot--all{background:var(--grad)}.dot--custody{background:var(--purple)}.dot--soun{background:var(--pink)}
 .news-filters .search{flex:0 1 340px;min-width:220px}
