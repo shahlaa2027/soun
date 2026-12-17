@@ -10,6 +10,9 @@ import { allArticles, hasPage, hrefFor } from '../lib/articles';
 const upcoming = events.filter((e) => e.status !== 'past');
 const past = events.filter((e) => e.status === 'past');
 const workshops = upcoming.filter((e) => e.kind === 'ورشة').length;
+/* ورش مناقشة التقرير وحدها: لكل منها تصنيف */
+const reportWorkshops = upcoming.filter((e) => e.kind === 'ورشة' && 'cat' in e && e.cat).length;
+const featured = upcoming.filter((e) => 'page' in e && e.page);
 const sessionsCount = upcoming.length - workshops;
 const nextDated = upcoming.find((e) => e.dateText);
 
@@ -27,7 +30,8 @@ const [lead, ...more] = published;
         <a class="btn btn--light" href="/sessions.html">سجّل في اللقاءات</a>
         <a class="btn btn--ghost-light" href="/about.html">تعرّف إلى صون</a>
       </div>
-      <p class="hero__meta"><span class="dot" aria-hidden="true"></span><span><strong>التسجيل مفتوح</strong> في جلسة عرض التقرير الأول و{workshops} ورش لمناقشته، عبر الإنترنت</span></p>
+      <p class="hero__meta"><span class="dot" aria-hidden="true"></span><span><strong>التسجيل مفتوح</strong> في جلسة عرض التقرير الأول و{reportWorkshops} ورش لمناقشته، عبر الإنترنت</span></p>
+      {featured.map((e) => <p class="hero__meta"><span class="dot" aria-hidden="true"></span><span><strong>{e.kind} قادمة:</strong> <a href={'page' in e && e.page ? e.page : '/sessions.html'} style="color:inherit">{e.title}</a>، {e.dateText}</span></p>)}
     </div>
     <figure class="embrace" aria-hidden="true">
       <div class="embrace__photo">
@@ -105,7 +109,7 @@ const [lead, ...more] = published;
           {upcoming.map((e) => (
             <li><div>
               <span class="sess__kind">{e.kind}{'cat' in e && e.cat ? ` · التصنيف (${e.cat})` : ''}</span>
-              <h3><a href={`/sessions.html#e-${e.id}`}>{e.title}</a></h3>
+              <h3><a href={'page' in e && e.page ? e.page : `/sessions.html#e-${e.id}`}>{e.title}</a></h3>
               <p>{e.summary}</p>
             </div></li>
           ))}

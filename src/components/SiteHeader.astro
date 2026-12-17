@@ -5,7 +5,7 @@ import events from '../data/events.json';
 interface Props { current?: string }
 const { current } = Astro.props;
 /* صفحات تُعدّ جزءًا من قائمة «اللقاءات» */
-const eventKeys = ['sessions', 'kick-off-session'];
+const eventKeys = ['sessions', 'kick-off-session', 'field-testimony-workshop'];
 const evHref = (e: (typeof events)[number]) => ('page' in e && e.page) ? e.page : `/sessions.html#e-${e.id}`;
 const evNote = (e: (typeof events)[number]) => e.status === 'past' ? 'انعقد' : (e.dateText ?? 'الموعد يُعلن قريبًا');
 ---
@@ -31,7 +31,7 @@ const evNote = (e: (typeof events)[number]) => e.status === 'past' ? 'انعقد
           <ul class="nav-dd__menu" id={`dd-${item.key}`}>
             <li><a class="nav-dd__all" href={item.href} aria-current={current === item.key ? 'page' : undefined}>كل اللقاءات والتسجيل</a></li>
             {events.map((e) => (
-              <li><a href={evHref(e)} aria-current={'page' in e && e.page === '/kick-off-session.html' && current === 'kick-off-session' ? 'page' : undefined}>
+              <li><a href={evHref(e)} aria-current={'page' in e && current && e.page === `/${current}.html` ? 'page' : undefined}>
                 <span class="nav-dd__num">{e.kind} {e.id}</span>
                 <span class="nav-dd__title">{e.title}</span>
                 <span class:list={['nav-dd__note', { 'is-past': e.status === 'past' }]}>{evNote(e)}</span>
