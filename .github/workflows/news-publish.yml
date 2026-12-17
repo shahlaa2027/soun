@@ -1,6 +1,7 @@
 name: news-publish
 
-# حين تكتب صاحبة المستودع تعليقًا فيه كلمة «نشر» على مسودة أخبار (وسم news-draft)،
+# حين يكتب أحد المراجِعين (صاحبة المستودع أو أي متعاون عليه) تعليقًا فيه كلمة «نشر» على مسودة أخبار (وسم news-draft)،
+# وموافقة مراجِع واحد تكفي.
 # تُضاف الأخبار المعلَّمة «نشر» إلى src/data/news.json في طلب دمج. لا يظهر شيء في الموقع قبل دمجه.
 on:
   issue_comment:
@@ -16,7 +17,7 @@ jobs:
     if: >-
       github.event.issue.pull_request == null &&
       contains(github.event.issue.labels.*.name, 'news-draft') &&
-      github.event.comment.user.login == github.repository_owner &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
       (contains(github.event.comment.body, 'نشر') || contains(github.event.comment.body, '/publish'))
     runs-on: ubuntu-latest
     concurrency: { group: 'news-publish-${{ github.event.issue.number }}', cancel-in-progress: false }
@@ -38,13 +39,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           N: ${{ github.event.issue.number }}
-        run: gh issue comment "$N" --body "لم أجد أخبارًا جديدة معلَّمة ✓ «نشر» في هذه المسودة. ضعي العلامة على الأخبار المعتمدة ثم اكتبي «نشر» مرة أخرى."
+          WHO: ${{ github.event.comment.user.login }}
+        run: gh issue comment "$N" --body "@$WHO لم أجد أخبارًا جديدة معلَّمة ✓ «نشر» في هذه المسودة. ضع العلامة على الأخبار المعتمدة ثم اكتب «نشر» مرة أخرى."
       - name: Open the pull request
         if: steps.add.outputs.count != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           N: ${{ github.event.issue.number }}
           COUNT: ${{ steps.add.outputs.count }}
+          WHO: ${{ github.event.comment.user.login }}
         run: |
           BR="news/issue-$N-$(date +%Y%m%d%H%M)"
           git config user.name "github-actions[bot]"
@@ -55,5 +58,5 @@ jobs:
           git push -u origin "$BR"
           URL=$(gh pr create --base main --head "$BR" \
             --title "أخبار الملف: $COUNT خبرًا من المسودة #$N" \
-            --body "أخبار اعتمدتها صاحبة المستودع في المسودة #$N. راجعي المعاينة ثم ادمجي الطلب لتظهر في soun4sy.online/news.html. Closes #$N")
+            --body "أخبار اعتمدها @$WHO في المسودة #$N. راجع المعاينة ثم ادمج الطلب لتظهر في soun4sy.online/news.html. Closes #$N")
           gh issue comment "$N" --body "فُتح طلب الدمج: $URL — تظهر الأخبار في الموقع بعد دمجه."

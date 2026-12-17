@@ -3,14 +3,11 @@ import Base from '../layouts/Base.astro';
 import news from '../data/news.json';
 import events from '../data/events.json';
 import ev from '../data/field-testimony.json';
-import { NEWS_CATEGORIES } from '../lib/news';
+import { NEWS_CATEGORIES, isSoun, newsHref, type NewsItem } from '../lib/news';
 
-const list = [...news].sort((a, b) => b.date.localeCompare(a.date));
+const list = [...(news as NewsItem[])].sort((a, b) => b.date.localeCompare(a.date));
 const used = Object.entries(NEWS_CATEGORIES).filter(([k]) => list.some((n) => n.category === k));
 const count = (k: string) => list.filter((n) => n.category === k).length;
-const isSoun = (u: string) => u.startsWith('https://soun4sy.online/');
-const href = (u: string) => (isSoun(u) ? u.replace('https://soun4sy.online', '') : u);
-const ext = (u: string) => (isSoun(u) ? {} : { target: '_blank', rel: 'noopener' });
 
 /* التاريخ مقسّمًا: اليوم، الشهر، السنة */
 const dateParts = (iso: string) => {
@@ -94,12 +91,15 @@ const evNote = (e: (typeof events)[number]) => e.status === 'past' ? 'انعقد
                 <span class="news-item__tab">{NEWS_CATEGORIES[n.category] ?? ''}</span>
                 <div class="news-item__card">
                   {i === 0 && <span class="news-item__new">الأحدث</span>}
-                  <h2><a href={href(n.url)} {...ext(n.url)}>{n.title}</a></h2>
+                  <h2><a href={newsHref(n)}>{n.title}</a></h2>
                   {'summary' in n && n.summary && <p>{n.summary}</p>}
                   <div class="news-item__foot">
                     <span class="post__meta">المصدر: {n.source}</span>
-                    <a class="news-item__more" href={href(n.url)} {...ext(n.url)} aria-hidden="true" tabindex="-1">{isSoun(n.url) ? 'التفاصيل' : 'اقرأ في المصدر'}
-                      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></a>
+                    {isSoun(n.url)
+                      ? <a class="news-item__more" href={newsHref(n)} aria-hidden="true" tabindex="-1">التفاصيل
+                          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></a>
+                      : <a class="news-item__more" href={n.url} target="_blank" rel="noopener">اقرأ في المصدر <span class="sr-only">(يفتح موقع {n.source})</span>
+                          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></a>}
                   </div>
                 </div>
               </div>

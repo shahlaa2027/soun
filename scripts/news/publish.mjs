@@ -27,6 +27,7 @@ for (const sec of body.split(/^### /m).slice(1)) {
   let category = field(sec, 'التصنيف').replace(/`/g, '').split(/\s/)[0];
   if (!CATS.includes(category)) category = 'law';
   const summary = field(sec, 'الملخص');
+  const body = field(sec, 'التفاصيل');
   const dateRaw = field(sec, 'المصدر').split('—').pop().replace(/[٠-٩]/g, (d) => EN[d]).match(/\d{4}-\d{2}-\d{2}/);
   const item = {
     id: `${(dateRaw ? dateRaw[0] : meta.date)}-${Buffer.from(url).toString('base64url').slice(-8)}`,
@@ -36,6 +37,7 @@ for (const sec of body.split(/^### /m).slice(1)) {
     date: dateRaw ? dateRaw[0] : meta.date,
     category,
     ...(summary ? { summary } : {}),
+    ...(body ? { body } : {}),
     ...(issue ? { issue: Number(issue) } : {}),
   };
   news.push(item); known.add(url); added++;
