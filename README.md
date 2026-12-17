@@ -35,7 +35,7 @@ npm run build      # فحص Astro + البناء + فحص الروابط
 - `src/data/` بيانات الموقع (الملاحظات والخط الزمني والتقرير).
 - `worker/` واجهات النماذج. لا تضع أسرارًا في الكود، فالأسرار تُحفظ في إعدادات Cloudflare.
 - `docs/` صفحة GitHub Pages الخاصة بالمساهمة.
-- `src/data/news.json` أخبار الملف المنشورة في [صفحة الأخبار](https://soun4sy.online/news.html)، و`scripts/news/` التجميع الأسبوعي لها (التفاصيل في [scripts/news/README.md](scripts/news/README.md)).
+- `src/data/news.json` أخبار الملف المنشورة في [صفحة الأخبار](https://soun4sy.online/news.html)، و`scripts/news/` التجميع الدوري لها (مرتين يوميًا) (التفاصيل في [scripts/news/README.md](scripts/news/README.md)).
 
 ## الترخيص
 
