@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import news from '../data/news.json';
+import { arDate } from '../lib/articles';
+import { NEWS_CATEGORIES } from '../lib/news';
+
+const list = [...news].sort((a, b) => b.date.localeCompare(a.date));
+const used = Object.entries(NEWS_CATEGORIES).filter(([k]) => list.some((n) => n.category === k));
+const isSoun = (u: string) => u.startsWith('https://soun4sy.online/');
+const href = (u: string) => (isSoun(u) ? u.replace('https://soun4sy.online', '') : u);
+---
+<Base title="أخبار الملف — صون" description="متابعة أسبوعية لأخبار ملف الأحوال الشخصية في سوريا: التشريع والمحاكم، والزواج والطلاق والنفقة، والحضانة والولاية، وأوضاع السوريين في الخارج." current="news">
+<link slot="head" rel="alternate" type="application/rss+xml" title="أخبار الملف — صون" href="/news.xml">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="/">الرئيسية</a> / أخبار الملف</p>
+      <h1 id="page-title">أخبار الملف</h1>
+      <p>ما يُستجد في ملف الأحوال الشخصية في سوريا، أولًا بأول: تعديلات وقرارات، وما يجري في المحاكم، وتحقيقات وشهادات. يراجع فريق صون كل خبر قبل نشره، ويلخّصه بصياغته مع رابط المصدر الأصلي.</p>
+    </div>
+    <div class="page-hero__arc" aria-hidden="true">
+      <img src="/assets/img/child-school-480.webp" width="480" height="596" alt="">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="soun-grad-n" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D3145A"/><stop offset=".5" stop-color="#92278E"/><stop offset="1" stop-color="#5A5EC8"/></linearGradient></defs><path fill="url(#soun-grad-n)" d="M95.94 52.41 A46.00 46.00 0 1 1 47.59 4.06 A42.14 42.14 0 1 0 95.94 52.41Z"/><path fill="#fff" opacity=".85" d="M86.23 18.51 A48.00 48.00 0 0 1 65.63 95.38 A53.67 53.67 0 0 0 86.23 18.51Z"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="قائمة الأخبار" style="padding-top:3rem">
+  <div class="wrap">
+    <div class="filters">
+      <div class="chips chips--filter" role="group" aria-label="التصنيفات">
+        <button type="button" class="is-on" data-filter="all" aria-pressed="true">الكل</button>
+        {used.map(([k, v]) => <button type="button" data-filter={k} aria-pressed="false">{v}</button>)}
+      </div>
+      <div class="search search--inline">
+        <label for="as" class="sr-only">ابحث في الأخبار</label>
+        <input id="as" type="search" placeholder="ابحث في الأخبار" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="news-list" id="post-list">
+      {list.map((n) => (
+        <article class="post news-item" data-cat={n.category}>
+          <div class="news-item__meta">
+            <time datetime={n.date}>{arDate(new Date(`${n.date}T12:00:00Z`))}</time>
+            <span class="post__cat">{NEWS_CATEGORIES[n.category] ?? ''}</span>
+          </div>
+          <div>
+            <h2><a href={href(n.url)} {...(isSoun(n.url) ? {} : { target: '_blank', rel: 'noopener' })}>{n.title}</a></h2>
+            {'summary' in n && n.summary && <p>{n.summary}</p>}
+            <span class="post__meta">المصدر: {n.source}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="empty" hidden>لا توجد أخبار تطابق بحثك. جرّب كلمة أخرى أو اختر «الكل».</p>
+    <p class="note">تُجمع الأخبار أسبوعيًا من مصادر إخبارية عامة بكلمات مستمدة من <a href="/report.html">التقرير الأول</a>، ولا يُنشر منها إلا ما يعتمده فريق صون. نقل الخبر لا يعني تبنّي ما ورد فيه. تابعوا الأخبار عبر <a href="/news.xml">خلاصة RSS</a>، أو أرسلوا خبرًا فاتنا عبر <a href="/contact.html">التواصل</a>.</p>
+  </div>
+</section>
+</Base>

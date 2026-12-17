@@ -1,0 +1,36 @@
+name: news-collect
+
+# كل أسبوع: يبحث عن أخبار ملف الأحوال الشخصية في سوريا بالكلمات المفتاحية في scripts/news/keywords.json،
+# ويفتح مسودة (Issue) بانتظار موافقة فريق صون. لا يغيّر الموقع ولا ينشر شيئًا.
+on:
+  schedule:
+    - cron: '17 5 * * 0'   # الأحد 8:17 صباحًا بتوقيت دمشق
+  workflow_dispatch:
+    inputs:
+      days: { description: 'عدد الأيام التي يُبحث فيها', required: false, default: '10' }
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: { group: news-collect, cancel-in-progress: false }
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Collect candidates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEWS_DAYS: ${{ inputs.days || '10' }}
+        run: node scripts/news/collect.mjs news-draft
+      - name: Open the weekly draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create news-draft --color 92278E --description 'مسودة أخبار أسبوعية بانتظار الموافقة' --force
+          if [ "$(cat news-draft/count.txt)" = "0" ]; then echo "No new items this week"; exit 0; fi
+          gh issue create --title "$(cat news-draft/title.txt)" --body-file news-draft/issue.md --label news-draft --assignee shahlaa2027

@@ -4,9 +4,9 @@ import json, sys, urllib.request, urllib.error
 
 base = sys.argv[1].rstrip("/")
 post = "--no-post" not in sys.argv
-PAGES = ["/", "/about.html", "/timeline.html", "/articles.html", "/report.html", "/sessions.html", "/kick-off-session.html", "/field-testimony-workshop.html",
+PAGES = ["/", "/about.html", "/timeline.html", "/articles.html", "/news.html", "/report.html", "/sessions.html", "/kick-off-session.html", "/field-testimony-workshop.html",
          "/contribute.html", "/faq.html", "/contact.html", "/media.html", "/privacy.html",
-         "/assets/css/main.css", "/assets/js/main.js", "/robots.txt", "/sitemap.xml"]
+         "/assets/css/main.css", "/assets/js/main.js", "/robots.txt", "/sitemap.xml", "/news.xml"]
 fail = 0
 
 def req(path, data=None):
