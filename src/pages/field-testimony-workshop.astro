@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import ev from '../data/field-testimony.json';
+---
+<Base title="ورشة: شهادة ميدانية حول واقع محاكم الأحوال الشخصية السورية — صون" description="ورشة أونلاين تقدّم فيها حملة صون شهادة مهنية من داخل محاكم الأحوال الشخصية السورية، مع المحاميَين أديب قرقور ودانية عبدالهادي زعبوبة، تحاورهما شهلاء حسام الدين." current="field-testimony-workshop">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="/">الرئيسية</a> / <a href="/sessions.html">اللقاءات</a> / ورشة شهادة ميدانية</p>
+      <p class="eyebrow-light">الورشة رقم {ev.id} · {ev.dateShort} · {ev.timeText} بتوقيت دمشق</p>
+      <h1 id="page-title">شهادة ميدانية حول واقع محاكم الأحوال الشخصية السورية</h1>
+      <p>ما الذي يجري فعلًا داخل قاعات محاكم الأحوال الشخصية؟ وأين تتعثّر الحقوق بين ما يقوله القانون وما يحدث على أرض الواقع؟ محاميان يعملان في الترافع والتنفيذ يقدّمان شهادتهما من الميدان، بعيدًا عن التنظير، وبخطاب متّزن يضع مصلحة الأسرة والعدل الإجرائي في صلب النقاش.</p>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn btn--light" href={ev.registerUrl} target="_blank" rel="noopener">سجّل حضورك</a>
+        <a class="btn btn--ghost-light" href="#agenda">محاور الورشة</a>
+      </div>
+    </div>
+    <div class="countdown" id="countdown" data-start={ev.start} data-event-start={ev.start} data-event-minutes={ev.minutes} data-event-title={ev.title} data-event-location={ev.location} aria-live="polite">
+      <p class="countdown__label">تبدأ الورشة بعد</p>
+      <div class="countdown__grid">
+        <span><b data-u="d">--</b>يوم</span><span><b data-u="h">--</b>ساعة</span><span><b data-u="m">--</b>دقيقة</span>
+      </div>
+      <p class="countdown__empty">انعقدت الورشة في {ev.dateText}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="when-h">
+  <div class="wrap kickoff">
+    <div class="date-card">
+      <div>
+        <h2 id="when-h" class="h3-like">الموعد والمشاركة</h2>
+        <dl>
+          <div><dt>التاريخ</dt><dd><time datetime={ev.start}>{ev.dateText}</time></dd></div>
+          <div><dt>الوقت</dt><dd>{ev.timeText} بتوقيت دمشق</dd></div>
+          <div><dt>المدة</dt><dd>{ev.durationText}</dd></div>
+          <div><dt>المكان</dt><dd>عبر الإنترنت على Google Meet</dd></div>
+          <div><dt>اللغة</dt><dd>العربية</dd></div>
+        </dl>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--light" href={ev.registerUrl} target="_blank" rel="noopener">سجّل حضورك</a>
+      </div>
+    </div>
+    <div class="measure">
+      <h2>من يتحدث؟</h2>
+      <p class="lead">شهادة مهنية حيّة من داخل أروقة المحاكم الشرعية ودوائر التنفيذ السورية، يقدّمها:</p>
+      <ul class="checks">
+        {ev.guests.map((g) => <li><strong>{g.name}</strong>، {g.role}.</li>)}
+        <li><strong>{ev.moderator.name}</strong>، {ev.moderator.role}.</li>
+      </ul>
+      <p>تنطلق الورشة من <a href="/report.html">التقرير الأول لحملة صون</a> أرضيةً مشتركة للنقاش، يبني عليها الضيفان أو ينقدانها أو يضيفان إليها من واقع المحاكم. وفيها وقت كافٍ للحوار وأسئلة الجمهور.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="agenda" aria-labelledby="agenda-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="agenda-h">محاور الورشة</h2><p>ثلاثة محاور بالترتيب الذي ستجري عليه الورشة، ثم أسئلة الجمهور.</p></div>
+    <ol class="agenda agenda--wide">
+      <li><div><h3>خلف كواليس المحكمة: كيف تسير الدعوى الأسرية فعليًا؟</h3><p>البنية التشغيلية اليومية للمحاكم: ضغط الدعاوى، والملفات غير الخصومية كتثبيت الزواج ووثيقة الحضانة، وواقع جلسات الإصلاح الأسري، وأثر غياب الأتمتة وصعوبة التبليغ، والتعامل مع العقود المبرمة خارج سوريا.</p></div></li>
+      <li><div><h3>نقاط الانكسار: أين تضيع الحقوق بين النص والتطبيق؟</h3><p>حوار تفاعلي وشهادات واقعية حول أثر التضخم على المهور والنفقات، وإشكالات توثيق الطلاق والخلع وإثبات الضرر، والتوازن بين الحضانة والولاية في المعاملات والسفر والرؤية.</p></div></li>
+      <li><div><h3>بين سطوة العرف وتعقيد الإجراء: ما الممكن إصلاحه عاجلًا؟</h3><p>دور الأعراف الموروثة والجهل بالإجراءات، وما يمكن إصلاحه إداريًا وإجرائيًا بشكل عاجل، مقابل ما يحتاج إلى تعديل تشريعي.</p></div></li>
+      <li><div><h3>أسئلة الجمهور والنقاش المفتوح</h3><p>نجمع أسئلة الحضور ونوجّهها إلى الضيفين، مع تجنّب الاستشارات الشخصية المفصّلة.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="who-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="who-h">لمن هذه الورشة؟</h2>
+      <p class="lead">الدعوة مفتوحة لكل المهتمين بقضايا الأسرة والعدالة، ونخصّ منهم:</p>
+      <ul class="tags tags--dark">
+        <li>المحامون والمحاميات</li><li>المتخصصون الشرعيون</li><li>الحقوقيون</li><li>الباحثون</li><li>العاملون في الشأن المدني</li><li>المهتمون بإصلاح قانون الأسرة</li><li>من مرّ بتجربة في هذه المحاكم</li>
+      </ul>
+      <p class="note">اقرأ قبل الورشة <a href="/report.html">التقرير الأول</a>، فهو المرجع المشترك للنقاش.</p>
+    </div>
+    <div class="split__img split__img--art"><img src="/assets/img/social-justice-scale-900.webp" width="900" height="900" alt="ميزان العدالة" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section section--blue" id="register" aria-labelledby="reg-h">
+  <div class="wrap form-wrap">
+    <div>
+      <h2 id="reg-h">سجّل حضورك</h2>
+      <p class="lead lead--light">التسجيل عبر منصة Luma. تُعقد الورشة عبر Google Meet يوم {ev.dateText}، من {ev.timeText} بتوقيت دمشق.</p>
+    </div>
+    <div class="card-form luma-card">
+      <ol class="luma-steps">
+        <li><strong>سجّل في الورشة</strong><span>من صفحة الورشة على Luma، بالاسم والبريد الإلكتروني.</span></li>
+        <li><strong>تابع بريدك</strong><span>يصلك تأكيد التسجيل ورابط Google Meet من Luma.</span></li>
+        <li><strong>ادخل الورشة</strong><span>ادخل قبل الموعد ببضع دقائق للتأكد من الصوت والاتصال.</span></li>
+      </ol>
+      <a class="btn btn--primary luma-btn" href={ev.registerUrl} target="_blank" rel="noopener">سجّل عبر Luma</a>
+      <p class="note">التسجيل يتم على منصة Luma، وتنطبق عليه <a href="https://luma.com/privacy-policy" target="_blank" rel="noopener">سياسة خصوصيتها</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-h">
+  <div class="wrap faq-short">
+    <div>
+      <h2 id="faq-h">أسئلة عن الورشة</h2>
+      <p><a class="link-more" href="/faq.html">كل الأسئلة</a></p>
+    </div>
+    <div class="acc">
+      <details><summary>كيف أحصل على رابط الدخول؟</summary><p>بعد التسجيل على Luma يصلك بريد التأكيد ورابط الدخول إلى Google Meet، ويظهر الرابط أيضًا في صفحة الورشة على Luma.</p></details>
+      <details><summary>هل يمكنني طرح أسئلة؟</summary><p>نعم. خصّصنا في نهاية الورشة وقتًا لأسئلة الجمهور والنقاش المفتوح، مع تجنّب الاستشارات الشخصية المفصّلة.</p></details>
+      <details><summary>هل سيتاح تسجيل الورشة لاحقًا؟</summary><p>نعم. {ev.recording}</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="share-h">
+  <div class="wrap">
+    <div class="band">
+      <h2 id="share-h">شارك الدعوة</h2>
+      <p>شارك رابط الورشة مع من يعمل في محاكم الأحوال الشخصية أو مرّ بتجربة فيها، أو يهتم بإصلاح قانون الأسرة.</p>
+      <div class="btn-row share" style="margin-top:2rem" data-share-text="ورشة صون: شهادة ميدانية حول واقع محاكم الأحوال الشخصية السورية">
+        <button class="btn btn--light" type="button" data-copy>نسخ الرابط</button>
+        <a class="btn btn--ghost-light" data-net="whatsapp" href="#" rel="noopener" target="_blank">واتساب</a>
+        <a class="btn btn--ghost-light" data-net="telegram" href="#" rel="noopener" target="_blank">تيليغرام</a>
+        <a class="btn btn--ghost-light" data-net="x" href="#" rel="noopener" target="_blank">X</a>
+        <a class="btn btn--ghost-light" data-net="facebook" href="#" rel="noopener" target="_blank">فيسبوك</a>
+      </div>
+    </div>
+  </div>
+</section>
+</Base>
